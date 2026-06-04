@@ -2,7 +2,7 @@
 title: Income Splitting Explained Simply
 slug: income-splitting-simple
 date: '2026-03-16'
-lastUpdated: '2026-03-16'
+lastUpdated: '2026-05-22'
 excerpt: Income splitting can save you $3,000 to $10,000 per year in retirement — legally and simply. Discover form T1032, CPP/QPP pension sharing, the micro-RRIF trick at 65, and how to protect your OAS through this often overlooked strategy.
 category: Taxation
 language: en
@@ -158,11 +158,28 @@ By splitting pension income with your spouse, you reduce your individual taxable
 
 ## 📊 Other Income Splitting Methods
 
-### Prescribed Rate Loan
+### Prescribed Rate Loan — Income Splitting Before Age 65
 
-The higher-income spouse lends money to the lower-income spouse at the **government prescribed interest rate** (revised quarterly). The lower-income spouse invests the sum — investment returns above the interest paid belong to them for tax purposes.
+The prescribed rate loan is one of the most powerful income-splitting strategies for couples who **haven't yet reached 65** (and therefore can't use T1032 pension splitting), or who have large non-registered (taxable) accounts.
 
-**Essential conditions:** The loan must be documented in writing, and interest must actually be paid by January 30 each subsequent year.
+**How it works:** The higher-income spouse formally lends money to the lower-income spouse at the CRA's **prescribed interest rate** (currently 3%). The lower-income spouse invests the funds. All investment returns *above* the interest paid belong to the borrowing spouse for tax purposes — taxed at their lower marginal rate.
+
+**Example — Jerry & Ted:** $1,000,000 in non-registered investments, 6% annual return.
+- Investment return: $60,000/year
+- Interest charged at prescribed rate (3%): $30,000/year (paid back to Jerry)
+- Net transferred to lower-income spouse: $30,000/year, taxed at their lower rate
+- **Annual tax savings: ~$7,164/year** (assuming a 20-percentage-point marginal rate difference)
+- Over 10 years: **$71,640 in saved taxes**
+
+**CRA compliance requirements — all four are mandatory:**
+1. **Written loan agreement** — formally documented (consult a lawyer or accountant)
+2. **Interest paid by January 30** each year without exception — if you miss even one payment, attribution rules apply *permanently* to that loan
+3. Lender declares the interest received; borrower deducts it on their return
+4. Both spouses must file correctly — the CRA will look at both returns
+
+**Key advantage — rate is frozen at signing:** The prescribed rate is set at the time the loan is made and stays fixed for the life of the loan, regardless of future CRA rate changes. A 3% loan made today remains at 3% permanently.
+
+**Attribution rules if done informally:** If you simply give or informally transfer money to your spouse to invest in a non-registered account, investment income is attributed back to *you* for tax purposes. The formal documented loan is what creates the splitting opportunity.
 
 ### Gift for Spouse's TFSA
 

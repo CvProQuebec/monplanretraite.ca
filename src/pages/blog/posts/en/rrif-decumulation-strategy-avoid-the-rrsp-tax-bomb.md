@@ -95,7 +95,46 @@ The goal is to keep your annual income in the 27-38% range â€” well below t
 
 ---
 
-## ðŸ“‹ 5 Profiles: What Works for Whom
+## 💡 3 RRIF Withdrawal Secrets Most Canadians Miss
+
+### Secret 1: Target a Specific Tax Bracket, Not Just “Low Income”
+
+The goal isn't simply to “have low income” during the golden window — it's to **fill specific tax brackets to the brim** before they reset.
+
+Between ages 60–71 (before CPP/OAS at maximum), your marginal rate is at its lowest point. Most Canadians let these brackets sit empty while their RRSP keeps growing. The result: at 72+, when CPP, OAS, and RRIF minimums stack together, they pay 40–50% on income that could have been taxed at 20–30% a decade earlier.
+
+**Strategic target:** Keep taxable income in the **20–33% marginal range** during the golden window — roughly **$50,000–$75,000/year** depending on your province. Every dollar withdrawn now at 22% is a dollar that won't be withdrawn at 43% later.
+
+### Secret 2: Convert to RRIF at 65, Not 71 — Two Advantages You're Missing
+
+Most Canadians wait until mandatory conversion at age 71. Converting a portion of your RRSP to a RRIF at age **65** unlocks two major benefits immediately:
+
+**Benefit A — Pension Income Tax Credit**
+RRIF withdrawals after age 65 qualify as “eligible pension income.” The federal credit is worth approximately **$300/year** (15% × first $2,000 of pension income). RRSP withdrawals do not qualify. Every year you delay past 65, you're foregoing this credit.
+
+**Benefit B — Pension Income Splitting with Your Spouse**
+Once your RRIF generates eligible pension income, you can split up to **50%** with your lower-income spouse via form T1032 — immediately reducing combined household tax.
+
+**The strategy:**
+- Convert $20,000–$40,000 of RRSP to a RRIF at age 65
+- Withdraw ~$12,000–$15,000/year
+- Split 50% with your spouse → both partners report $6,000–$7,500
+- Both claim the pension income credit
+- Estimated combined benefit: **$1,200–$2,500/year for a couple**
+
+### Secret 3: Balance Both Spouses' Registered Assets
+
+If one spouse has a significantly larger RRSP/RRIF than the other, the household pays more tax than necessary: one partner's withdrawals are taxed at top marginal rates while the other's low brackets sit empty.
+
+**The solution:** Use spousal RRSP contributions in the final working years to equalize balances. At retirement, both partners withdraw in lower brackets simultaneously.
+
+**Example:** Spouse A has $900,000 RRSP; Spouse B has $150,000. Without equalization, Spouse A's forced RRIF withdrawals at 80+ are taxed at 43–50%+. With equalization to ~$525,000 each, both withdraw in the 26–33% range — **saving $3,000–$8,000/year** in combined taxes.
+
+This strategy must begin years before retirement — spousal RRSP contributions have a 2-year attribution window.
+
+---
+
+## ðŸ”‹ 5 Profiles: What Works for Whom
 
 **Profile 1 â€” Diane, 62, RRSP $800,000, retired teacher with DB pension**
 Diane has a defined benefit pension of $55,000/year. She doesn't need more income, but her RRSP grows untouched until 71. By then, minimums alone will push her income to $90,000+. Strategy: Withdraw $20,000-30,000/year now, deposit in TFSA. Estimated tax savings over lifetime: $95,000+.

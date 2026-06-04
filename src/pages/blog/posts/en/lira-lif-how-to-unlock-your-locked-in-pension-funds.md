@@ -7,7 +7,7 @@ excerpt: You worked for years at a company that offered a defined contribution p
 category: Retirement Income
 language: en
 readingTime: 12
-relatedSlugFr: cri-et-frv-comment-debloquer-vos-fonds-de-pension-immobilises
+relatedSlugFr: lira-lif-comment-debloquer-vos-fonds-de-pension-immobilises-au-canada
 ---
 
 # LIRA and LIF: How to Unlock Your Locked-In Pension Funds

@@ -2,7 +2,7 @@
 title: Le fractionnement de revenus expliqué simplement
 slug: le-fractionnement-de-revenus-explique-simplement
 date: '2026-03-16'
-lastUpdated: '2026-03-16'
+lastUpdated: '2026-05-22'
 excerpt: Le fractionnement de revenus peut vous faire économiser 3 000 $ à 10 000 $ par année — légalement et simplement. Découvrez le formulaire T1032, le partage de rente CPP/RRQ, le micro-FERR à 65 ans et comment protéger votre PSV grâce à cette stratégie souvent ignorée.
 category: Fiscalité
 language: fr
@@ -159,11 +159,28 @@ En fractionnant vos revenus de pension, vous réduisez votre revenu imposable in
 
 ## 📊 Autres méthodes de fractionnement
 
-### Prêt au taux prescrit
+### Prêt au taux prescrit — Fractionnement avant 65 ans
 
-Le conjoint à revenu élevé prête de l'argent au conjoint à revenu faible au **taux prescrit par le gouvernement** (révisé trimestriellement). Le conjoint à revenu faible investit la somme — les revenus au-delà des intérêts payés lui appartiennent fiscalement.
+Le prêt au taux prescrit est l'une des stratégies de fractionnement les plus puissantes pour les couples qui **n'ont pas encore 65 ans** (et ne peuvent donc pas utiliser le T1032) ou qui ont des placements non enregistrés importants.
 
-**Conditions essentielles :** Le prêt doit être documenté par écrit, et les intérêts doivent être effectivement payés avant le 30 janvier de l'année suivante, chaque année.
+**Comment ça fonctionne :** Le conjoint à revenu élevé prête formellement de l'argent au conjoint à revenu faible au **taux prescrit de l'ARC** (actuellement 3 %). Le conjoint emprunteur investit les fonds. Tous les revenus de placement *au-delà* des intérêts payés lui appartiennent fiscalement — imposés à son taux marginal plus bas.
+
+**Exemple — Jerry et Ted :** 1 000 000 $ en placements non enregistrés, rendement annuel de 6 %.
+- Rendement de placement : 60 000 $/an
+- Intérêts au taux prescrit (3 %) : 30 000 $/an (versés en retour à Jerry)
+- Montant transféré au conjoint à faible revenu : 30 000 $/an, imposé à son taux plus bas
+- **Économie fiscale annuelle : ~7 164 $/an** (en supposant une différence marginale de 20 points de pourcentage)
+- Sur 10 ans : **71 640 $ d'économies fiscales**
+
+**Conditions de conformité ARC — toutes obligatoires :**
+1. **Convention de prêt écrite** — documentée formellement (consultez un notaire ou comptable)
+2. **Intérêts payés avant le 30 janvier** de chaque année, sans exception — si un paiement est manqué, les règles d'attribution s'appliquent *de façon permanente* à ce prêt
+3. Le prêteur déclare les intérêts reçus ; l'emprunteur les déduit dans sa déclaration
+4. Les deux conjoints doivent déclarer correctement — l'ARC vérifie les deux déclarations
+
+**Avantage clé — taux gelé à la signature :** Le taux prescrit est fixé au moment du prêt et reste figé pour toute la durée du prêt, quelle que soit l'évolution future du taux prescrit. Un prêt à 3 % conclu aujourd'hui reste à 3 % pour toujours.
+
+**Règles d'attribution si c'est informel :** Si vous donnez ou transférez simplement de l'argent à votre conjoint pour l'investir dans un compte non enregistré, les revenus de placement vous sont réattribués fiscalement. C'est la structure de prêt formel documenté qui crée l'opportunité de fractionnement.
 
 ### Don au CELI du conjoint
 

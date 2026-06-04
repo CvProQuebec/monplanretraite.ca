@@ -2,11 +2,21 @@
 title: When Can I Retire? - The Different Ages and What This Changes in Your Portfolio
 slug: retirement-ages-portfolio
 date: '2026-02-09'
-lastUpdated: '2026-02-27'
-excerpt: Retiring is no longer a binary decision where you work until 65 and then stop completely. Today, retirement planning offers remarkable flexibility, but this freedom of choice comes with financial complexity that must be mastered.
+lastUpdated: '2026-05-13'
+excerpt: Retiring is no longer a binary decision where you work until 65 and then stop completely. Modern retirement includes phased transitions, part-time work options, and the RRSP Meltdown strategy. Discover the three phases of retirement and how to optimize your planning for ages 55 through 80+.
 category: Retirement Basics
 language: en
+tags:
+  - retirement
+  - phased retirement
+  - CPP/QPP
+  - OAS
+  - RRSP Meltdown
+status: published
+readingTime: 15
+oqlfChecked: false
 relatedSlugFr: quand-puis-je-prendre-ma-retraite-les-differents-ages-et-ce-que-cela-change-dans-votre-portefeuille
+relatedSlugEn: retirement-ages-portfolio
 ---
 
 # When Can I Retire? - The Different Ages and What This Changes in Your Portfolio
@@ -54,7 +64,67 @@ According to available analyses, here are the approximate break-even thresholds:
 
 A crucial factor to consider: life expectancy has considerably increased. 100 years ago, it was 52 years, compared to 82 years currently, with upward projections. This trend favors benefit deferral strategies.
 
-## Portfolio Optimization Strategies
+## 🎯 **The Three Phases of Retirement: Beyond Binary Thinking**
+
+Modern retirement isn't simply "working" or "retired." Many Canadians experience three distinct phases:
+
+### **Phase 1: Exploration Phase (Ages 55-65)**
+- Partial retirement or part-time work
+- High activity and travel
+- Test what full retirement will feel like
+- Highest spending phase
+
+### **Phase 2: Sweet Spot Phase (Ages 65-75)**
+- Full retirement begins
+- Good health, full mobility
+- Optimal balance of freedom and ability
+- Moderate, stable spending
+
+### **Phase 3: Healthcare Phase (Ages 75+)**
+- Possible health complications
+- Reduced mobility, travel may decrease
+- Increased healthcare costs
+- Planning for care needs (home support, residence)
+
+**Strategy**: Don't plan for a uniform retirement. Budget for higher spending in Phase 1, stable in Phase 2, and adjusted healthcare in Phase 3.
+
+---
+
+## 🔄 **Phased Retirement: Test Run Your Retirement**
+
+One of the most significant retirement trends is **phased retirement** — transitioning gradually from full-time work to complete retirement. This approach offers financial and psychological advantages:
+
+### **Why Test Your Retirement First?**
+
+Many retirees discover that their spending plans were inaccurate. By testing retirement for 6-12 months through part-time work or a sabbatical, you can:
+
+- **Verify your actual spending needs** (versus theoretical estimates)
+- **Adjust your investment strategy** based on real experience
+- **Maintain social connections** through part-time work
+- **Reduce withdrawal pressure** on savings during the test phase
+- **Defer government benefits strategically** (CPP/QPP/OAS)
+
+### **Part-Time Work Post-60: Financial and Psychological Benefits**
+
+In Quebec, working part-time after age 60 (or even 65) offers unique advantages:
+
+**Financial benefits:**
+- Continue earning income, reducing RRSP withdrawal pressure
+- Defer CPP/QPP, increasing future benefits by 0.6% per month delayed
+- Maintain professional identity and social contacts
+- Flexibility to adjust work hours as health changes
+
+**Psychological benefits:**
+- Structure and purpose during early retirement
+- Gradual identity transition away from work
+- Community and social engagement
+- Confidence that you're not leaving income "on the table"
+
+**Example**: Marie starts part-time consulting at 62, earning $25,000/year, working 20 hours/week. This delays her need to withdraw from RRSPs, allows her CPP to grow, and provides a 2-year test run before full retirement at 64.
+
+---
+
+## 📊 **Portfolio Optimization Strategies**
 
 ### The 60% to 80% Rule
 
@@ -81,6 +151,22 @@ Analyses show that withdrawal order can have a significant impact on your final 
 3. **Optimal balanced withdrawals:** Final net balance of $28,250
 4. **Income splitting between spouses:** Final net balance of $42,000
 5. **Government benefit deferral:** Final net balance of $279,000
+
+### **Advanced Strategy: The RRSP Meltdown Approach**
+
+For high-income retirees with substantial RRSPs, the **RRSP Meltdown Strategy** offers significant tax savings:
+
+**How it works:**
+- Retire at 60-65, but **don't wait until 71** to touch your RRSP
+- Between ages 60-71 (before mandatory RRIF conversion), deliberately withdraw from your RRSP at low tax rates
+- Reinvest after-tax proceeds into your TFSA, building a permanently tax-free asset base
+- By age 71, your RRSP balance is much lower, reducing mandatory RRIF withdrawals and lifetime tax burden
+
+**Example**: A couple with an $800,000 RRSP could save $100,000-$150,000 in lifetime taxes by strategically melting down their RRSP between ages 60-71, while building $400,000+ in tax-free TFSA assets.
+
+**Key requirement**: You must have other income sources (pensions, part-time work, non-registered savings) to live on while executing the strategy.
+
+**[Read the complete RRSP Meltdown guide for full details.](./rrsp-meltdown-strategy-retire-early-tax-efficiently.md)**
 
 ## System News and Adaptations
 

@@ -1,15 +1,19 @@
 ---
-title: Quand puis-je prendre ma retraite? - Les différents âges et ce que cela change dans votre portefeuille
+title: Quand puis-je prendre ma retraite ? – Les différents âges et ce que cela change dans votre portefeuille
 slug: quand-puis-je-prendre-ma-retraite-les-differents-ages-et-ce-que-cela-change-dans-votre-portefeuille
 date: '2026-02-09'
-lastUpdated: '2026-03-16'
-excerpt: Prendre sa retraite n'est plus une décision binaire où l'on travaille jusqu'à 65 ans pour ensuite arrêter complètement. Aujourd'hui, la planification de la retraite offre une flexibilité remarquable, mais cette liberté de choix s'accompagne d'une complexité financière qu'il faut absolument maîtriser.
+lastUpdated: '2026-05-13'
+excerpt: La retraite n'est plus une décision binaire où vous travaillez jusqu'à 65 ans puis arrêtez complètement. La retraite progressive, le travail à temps partiel, et la stratégie de dégel du REER offrent une flexibilité remarquable. Découvrez les trois phases de retraite et comment optimiser votre planification pour les âges 55 à 80+.
 category: Les bases de la retraite
 language: fr
 tags:
   - retraite
+  - retraite progressive
+  - RRQ/CPP
+  - SV/OAS
+  - dégel REER
 status: published
-readingTime: 5
+readingTime: 15
 oqlfChecked: false
 relatedSlugFr: quand-puis-je-prendre-ma-retraite-les-differents-ages-et-ce-que-cela-change-dans-votre-portefeuille
 relatedSlugEn: retirement-ages-portfolio
@@ -46,6 +50,66 @@ Depuis 2024, vous pouvez reporter votre rente RRQ jusqu'à 72 ans (auparavant 70
 **Montant maximal mensuel à 72 ans :** 2 275,60 $
 
 Cette stratégie est particulièrement avantageuse si vous êtes en bonne santé, avez une longévité familiale élevée et disposez d'autres sources de revenus.
+
+## 🎯 **Les trois phases de retraite : Au-delà de la pensée binaire**
+
+La retraite moderne n'est pas simplement « travailler » ou « être retraité ». Beaucoup de Québécois connaissent trois phases distinctes :
+
+### **Phase 1 : Phase d'exploration (55-65 ans)**
+- Retraite partielle ou travail à temps partiel
+- Activités intenses et voyages
+- Test de ce que sera la retraite complète
+- Phase de dépenses plus élevées
+
+### **Phase 2 : Phase optimale (65-75 ans)**
+- Début de la retraite complète
+- Bonne santé, mobilité complète
+- Équilibre optimal entre liberté et capacités
+- Dépenses modérées et stables
+
+### **Phase 3 : Phase de soins de santé (75 ans et plus)**
+- Possibles complications de santé
+- Mobilité réduite, les voyages peuvent diminuer
+- Augmentation des frais de santé
+- Planification des besoins en soins (aide à domicile, résidence)
+
+**Stratégie** : Ne planifiez pas pour une retraite uniforme. Budgétisez pour des dépenses plus élevées en phase 1, stables en phase 2, et ajustées selon la santé en phase 3.
+
+---
+
+## 🔄 **La retraite progressive : Testez votre retraite en amont**
+
+L'une des tendances majeures en retraite est la **retraite progressive** – une transition graduelle du travail à temps plein vers la retraite complète. Cette approche offre des avantages financiers et psychologiques :
+
+### **Pourquoi tester votre retraite d'abord ?**
+
+Beaucoup de retraités découvrent que leurs plans de dépenses étaient inexacts. En testant la retraite pendant 6 à 12 mois par le travail à temps partiel ou un congé sabbatique, vous pouvez :
+
+- **Vérifier vos besoins de dépenses réels** (versus les estimations théoriques)
+- **Ajuster votre stratégie d'investissement** selon l'expérience réelle
+- **Maintenir les liens sociaux** grâce au travail à temps partiel
+- **Réduire la pression de retrait** sur vos épargnes pendant la période de test
+- **Reporter vos prestations gouvernementales stratégiquement** (RRQ/SV)
+
+### **Travail à temps partiel après 60 ans : Avantages financiers et psychologiques**
+
+Au Québec, travailler à temps partiel après 60 ans (ou même 65 ans) offre des avantages uniques :
+
+**Avantages financiers :**
+- Continuer à gagner un revenu, réduisant la pression de retrait du REER
+- Reporter le RRQ, augmentant les prestations futures de 0,6 % par mois
+- Maintenir votre identité professionnelle et vos contacts sociaux
+- Flexibilité pour ajuster les heures de travail selon l'évolution de votre santé
+
+**Avantages psychologiques :**
+- Structure et objectif durant les premiers mois de retraite
+- Transition graduelle d'identité loin du travail
+- Engagement communautaire et relations sociales
+- Confiance que vous ne laissez pas du revenu « sur la table »
+
+**Exemple** : Marie commence comme consultante à temps partiel à 62 ans, gagnant 25 000 $/année, travaillant 20 heures/semaine. Cela repousse son besoin de retirer du REER, permet à son RRQ de croître, et offre une période de test de 2 ans avant sa retraite complète à 64 ans.
+
+---
 
 ## L'impact sur votre portefeuille : analyse des scénarios
 
@@ -87,6 +151,24 @@ Les analyses montrent que l'ordre de décaissement peut avoir un impact signific
 3. **Retraits équilibrés optimaux :** Solde net final de 28 250 $
 4. **Fractionnement des revenus entre conjoints :** Solde net final de 42 000 $
 5. **Report des prestations gouvernementales :** Solde net final de 279 000 $
+
+### **Stratégie avancée : L'approche du dégel REER**
+
+Pour les retraités à revenus élevés ayant un REER substantiel, la **stratégie de dégel du REER** offre d'importantes économies fiscales :
+
+**Comment ça fonctionne :**
+- Prenez votre retraite à 60-65 ans, mais **n'attendez pas jusqu'à 71 ans** pour toucher votre REER
+- Entre 60 et 71 ans (avant la conversion obligatoire en FERR), retirez délibérément de votre REER à des taux d'imposition faibles
+- Réinvestissez les montants nets dans votre CELI, constituant une base d'actifs permanente sans impôt
+- À 71 ans, votre solde REER est beaucoup plus bas, réduisant les retraits obligatoires en FERR et l'impôt à vie
+
+**Exemple** : Un couple avec un REER de 800 000 $ pourrait économiser 100 000 $ à 150 000 $ en impôts à vie en dégel stratégique entre 60 et 71 ans, tout en constituant 400 000 $ ou plus en actifs CELI sans impôt.
+
+**Condition clé** : Vous devez disposer d'autres sources de revenu (pensions, travail à temps partiel, épargnes non enregistrées) pour vivre pendant l'exécution de la stratégie.
+
+**[Lisez le guide complet du dégel REER pour plus de détails.](./strategie-degel-reer-retraite-anticipee-efficacite-fiscale.md)**
+
+---
 
 ## Les nouveautés et adaptations du système
 

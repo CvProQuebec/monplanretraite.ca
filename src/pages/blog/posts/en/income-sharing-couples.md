@@ -2,7 +2,7 @@
 title: How to Share Retirement Income and Save on Taxes
 slug: income-sharing-couples
 date: '2026-02-18'
-lastUpdated: '2026-02-18'
+lastUpdated: '2026-05-22'
 excerpt: 'In retirement, sharing income with your spouse can save you $2,000 to $8,000 per year in taxes and protect your OAS. A practical guide for couples: form T1032, CPP/QPP pension sharing, and concrete strategies for your situation.'
 category: Couple & Family
 language: en
@@ -123,6 +123,38 @@ The higher-earning spouse contributes to the partner's RRSP. At retirement, the 
 
 ---
 
+### Method 4 — Prescribed Rate Loan: Income Splitting Before Age 65
+
+The prescribed rate loan is the most effective method for couples **under 65** who can't yet use T1032 pension splitting, or for any couple with a large non-registered (taxable) account.
+
+**How it works:** The higher-income spouse formally lends money to the lower-income spouse at the CRA's **prescribed interest rate** (currently 3%). The lower-income spouse invests the funds. All investment returns *above* the interest paid belong to the borrowing spouse — taxed at their lower rate.
+
+**Example — Jerry & Ted:** $1,000,000 in non-registered investments, 6% annual return.
+- Investment return: $60,000/year
+- Interest charged at 3%: $30,000/year (paid back)
+- Net transferred to lower-income spouse: $30,000/year at their lower rate
+- **Annual tax savings: ~$7,164/year** (assuming 20 percentage-point marginal rate gap)
+- Over 10 years: **$71,640 in saved taxes**
+
+**CRA compliance — all required:**
+1. Written loan agreement (formal documentation — consult a lawyer or accountant)
+2. Interest paid by **January 30** each year without exception — missing even one payment makes attribution rules apply *permanently* to that loan
+3. Lender declares the interest; borrower deducts it — both returns must match
+4. Rate is **frozen at signing** — a 3% loan made today stays at 3% even if the CRA prescribed rate rises later
+
+**Attribution trap:** If you simply give or informally transfer money to a spouse to invest in a non-registered account, investment income is attributed back to *you*. The formal documented loan is what creates the splitting opportunity.
+
+| Situation | Recommended Method |
+|---|---|
+| You have RRIF income or an employer pension | T1032 pension splitting |
+| Large CPP/QPP gap between spouses | CPP/QPP pension sharing |
+| Not yet retired, significant income gap | Spousal RRSP |
+| Large non-registered account, any age | **Prescribed rate loan** |
+| Your income approaches $95,323 | Splitting to protect OAS |
+| Similar income on both sides | Little or no splitting advantage |
+
+---
+
 ## 🛡️ Protecting OAS Through Income Sharing
 
 OAS can be clawed back if your individual income exceeds **$95,323 in 2026**. Every dollar above this threshold costs you 15 cents of OAS.
@@ -138,13 +170,7 @@ Income splitting can therefore serve **two purposes simultaneously**: reduce tax
 
 ## 📊 Comparison Table: Which Method for You?
 
-| Your Situation | Recommended Method |
-|----------------|-------------------|
-| You have RRIF income or an employer pension | T1032 pension splitting |
-| Large gap in your CPP/QPP amounts | CPP/QPP pension sharing |
-| Not yet retired, significant income gap | Spousal RRSP |
-| Your income approaches $95,323 | Splitting to protect OAS |
-| Similar income on both sides | Little or no splitting advantage |
+*(See updated table in Method 4 above — now includes prescribed rate loan)*
 
 ---
 

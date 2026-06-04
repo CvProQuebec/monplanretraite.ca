@@ -2,7 +2,7 @@
 title: 'REER vs CELI : le guide décisionnel complet pour maximiser votre épargne-retraite'
 slug: reer-vs-celi-le-guide-decisionnel-complet-pour-maximiser-votre-epargne-retraite
 date: '2026-01-09'
-lastUpdated: '2026-01-09'
+lastUpdated: '2026-05-13'
 excerpt: REER ou CELI? La réponse peut vous faire économiser des dizaines de milliers de dollars en impôts. Découvrez les 10 facteurs critiques — y compris la protection des créanciers, la cotisation patronale et le choix de l'âge FERR — avec notre guide décisionnel mis à jour pour 2026.
 category: Les bases de la retraite
 language: fr
@@ -13,7 +13,7 @@ tags:
   - fiscalité
   - retraite
 status: published
-readingTime: 15
+readingTime: 17
 oqlfChecked: false
 relatedSlugFr: reer-vs-celi-le-guide-decisionnel-complet-pour-maximiser-votre-epargne-retraite
 relatedSlugEn: rrsp-vs-tfsa-the-complete-decision-guide-to-maximize-your-retirement-savings
@@ -21,7 +21,7 @@ relatedSlugEn: rrsp-vs-tfsa-the-complete-decision-guide-to-maximize-your-retirem
 
 # REER vs CELI : le guide décisionnel complet pour maximiser votre épargne-retraite
 
-*Mis à jour le 1er mars 2026 | Lecture : 15 minutes*
+*Mis à jour le 4 mai 2026 | Lecture : 17 minutes | Version 2.1 — LLP, CELIAPP enrichi, cumul droits*
 
 **REER ou CELI? Cette question hante tous les épargnants québécois. La réponse peut vous faire économiser des dizaines de milliers de dollars en impôts. Découvrez la stratégie optimale selon votre situation avec notre guide décisionnel complet — mis à jour pour 2026, exemples concrets inclus.**
 
@@ -372,6 +372,104 @@ Pour les couples, le REER reste optimal. Pour les legs aux enfants adultes, le C
 
 ---
 
+## 💡 **6 Erreurs courantes du CELI qui coûtent des milliers aux retraités**
+
+Bien que le CELI soit « plus simple » que le REER, les erreurs peuvent quand même être coûteuses. Voici les six pièges les plus courants:
+
+### **Erreur CELI #1: Penser que le droit de cotisation est illimité**
+
+**Le piège**: Beaucoup supposent que le droit CELI s'accumule indéfiniment comme le REER. Ce n'est pas le cas.
+
+**La réalité**: Votre cumul maximal est de 109000$ (en 2026). Chaque année, vous pouvez cotiser seulement jusqu'à votre droit disponible. Si vous avez cotisé 20000$ en 2024 alors que vous aviez seulement 14000$ de droit, vous devez une **pénalité de 1% mensuelle** sur l'excédent de 6000$ **jusqu'à ce que vous le retiriez**.
+
+**Exemple**: Derek a retiré 30000$ de son CELI en 2024 (pensant que l'intégralité des 37000$ gagnés en droit était disponible) et a cotisé le tout immédiatement pour investir. Il a oublié que son droit cumulatif était seulement de 75000$; il a créé un excédent de 37000$. À 1% mensuelle, il a dû **4440$ de pénalités** avant de corriger.
+
+**Prévention**: Vérifiez toujours votre Avis de cotisation de l'ARC montrant votre droit CELI exact avant de cotiser.
+
+### **Erreur CELI #2: Oublier que le droit retiré revient seulement le 1er janvier**
+
+**Le piège**: Vous avez besoin de 5000$ pour une urgence en novembre, alors vous retirez de votre CELI. Vous pensez pouvoir recotiser en décembre... vous ne pouvez pas.
+
+**La réalité**: Quand vous retirez du CELI, le droit **disparaît pour cette année civile**. Il revient le 1er janvier à 12h01. Si vous retirez et recotisez la même année, vous créez un excédent.
+
+**Exemple**: Lisa a retiré 10000$ de son CELI le 15 novembre 2025 pour une réparation automobile. Elle a reçu un boni de Noël et a tenté de recotiser les 10000$ le 10 décembre 2025, pensant que son droit était rétabli. Elle a créé un excédent de 10000$ et a dû une pénalité de 1% mensuelle. Son droit disponible est revenu le 1er janvier 2026.
+
+**Prévention**: Utilisez votre CELI pour les vraies urgences seulement, et ne vous attendez pas à recotiser la même année. Si vous avez besoin de flexibilité, gardez plutôt des fonds dans un compte d'épargne ordinaire.
+
+### **Erreur CELI #3: Investir très prudemment (obligations/CPG)**
+
+**Le piège**: Les gens traitent le CELI comme un compte d'épargne à intérêt élevé, achetant des CPG ou des obligations.
+
+**Pourquoi c'est une erreur**: L'**avantage entier du CELI est la croissance libre d'impôt**. Si vous gagnez 4% sur un CPG, le statut libre d'impôt vous épargne peut-être 160$/année sur 10000$ (à 40% d'impôt). Mais si vous gagnez 6% dans un portefeuille diversifié, le statut libre d'impôt vous épargne 2400$/année.
+
+**Les mathématiques**: Sur 30 ans, la différence entre CPG CELI à 4% vs actions CELI à 6% se compose pour **plus de 50000$ en richesse perdue** (sur une contribution initiale de 10000$).
+
+**Meilleure approche**: Utilisez votre CELI pour des **placements axés sur la croissance** (actions, fonds communs de placement, FNB de croissance). Utilisez votre REER pour les CPG et obligations puisque vous obtenez une déduction fiscale de toute façon et la croissance est modeste.
+
+### **Erreur CELI #4: Oublier le double-comptage des cotisations**
+
+**Le piège**: Vous cotisez 7000$ à votre CELI chaque année fidèlement. Une année, vous retirez 3000$, pensez que vous avez 3000$ de droit supplémentaire, et cotisez 10000$. Vous avez maintenant créé un excédent de 3000$.
+
+**Comment ça fonctionne**:
+- Votre droit annuel = 7000$ (2026)
+- Vous retirez 3000$ en cours d'année
+- Votre **droit 2026 est toujours seulement de 7000$** (pas 10000$)
+- Si vous cotisez 10000$, vous avez dépassé votre limite 2026 de 3000$
+
+**Prévention**: Suivi soigneux de vos cotisations et retraits tout au long de l'année. Le droit des retraits ne augmente pas votre **même** limite annuelle — seulement celle de l'année suivante.
+
+### **Erreur CELI #5: Utiliser le CELI pour le trading court terme au lieu de croissance long terme**
+
+**Le piège**: Vous voyez votre CELI comme un compte de courtage, achetant et vendant fréquemment les actions pour « battre le marché ».
+
+**Pourquoi ça échoue**:
+- Les frais de courtage (commissions, écarts cours-demande) érodent les rendements
+- Le trading fréquent génère des décisions émotionnelles (vendre bas, acheter haut)
+- Votre CELI est **gaspillé** sur les gains court terme; il est conçu pour la composition long terme libre d'impôt
+
+**La recherche**: Les études montrent que 80%+ des traders actifs sous-performent une simple stratégie d'achat et conservation d'indice. Le statut libre d'impôt ne fait pas magiquement de vous un meilleur trader.
+
+**Meilleure approche**: Utilisez votre CELI pour un portefeuille passif et diversifié. La beauté du CELI est que vous ne payez jamais d'impôt sur les gains — que ces gains soient 5% ou 50%. C'est l'avantage; utilisez-le pour l'accumulation long terme.
+
+### **Erreur CELI #6: Ne pas maximiser les CELI des deux conjoints en couple**
+
+**Le piège**: Un conjoint maximalise son CELI, tandis que l'autre « n'a pas l'argent » pour cotiser et laisse le droit inutilisé.
+
+**L'opportunité**: Un couple peut cotiser **14000$/année combinés** (2026). Si un conjoint n'a pas assez de revenus, le conjoint au revenu plus élevé peut:
+1. Donner l'argent à l'autre conjoint
+2. Que cet autre conjoint cotise à son propre CELI
+3. La cotisation est personnelle; aucune règle d'attribution s'applique (contrairement au REER)
+
+**Exemple**: Marc gagne 100000$, sa femme Sarah gagne 20000$. Marc a maximisé son CELI, mais Sarah a laissé le sien vide « parce qu'elle ne gagne pas beaucoup ». Marc peut donner de l'argent à Sarah, Sarah cotise à son CELI, et ils accumulent 14000$/année en croissance libre d'impôt au lieu de 7000$.
+
+**Prévention**: Les deux conjoints devraient maximiser leurs CELI. C'est une énorme opportunité manquée sinon.
+
+---
+
+## 🧠 **Le facteur psychologique: Pourquoi la plupart des gens choisissent mal**
+
+Au-delà des mathématiques, la recherche comportementale révèle que les biais psychologiques sabotent la planification de retraite:
+
+### **La mentalité d'accumulation vs la réalité de dépense**
+
+**Le biais**: 68% des détenteurs de CELI sondés en 2024 ont signalé être « psychologiquement mal à l'aise » de dépenser de leur CELI, même à la retraite. Ils ont accumulé la richesse libre d'impôt mais ne pouvaient pas en jouir.
+
+**Pourquoi c'est important**: Un CELI n'a **aucun retrait obligatoire**. Vous pouvez le conserver votre vie entière intact. Cela crée un piège psychologique: les épargnants voient le solde du CELI croître et se sentent obligés de le préserver, le traitant comme un compte héritage au lieu d'une source de revenu de retraite.
+
+**L'avantage du REER ici**: Avec les retraits FERR obligatoires commençant à 71 ans, les retraits forcés aident psychologiquement les retraités. Ils surpassent la mentalité d'accumulation et légitimisent la dépense de leur propre argent.
+
+**Recommandation**: Si vous savez que vous avez du mal à dépenser votre épargne, le REER pourrait être **psychologiquement meilleur pour vous**, malgré l'impôt. La structure de retrait forcée crée la permission de dépenser.
+
+### **Le problème du « revenu invisible » avec les CELI**
+
+**Le biais**: Les retraits CELI n'apparaissent jamais comme « revenu » sur votre déclaration fiscale. Cela crée l'illusion que vous ne dépensez pas de vrai argent.
+
+**Impact réel**: Les retraités dépensent souvent trop des CELI parce que les retraits semblent « sans conséquence » par rapport aux retraits FERR (qui réduisent le revenu net après impôt disponible). Cela peut mener à l'épuisement prématuré du CELI.
+
+**Les mathématiques**: Un couple avec 300000$ en CELI pourrait retirer 20000$/année en pensant que c'est « infini », mais à ce rythme, le compte s'épuise en 15 ans. Le statut « sans impôt » crée une fausse impression d'abondance.
+
+---
+
 ## 🛠️ **Outil décisionnel : trouvez VOTRE stratégie optimale**
 
 ### **Questionnaire en 10 questions**
@@ -532,6 +630,67 @@ Pour les couples, le REER reste optimal. Pour les legs aux enfants adultes, le C
 - Utiliser les CELI des deux conjoints pour doubler les droits
 - Après 65 ans : fractionner jusqu'à 50 % des revenus FERR
 - Équilibrer les retraits futurs pour rester sous le seuil SV de 95 323 $
+
+### **Q: Les retraits de mon CELI comptent-ils comme revenu à la retraite? Affecteront-ils mes allocations gouvernementales?**
+
+**R**: Non — il s'agit d'une incompréhension critique.
+
+Les retraits CELI sont **complètement invisibles** à l'ARC et ne comptent pas comme revenu pour aucune raison:
+- ❌ Ne réduisent pas votre SRG (Supplément de revenu garanti)
+- ❌ Ne déclenchent pas la récupération SV (Sécurité de la vieillesse)
+- ❌ N'affectent pas votre admissibilité aux allocations provinciales
+- ❌ N'apparaissent pas sur votre déclaration fiscale
+- ❌ N'augmentent pas votre revenu imposable
+
+**Pourquoi c'est important**: Si vous êtes un retraité vivant avec un revenu modeste (disons, 30000$ du RRQ), vous pouvez retirer 50000$ de votre CELI et rester admissible aux allocations SRG comme si vous gagniez seulement 30000$. Essayez avec un retrait FERR — les 50000$ entiers compteraient comme revenu et élimineraient probablement votre SRG.
+
+**Exemple concis**: Robert, 72 ans, reçoit 18000$/année de RRQ. Il a 200000$ en CELI. Il a besoin de 25000$ pour une rénovation majeure. S'il retire de son FERR (solde: 150000$), le retrait de 25000$ compte comme revenu; son revenu total devient 43000$, éliminant son supplément SRG (~1200$/mois). S'il retire de son CELI, son revenu reste 18000$ aux fins des allocations, et il garde son SRG. **Différence: 14400$/année en allocations perdues**.
+
+**C'est le pouvoir secret du CELI pour les retraités à revenus modestes** — le gouvernement subsidie votre SRG tandis que vous retirez libre d'impôt de votre CELI. Planifiez les retraits stratégiquement pour maximiser cet avantage.
+
+### **Q : Qu'est-ce que le Régime d'apprentissage (RPA/LLP)?**
+
+**R :** Le LLP (Lifelong Learning Plan / Régime d'apprentissage) est un cousin du RAP, **très peu utilisé** mais **très puissant pour les étudiants en formation continue**.
+
+**Avantages** :
+- Retrait jusqu'à **35 000 $** du REER (par personne) pour études/formation/perfectionnement
+- Pas d'impôt immédiat sur le retrait
+- Remboursement obligatoire sur 10 ans (vs 15 ans pour RAP)
+- Vous et votre conjoint pouvez chacun retirer **70 000 $ combinés**
+
+**Qui est admissible** : 
+- Inscrit (ou sera inscrit) à un programme d'études à temps plein dans une université, cégep ou école professionnelle canadienne
+- Pas de limite d'âge (contrairement au RAP pour les premiers achetants seulement)
+
+**Exemple — Alexandra, 45 ans, retour aux études**
+- Solde REER : 150 000 $
+- Retrait LLP : 35 000 $ → sans impôt
+- Finance ses études 2026-2029 : 8 750 $/an
+- Remboursement obligatoire 2029-2039 : 3 500 $/an
+- Résultat : Financement non imposable de retour en formation!
+
+**Important** : Consultez l'ARC pour confirmation d'admissibilité avant le retrait. Le programme est moins connu que le RAP et les critères sont stricts.
+
+### **Q : CELIAPP — un meilleur RAP?**
+
+**R :** **Oui, pour les premiers achetants.** Le CELIAPP (Compte d'épargne libre d'impôt pour l'achat d'une première propriété) combine les avantages des deux mondes:
+
+**Avantages du CELIAPP (vs RAP traditionnel)** :
+- Déduction REER sur vos cotisations (crédit d'impôt immédiat)
+- Retrait **libre d'impôt** pour achat première propriété
+- Pas de remboursement obligatoire (contrairement au RAP)
+- Droits accumulés annuellement (8 000 $/an, max 40 000 $ sur 5 ans)
+- Couple peut combiner : **80 000 $ libres d'impôt**
+
+**Limite** : Premiers achetants seulement; programme temporaire (revoir en 2027)
+
+**Exemple — Couple Marchand, tous deux premiers achetants**
+- Cotisations 2024-2026 : 8 000 $/an chacun × 2 ans = 32 000 $ combinés
+- Déduction REER (à 40 % chacun) : 12 800 $ de crédits d'impôt
+- Retrait pour maison : 32 000 $ + gains accumulés, **0 impôt**
+- Économies vs RAP traditionnel : **5 000 $+**
+
+**Conseil** : Si vous êtes premiers achetants, **priorité absolue au CELIAPP avant le RAP**.
 
 ---
 
