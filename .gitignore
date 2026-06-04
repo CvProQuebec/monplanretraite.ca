@@ -23,12 +23,24 @@ dist-ssr
 *.sln
 *.sw?
 
-# Environment variables
+# Environment variables — ne jamais commiter
 .env
 .env.local
+.env.production
 .env.development.local
 .env.test.local
 .env.production.local
+.env.*.local
+
+# Pages de test/debug accessibles publiquement
+public/test-*.html
+dist/test-*.html
+
+# Scripts temporaires de diagnostic (dev uniquement)
+diagnostic-*.js
+diagnostic-*.cjs
+test-*.js
+test-*.cjs
 
 # 🔒 DOCUMENTATION SENSIBLE - PROTECTION PROPRIÉTÉ INTELLECTUELLE
 private-docs/
@@ -84,3 +96,8 @@ reports/security/zap-baseline-report.html
 reports/security/zap-baseline-report.json
 reports/latest-npm-audit.json
 .claude/worktrees/
+
+# Codex local overrides and runtime state
+.codex/local*
+.codex/tmp/
+.codex/cache/
