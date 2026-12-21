@@ -2,7 +2,7 @@
 title: Comment économiser sur vos impôts de retraité
 slug: comment-economiser-sur-vos-impots-de-retraite
 date: '2026-03-11'
-lastUpdated: '2026-03-11'
+lastUpdated: '2026-05-04'
 excerpt: À la retraite, vous avez plus de contrôle fiscal qu'à n'importe quel autre moment de votre vie. Découvrez les 7 stratégies expertes — emplacement des placements, micro-FERR à 65 ans, dons de titres, éviter la récupération SV 95 323 $ — pour garder des dizaines de milliers de dollars de plus.
 category: Fiscalité
 language: fr
@@ -13,7 +13,7 @@ tags:
   - FERR
   - fractionnement
 status: published
-readingTime: 13
+readingTime: 16
 oqlfChecked: false
 relatedSlugFr: comment-economiser-sur-vos-impots-de-retraite
 relatedSlugEn: saving-taxes-retirement
@@ -21,7 +21,7 @@ relatedSlugEn: saving-taxes-retirement
 
 # Comment économiser sur vos impôts de retraité
 
-*Mis à jour le 1er mars 2026 | Lecture : 13 minutes*
+*Mis à jour le 4 mai 2026 | Lecture : 16 minutes | Version 2.1 — Enrichie GIS, dégel anticipé, ordre optimal*
 
 **Bonne nouvelle : à la retraite, vous avez plus de contrôle sur votre facture fiscale qu'à n'importe quel autre moment de votre vie. Quand vous étiez salarié, l'impôt était retenu à la source — vous n'aviez aucun choix. Maintenant, *vous* décidez combien retirer, de quelle source, et quand. Ce contrôle vaut des dizaines de milliers de dollars si vous l'utilisez intelligemment.**
 
@@ -67,6 +67,30 @@ Même montant, même personne. La différence? La *source* du revenu.
 | Premier palier fédéral (revenu ≤ 57 375 $) | **14 %** (réduit de 15 %) |
 | OAS mensuelle (65–74 ans) | ~734 $/mois |
 | OAS mensuelle (75 ans et plus) | ~807 $/mois (bonification de 10 %) |
+| GIS mensuel 2026 | ~327 $/mois (célibataire) |
+| Plafond revenu GIS (célibataire) | ~21 000 $ environ |
+
+---
+
+## ⚠️ **Attention : OAS vs GIS — deux systèmes distincts**
+
+Beaucoup de retraités confondent la **récupération OAS** et le **GIS** — ce sont deux mécanismes différents avec des seuils différents :
+
+### OAS (Sécurité de la vieillesse) — Récupération à revenus élevés
+- **Seuil 2026** : 95 323 $
+- **Taux de clawback** : 15 ¢ par dollar au-dessus du seuil
+- **Impact** : Vous perdez progressivement votre OAS si revenus trop élevés
+- **Qui est affecté** : Retraités avec revenus de placement, FERR élevés, propriétés locatives
+
+### GIS (Supplement de revenu garanti) — Aide aux revenus faibles
+- **Seuil 2026** : ~21 000 $ de revenu (célibataire)
+- **Impact** : Chaque dollar de revenu réduit votre GIS de 50 ¢
+- **Qui bénéficie** : Retraités avec revenus faibles (moins de 20 000–25 000 $)
+- **Souvent oublié** : Beaucoup d'aînés font des placements qui réduisent leur GIS sans le savoir
+
+**La synergie perverse** : Si vous êtes en zone GIS et faites du rendement dans un compte non enregistré, vous perdez à la fois GIS (50 % de réduction) ET payez de l'impôt (30–50 % selon votre taux marginal). Total: vous gardez seulement 10–20 % des revenus générés!
+
+**Implication pour vos stratégies** : Si votre revenu est < 25 000 $, placer l'argent en CELI ou investissements à rendement faible jusqu'à 65 ans peut vous rapporter des milliers en GIS maintenu.
 
 ---
 
@@ -138,12 +162,22 @@ Même si vous n'avez pas encore besoin de toucher à votre REER, convertissez un
 
 **Pourquoi?** Les retraits FERR après 65 ans constituent un « revenu de pension admissible » donnant droit au **crédit pour revenu de pension** — jusqu'à 2 000 $ de revenu admissible, soit environ **600 $ d'économie d'impôt fédérale + provinciale**.
 
-**La stratégie** :
-1. Convertissez 20 000 $ à 30 000 $ de REER en FERR à 65 ans
-2. Retirez ~12 000 $/an du FERR
-3. Fractionnez 50 % avec votre conjoint(e) → chacun déclare 6 000 $
-4. Chacun réclame le crédit pour revenu de pension
+**La stratégie 2026** :
+1. Convertissez 20 000 $ à 30 000 $ de REER en FERR dès 65 ans (pas plus tard)
+2. Retirez ~12 000 $ à 15 000 $/an du FERR
+3. Fractionnez 50 % avec votre conjoint(e) → chacun déclare 6 000 $ à 7 500 $
+4. Chacun réclame le crédit pour revenu de pension (jusqu'à 2 000 $ x 2 = crédit de ~600 $ chacun)
 5. Résultat : **deux crédits** au lieu d'un → économie doublée
+
+**Exemple : Patrick et Diane, tous deux 65 ans**
+- Patrick convertit 25 000 $ en FERR; retire 12 500 $; fractionne 50 % = 6 250 $ à déclarer
+- Diane reçoit 6 250 $ de revenu fractionnée
+- Chacun réclame crédit pour revenu de pension (600 $ environ)
+- Économie totale : ~1 200 $ par année
+- **Sur 25 ans de retraite : 30 000 $ d'économies**
+- Bonus : à 71 ans, le solde FERR (12 500 $) génère des minimums beaucoup plus petits qu'une plus grande somme
+
+**Important** : La conversion doit se faire dès 65 ans pour que les retraits soient admissibles. Ne pas attendre 71 ans.
 
 ### C) La division de la rente du RRQ
 
@@ -197,7 +231,61 @@ Le report du RRQ et de la SV génère des augmentations permanentes et indexées
 
 Pour une personne dont le RRQ serait de 1 000 $/mois à 65 ans, attendre jusqu'à 70 ans donne **1 420 $/mois** — à vie. Le point d'équilibre (break-even) se situe généralement autour de 78–79 ans.
 
-**La synergie avec le dégel REER** : Reporter le RRQ et la SV libère de l'espace fiscal pour des retraits REER à faible taux entre 60 et 70 ans. Les deux stratégies se renforcent mutuellement (voir l'article sur l'ordre intelligent des retraits pour les détails).
+**La synergie avec le dégel REER** : Reporter le RRQ et la SV libère de l'espace fiscal pour des retraits REER à faible taux entre 60 et 70 ans. Les deux stratégies se renforcent mutuellement (voir la stratégie #5b ci-dessous pour les détails).
+
+### Stratégie 5b — Le dégel anticipé du REER (avant 71 ans)
+
+Une stratégie peu connue mais puissante : **faire des retraits importants du REER entre 60 et 70 ans à des taux d'imposition artificiellement bas**, plutôt que d'attendre 71 ans et d'être forcé de prendre le minimum obligatoire.
+
+**Pourquoi cela marche** :
+1. Entre 60 et 70 ans, vous ne recevez pas encore OAS/RPC complet
+2. Si vous reportez OAS/RPC, vos revenus sont très bas
+3. Vous pouvez retirer du REER sans dépasser les seuils OAS/GIS
+4. Puis à 71 ans, le solde REER restant est plus petit → retraits obligatoires plus petits
+
+**Exemple : Marc, 65 ans**
+- Solde REER : 300 000 $ | RPC/OAS : reportés jusqu'à 70 ans
+- Revenu actuel : 20 000 $ (petit FERR existant seulement)
+- Taux marginal : 20 %
+- Il peut retirer **30 000 $ du REER/an** sans dépasser les seuils OAS
+- **Impôt payé** : 6 000 $ (taux 20 %)
+- À 71 ans, solde REER réduit de 150 000 $ → retraits minimums plus petits
+- **Économie totale sur 6 ans** : 18 000 $ vs attendre à 71 ans
+
+---
+
+## 📊 **Stratégie #5c — L'ordre optimal des retraits (le « withdrawal sequencing »)**
+
+Quand vous avez plusieurs sources de revenus, l'ordre dans lequel vous retirez compte énormément. La plupart des retraités le font au hasard — une perte potentielle de **20 000 $ à 50 000 $** sur une décennie.
+
+### L'ordre optimal : CELI d'abord, FERR en dernier
+
+| Rang | Source | Raison |
+|------|--------|--------|
+| **1️⃣ CELI** | Retirez en premier | 0 % d'impôt + 0 impact OAS/GIS/clawback |
+| **2️⃣ Gains en capital** | Compte non enregistré | 50 % inclusion (taux effectif ~25 %) |
+| **3️⃣ Dividendes** | Compte non enregistré | Taux réduit via crédit de dividende (~15–20 %) |
+| **4️⃣ Intérêts/Revenus** | Compte non enregistré | 100 % imposable (~30–45 %) |
+| **5️⃣ FERR/REER** | Retirer en dernier | 100 % imposable + déclenche clawback OAS |
+
+**Exception** : Si votre revenu est si bas que vous êtes en zone GIS, retirer du FERR peut être **plus cher** que retirer des gains en capital (car GIS baisse aussi).
+
+**Exemple concret : Mélanie, 72 ans, situation simplifiée**
+
+*Situation* :
+- CELI disponible : 50 000 $
+- Compte non enregistré : 80 000 $ (40 000 $ en gains non réalisés)
+- FERR : 100 000 $
+- Besoin annuel : 40 000 $
+
+*Mauvais ordre (FERR d'abord)* :
+- Retirer 40 000 $ du FERR → revenu imposable 40 000 $ → impôt ~9 000 $
+- Dépense totale pour avoir 40 000 $ nets : 49 000 $
+
+*Bon ordre (CELI, puis gains en capital, puis FERR)* :
+- Retirer 40 000 $ du CELI → 0 $ d'impôt → dépense totale 40 000 $
+- Économie annuelle : 9 000 $
+- Sur 20 ans : 180 000 $ d'économies!
 
 ---
 
@@ -247,32 +335,44 @@ En année de revenus élevés (retraits importants, vente d'actifs), un don stra
 
 ---
 
-## 💰 **Exemple concret : Jean et Marie, couple retraité**
+## 💰 **Exemple concret : Jean et Marie, couple retraité 2026**
 
-**Situation :**
-- Jean, 70 ans, FERR de 200 000 $, revenus fixes 40 000 $/an
-- Marie, 67 ans, revenus fixes 25 000 $/an
+**Situation initiale :**
+- Jean, 70 ans, FERR de 200 000 $, revenus fixes 40 000 $/an (RPC/OAS)
+- Marie, 67 ans, revenus fixes 25 000 $/an (RPC/OAS), *éligible au GIS*
 - Aucun CELI utilisé jusqu'ici, droits cumulatifs 109 000 $ chacun
+- Compte non enregistré de 50 000 $ (gains en capital latents)
 
-**Sans optimisation :**
+**Scénario A — Sans optimisation (grave erreur) :**
 - Jean retire 10 800 $ du FERR (minimum obligatoire)
-- Revenu de Jean : 50 800 $ → impôt estimé : ~11 000 $
-- Revenu de Marie : 25 000 $ → impôt estimé : ~3 500 $
-- Impôt du ménage : **14 500 $**
+- Marie ajoute 5 000 $ de revenus de placements
+- Revenu de Jean : 50 800 $ → impôt : ~11 000 $
+- Revenu de Marie : 30 000 $ → dépasse plafond GIS → perte de GIS (327 $/mois = 3 924 $/an)
+- **Impôt + perte GIS : 14 900 $**
 
-**Avec les stratégies 2026 :**
-1. Jean retire le minimum FERR (10 800 $), fractionne 50 % avec Marie → chacun déclare 5 400 $
-2. Jean réclame crédit pour revenu de pension + Marie aussi (via fractionnement)
-3. Surplus FERR (ce qui n'est pas nécessaire) → CELI de Jean
-4. Marie utilise son CELI pour couvrir ses dépenses discrétionnaires
-5. Placement des CPG dans FERR; actions dividendes dans comptes non enregistrés
+**Scénario B — Avec optimisation intelligente 2026 :**
 
-- Revenu imposable de Jean (après fractionnement) : ~45 400 $ → impôt : ~8 200 $
-- Revenu imposable de Marie (après fractionnement) : ~30 400 $ → impôt : ~4 600 $
-- Impôt du ménage : **12 800 $**
-- **Économie annuelle : 1 700 $** → **25 500 $ sur 15 ans**
+1. Jean ne retire QUE le minimum FERR obligatoire (10 800 $) et fractionne 50 % avec Marie
+2. Jean réclame crédit pour revenu de pension + crédit en raison de l'âge
+3. Marie préserve son revenu < 21 000 $ pour conserver le plein GIS (3 924 $/an maintenu!)
+4. Les retraits supplémentaires du couple viennent du CELI (Jean et Marie)
+5. Les placements supplémentaires du compte non enregistré utilisent CELI en priorité
+6. Emplacement optimisé : CPG en FERR, actions en CELI
+7. À 65 ans, Marie convertit 20 000 $ du REER en micro-FERR (futur crédit)
 
-Et si Marie utilisait son CELI pour ses retraits supplémentaires au lieu du compte non enregistré, l'économie additionnelle pourrait doubler sur la durée de la retraite.
+**Résultats optimisés** :
+- Revenu imposable de Jean (après fractionnement) : ~45 400 $ → impôt : ~8 000 $
+- Revenu imposable de Marie (contrôlé ≤ 20 000 $) → impôt : ~800 $ (bas taux)
+- **Marie conserve plein GIS** : 3 924 $/an (271 000 $ sur sa vie de retraite)
+- Impôt total du ménage : **8 800 $**
+
+**Économies annuelles** :
+- Impôt sauvegardé : 11 900 $ vs scénario A
+- GIS conservé : 3 924 $ additionnel
+- **Total année 1 : 15 824 $ d'économies**
+- **Sur 20 ans : ~280 000 $ de différence**
+
+Et si le couple avait aussi appliqué la micro-FERR + dégel anticipé entre 60–70 ans, l'économie additionnelle aurait pu atteindre **400 000 $** sur la durée complète de leur retraite.
 
 ---
 
@@ -298,26 +398,53 @@ Prendre le RRQ à 60 ans et la SV à 65 ans sans évaluation peut coûter des di
 
 Les seuils fiscaux changent (le seuil SV a augmenté de plus de 8 000 $ en un an!), vos soldes de comptes évoluent, et votre situation familiale peut changer. Une révision annuelle en automne — avant la fin de l'année fiscale — peut générer des économies significatives.
 
+### Erreur #6 : Ne pas connaître l'interaction FERR-GIS
+
+**C'est la pire erreur silencieuse** — souvent coûte 10 000 à 20 000 $ de revenus perdus.
+
+Si votre revenu est bas (< 25 000 $), vous êtes probablement admissible au GIS. Mais chaque dollar de revenu de FERR, placement ou location :
+- Réduit votre GIS de 50 ¢
+- Génère 30–50 ¢ d'impôt
+- Total : vous gardez seulement 0–20 ¢ du dollar généré!
+
+**Le piège commun** : Retraité à 62 ans avec 100 000 $ en REER. Il fait :
+- Dégel de 15 000 $/an du REER pour créer « diversification »
+- Revenu passe de 16 000 $ (SV partielle + petit RPC) → 31 000 $ (ajout dégel)
+- Perd tout le GIS (perte : 327 × 12 = 3 924 $/an)
+- **Impact réel : il a besoin de 7 800 $ supplémentaires en revenus bruts pour garder 1 000 $ net**
+
+**La bonne approche si vous êtes en zone GIS** :
+1. Passez par CELI en priorité (0 $ d'impôt + 0 $ de réduction GIS)
+2. Retraits FERR seulement si absolument nécessaire
+3. Attendre 65+ ans avant conversions massives REER → FERR
+
 ---
 
-## ✅ **Votre plan d'action en 3 étapes**
+## ✅ **Votre plan d'action en 3 étapes (Mise à jour 2026)**
 
-### Cette semaine
+### Cette semaine — Diagnostic rapide
 1. Vérifiez vos droits CELI disponibles dans Mon dossier ARC
 2. Estimez votre revenu imposable total pour cette année
-3. Comparez avec le seuil SV de 95 323 $ — y a-t-il un risque?
+3. **Comparez avec deux seuils** :
+   - Seuil SV (récupération OAS) : 95 323 $ — y a-t-il un risque?
+   - Seuil GIS (revenu faible) : ~21 000 $ — êtes-vous éligible? Si oui, protégez ce statut!
+4. Si eligible GIS : calculez combien de revenus supplémentaires vous coûteront réellement (après impôt + perte GIS)
 
-### Ce mois-ci
-1. Maximisez vos cotisations CELI
-2. Planifiez vos retraits FERR avec votre conjoint(e)
-3. Évaluez le fractionnement de revenu de pension (formulaire T1032)
-4. Demandez la division de rente du RRQ si applicable
+### Ce mois-ci — Structuration
+1. **Ordre des retraits** : créez une liste prioritaire CELI → gains capital → FERR
+2. **Maximisez vos cotisations CELI** avec surplus FERR ou revenus non enregistrés
+3. **Planifiez vos retraits FERR** avec votre conjoint(e) — visez le fractionnement si applicable
+4. **Si vous avez 65 ans et plus** : envisagez la micro-FERR (dès 65 ans, pas plus tard)
+5. **Si vous avez 60–70 ans** : explorez le dégel anticipé du REER pour baisser les minimums obligatoires à 71 ans
+6. Demandez la division de rente du RRQ si applicable (couples)
 
-### Chaque automne (révision annuelle)
-1. Révisez votre stratégie pour l'année fiscale en cours
-2. Planifiez les retraits de décembre vs janvier pour l'optimisation entre deux années
-3. Documentez vos frais médicaux pour le crédit annuel
-4. Évaluez si un don de titres en fin d'année pourrait réduire votre impôt
+### Chaque automne (révision annuelle — critique!)
+1. Révisez votre revenu estimé pour l'année fiscale en cours
+2. **Si vous êtes en zone GIS** (< 21 000 $), vérifiez que vos placements/retraits ne vous en sortent pas
+3. **Si vous risquez clawback OAS** (> 95 323 $), planifiez les retraits de décembre vs janvier
+4. Documentez vos frais médicaux pour le crédit annuel
+5. Évaluez si un don de titres en fin d'année pourrait réduire votre impôt + clawback OAS
+6. **Revoyez l'ordre de vos retraits** — vos soldes CELI/FERR/RRSP changent, l'optimisation aussi
 
 ---
 

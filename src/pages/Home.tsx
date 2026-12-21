@@ -165,9 +165,16 @@ const Home: React.FC = () => {
             className="absolute inset-0"
             style={{
               backgroundImage:
-                "linear-gradient(90deg, rgba(15,23,42,0.94) 0%, rgba(15,23,42,0.86) 38%, rgba(15,23,42,0.58) 68%, rgba(15,23,42,0.72) 100%), url('/hero-couple.png')",
+                "linear-gradient(90deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.74) 34%, rgba(15,23,42,0.38) 62%, rgba(15,23,42,0.5) 100%), url('/hero-couple.png')",
               backgroundSize: 'cover',
-              backgroundPosition: 'center',
+              backgroundPosition: 'center right',
+            }}
+          />
+          <div
+            className="absolute inset-y-0 left-0 w-full lg:w-[58%]"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(15,23,42,0.72) 0%, rgba(15,23,42,0.58) 64%, rgba(15,23,42,0.12) 100%)',
             }}
           />
           <div
@@ -183,18 +190,21 @@ const Home: React.FC = () => {
             <div className="max-w-3xl">
               <div
                 className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
-                style={{ background: 'rgba(255,255,255,0.1)', color: '#f8fafc', border: '1px solid rgba(255,255,255,0.14)' }}
+                style={{ background: 'rgba(255,255,255,0.14)', color: '#f8fafc', border: '1px solid rgba(255,255,255,0.2)' }}
               >
                 <span>{isEnglish ? 'Retirement, with more confidence' : 'La retraite, avec plus de confiance'}</span>
               </div>
 
-              <h1 className="mt-6 max-w-3xl text-white">
+              <h1 className="mt-6 max-w-3xl text-white" style={{ textShadow: '0 8px 30px rgba(15,23,42,0.38)' }}>
                 {isEnglish
                   ? 'Enjoy retirement with a clearer plan for income, expenses and investments'
                   : 'Profitez de votre retraite avec un plan plus clair pour vos revenus, vos depenses et vos investissements'}
               </h1>
 
-              <p className="max-w-2xl text-[18px] leading-8 text-slate-200">
+              <p
+                className="max-w-2xl text-[19px] leading-8"
+                style={{ color: 'rgba(248, 250, 252, 0.92)', textShadow: '0 4px 18px rgba(15,23,42,0.3)' }}
+              >
                 {isEnglish
                   ? 'MonPlanRetraite.ca helps you understand your real options, organize your numbers and prepare the next conversation with your planner.'
                   : 'MonPlanRetraite.ca vous aide a comprendre vos vraies options, a organiser vos chiffres et a preparer votre prochaine discussion avec votre planificateur.'}
@@ -211,8 +221,8 @@ const Home: React.FC = () => {
                 </Link>
                 <Link
                   to={isEnglish ? '/tools' : '/outils'}
-                  className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-xl px-6 text-[18px] font-semibold text-white"
-                  style={{ border: '1px solid rgba(255,255,255,0.22)', background: 'rgba(255,255,255,0.08)' }}
+                  className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-xl px-6 text-[18px] font-semibold"
+                  style={{ border: '1px solid rgba(255,255,255,0.32)', background: 'rgba(255,255,255,0.14)', color: '#f8fafc' }}
                 >
                   <span>{isEnglish ? 'See the retirement tools' : 'Voir les outils retraite'}</span>
                 </Link>
@@ -228,9 +238,10 @@ const Home: React.FC = () => {
                     to={isEnglish ? pillar.hrefEn : pillar.hrefFr}
                     className="group rounded-2xl p-4 transition-transform hover:-translate-y-0.5"
                     style={{
-                      background: 'linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.08) 100%)',
-                      border: '1px solid rgba(255,255,255,0.14)',
+                      background: 'linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.14) 100%)',
+                      border: '1px solid rgba(255,255,255,0.22)',
                       backdropFilter: 'blur(12px)',
+                      boxShadow: '0 18px 36px -24px rgba(15,23,42,0.85)',
                     }}
                   >
                     <div className="flex items-start gap-4">
@@ -247,7 +258,7 @@ const Home: React.FC = () => {
                           </h2>
                           <ArrowRight className="h-4 w-4 text-[#f6c66a] transition-transform group-hover:translate-x-1" />
                         </div>
-                        <p className="mt-2 mb-0 text-[16px] leading-7 text-slate-200">
+                        <p className="mt-2 mb-0 text-[16px] leading-7" style={{ color: 'rgba(241, 245, 249, 0.95)' }}>
                           {isEnglish ? pillar.textEn : pillar.textFr}
                         </p>
                       </div>

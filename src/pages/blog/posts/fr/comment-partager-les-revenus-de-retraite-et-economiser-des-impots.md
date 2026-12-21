@@ -2,7 +2,7 @@
 title: Comment partager les revenus de retraite et économiser des impôts
 slug: comment-partager-les-revenus-de-retraite-et-economiser-des-impots
 date: '2026-02-18'
-lastUpdated: '2026-02-18'
+lastUpdated: '2026-05-22'
 excerpt: 'À la retraite, partager vos revenus avec votre conjoint peut vous faire économiser 2 000 $ à 8 000 $ par année en impôts et protéger votre PSV. Voici un guide pratique pour les couples : formulaire T1032, partage CPP/RRQ, et stratégies concrètes selon votre situation.'
 category: Couple et famille
 language: fr
@@ -133,6 +133,38 @@ Le conjoint à revenu élevé cotise dans le REER de son partenaire. À la retra
 
 ---
 
+### Méthode 4 — Prêt au taux prescrit : fractionnement avant 65 ans
+
+Le prêt au taux prescrit est la méthode la plus efficace pour les couples **de moins de 65 ans** qui ne peuvent pas encore utiliser le T1032, ou pour tout couple avec un important compte non enregistré.
+
+**Comment ça fonctionne :** Le conjoint à revenu élevé prête formellement de l'argent au conjoint à revenu faible au **taux prescrit de l'ARC** (actuellement 3 %). Le conjoint emprunteur investit les fonds. Tous les revenus de placement *au-delà* des intérêts payés lui appartiennent fiscalement — imposés à son taux marginal plus bas.
+
+**Exemple — Jerry et Ted :** 1 000 000 $ en placements non enregistrés, rendement annuel de 6 %.
+- Rendement de placement : 60 000 $/an
+- Intérêts au taux prescrit (3 %) : 30 000 $/an (versés en retour)
+- Montant transféré au conjoint à faible revenu : 30 000 $/an à son taux plus bas
+- **Économie fiscale annuelle : ~7 164 $/an** (en supposant une différence marginale de 20 points)
+- Sur 10 ans : **71 640 $ d'économies fiscales**
+
+**Conformité ARC — tout est obligatoire :**
+1. Convention de prêt écrite (documentation formelle — consultez un notaire ou comptable)
+2. Intérêts payés avant le **30 janvier** chaque année sans exception — un paiement manqué rend les règles d'attribution *permanentes* pour ce prêt
+3. Le prêteur déclare les intérêts reçus ; l'emprunteur les déduit — les deux déclarations doivent correspondre
+4. Le taux est **gelé à la signature** — un prêt à 3 % conclu aujourd'hui reste à 3 % même si le taux prescrit monte plus tard
+
+**Piège des transferts informels :** Si vous donnez ou transférez simplement de l'argent à votre conjoint pour l'investir dans un compte non enregistré, les revenus de placement vous sont fiscalement réattribués. C'est la structure de prêt formel documenté qui crée l'opportunité de fractionnement.
+
+| Votre situation | Méthode recommandée |
+|---|---|
+| Revenus de FERR ou pension d'employeur | Fractionnement T1032 |
+| Écart important dans les CPP/RRQ | Partage de rente CPP/RRQ |
+| Pas encore à la retraite, écart de revenus | REER de conjoint |
+| Compte non enregistré important, tout âge | **Prêt au taux prescrit** |
+| Revenu approche 95 323 $ | Fractionnement pour protéger la PSV |
+| Revenus similaires des deux côtés | Peu ou pas d'avantage |
+
+---
+
 ## 🛡️ Protéger la PSV grâce au partage
 
 La PSV peut être récupérée si votre revenu individuel dépasse **95 323 $ en 2026**. Chaque dollar au-dessus vous coûte 15 cents de PSV.
@@ -148,13 +180,7 @@ Le fractionnement de revenus peut donc servir à **deux fins simultanément** : 
 
 ## 📊 Tableau comparatif : quelle méthode pour vous?
 
-| Votre situation | Méthode recommandée |
-|-----------------|---------------------|
-| Vous avez des revenus de FERR ou une pension d'employeur | Fractionnement T1032 |
-| Écart important dans vos CPP/RRQ | Partage de rente CPP/RRQ |
-| Pas encore à la retraite, écart de revenus marqué | REER de conjoint |
-| Votre revenu approche 95 323 $ | Fractionnement pour protéger la PSV |
-| Revenus similaires des deux côtés | Peu ou pas d'avantage au fractionnement |
+*(Voir tableau mis à jour dans la Méthode 4 ci-dessus — inclut maintenant le prêt au taux prescrit)*
 
 ---
 

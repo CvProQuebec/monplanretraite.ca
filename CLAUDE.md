@@ -7,6 +7,28 @@
 
 ---
 
+## Agent skills
+
+### Issue tracker
+
+Issues, PRDs, and triage work are tracked in GitHub Issues for `CvProQuebec/monplanretraite.ca`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Use the canonical mattpocock/skills triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+This is a single-context repo. Read this `CLAUDE.md` file first, then `CONTEXT.md` and relevant ADRs if they exist. See `docs/agents/domain.md`.
+
+### Installed mattpocock/skills
+
+The repo has these skills installed under `.agents/skills/`: `diagnose`, `grill-with-docs`, `improve-codebase-architecture`, `prototype`, `setup-matt-pocock-skills`, `tdd`, `to-issues`, `to-prd`, `triage`, `zoom-out`, `caveman`, `grill-me`, `handoff`, and `write-a-skill`.
+
+Use them when their trigger matches the user's request. In particular: use `diagnose` for bugs and regressions, `tdd` for test-first feature or bug work, `triage` for issue intake, `to-issues` and `to-prd` for planning artifacts, `improve-codebase-architecture` for refactoring opportunities, `prototype` for throwaway design exploration, and `zoom-out` when broader codebase context is needed.
+
+---
+
 ## Projet & Langue
 
 MonPlanRetraite.ca est une **application React + TypeScript + Vite** de planification financière et retraite, destinée aux **Canadiens de 50 à 90 ans**. Site bilingue FR/EN, mais le **français est la langue primaire**.

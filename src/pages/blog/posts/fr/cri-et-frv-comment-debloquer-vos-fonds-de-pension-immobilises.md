@@ -7,7 +7,7 @@ excerpt: Vous avez travaillé pendant des années dans une entreprise qui offrai
 category: Revenus de retraite
 language: fr
 readingTime: 12
-relatedSlugEn: lira-lif-how-to-unlock-your-locked-in-pension-funds
+relatedSlugEn: cri-and-frv-quebec-locked-in-retirement-accounts-explained
 ---
 
 # CRI et FRV : comment débloquer vos fonds de pension immobilisés

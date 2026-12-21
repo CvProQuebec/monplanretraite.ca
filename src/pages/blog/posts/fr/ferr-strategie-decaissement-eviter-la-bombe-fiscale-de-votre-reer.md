@@ -2,7 +2,7 @@
 title: 'FERR et stratégie de décaissement : comment éviter la bombe fiscale de votre REER'
 slug: ferr-strategie-decaissement-eviter-la-bombe-fiscale-de-votre-reer
 date: '2026-03-16'
-lastUpdated: '2026-03-16'
+lastUpdated: '2026-05-22'
 excerpt: Convertir son REER en FERR sans stratégie, c'est offrir une fortune à l'impôt. Découvrez la technique du « REER Meltdown » utilisée par les planificateurs pros, les taux de retrait minimums 2026 et les 5 erreurs qui coûtent des dizaines de milliers de dollars.
 category: Revenus de retraite
 language: fr
@@ -148,6 +148,47 @@ Pendant ces années à revenus faibles, vous pouvez :
 
 ---
 
+## 💡 3 Secrets de décaissement FERR que la plupart des Canadiens ignorent
+
+### Secret 1 : Cibler un palier fiscal précis, pas juste « avoir peu de revenus »
+
+L'objectif n'est pas simplement d'avoir « peu de revenus » pendant la fenêtre d'or — c'est de **remplir des paliers fiscaux précis jusqu'au bord** avant qu'ils ne se réinitialisent.
+
+Entre 60 et 71 ans (avant le RRQ/PSV au maximum), votre taux marginal est au plus bas de votre vie. La plupart des Canadiens laissent ces paliers vides pendant que leur REER continue de grossir. Résultat : à 72 ans+, quand le RRQ, la PSV et les retraits minimums FERR s'empilent, ils paient 40-50 % sur des revenus qui auraient pu être imposés à 20-30 % dix ans plus tôt.
+
+**Cible stratégique :** Maintenir un revenu imposable dans la **plage marginale de 20-33 %** pendant la fenêtre d'or — en pratique, environ **50 000 $–75 000 $/an** selon votre province. Chaque dollar retiré maintenant à 22 % est un dollar qui ne sera pas retiré à 43 %+ plus tard.
+
+> C'est pourquoi les « années à zéro impôt » au début de la retraite sont souvent une erreur de planification — pas une victoire.
+
+### Secret 2 : Convertir en FERR à 65 ans, pas à 71 — deux avantages que vous manquez
+
+La plupart des Canadiens attendent la conversion obligatoire à 71 ans. Convertir une portion de votre REER en FERR à **65 ans** déverrouille deux avantages majeurs immédiatement :
+
+**Avantage A — Crédit d'impôt pour revenu de pension**
+Les retraits d'un FERR après 65 ans se qualifient comme « revenus de pension admissibles ». Le crédit fédéral vaut environ **300 $/an** (15 % × premiers 2 000 $ de revenu de pension). Les retraits REER ne se qualifient pas. Chaque année où vous retardez la conversion après 65 ans, vous perdez ce crédit.
+
+**Avantage B — Fractionnement de revenus de pension avec votre conjoint**
+Une fois que votre FERR génère des revenus de pension admissibles, vous pouvez fractionner jusqu'à **50 %** avec votre conjoint à revenus plus faibles via le formulaire T1032 — réduisant immédiatement l'impôt total du ménage.
+
+**La stratégie en pratique :**
+- Convertir 20 000 $–40 000 $ du REER en FERR à 65 ans
+- Retirer ~12 000 $–15 000 $/an
+- Fractionner 50 % avec votre conjoint → chacun déclare 6 000 $–7 500 $
+- Les deux réclament le crédit pour revenu de pension
+- Avantage combiné estimé : **1 200 $–2 500 $/an pour un couple**
+
+### Secret 3 : Équilibrer les actifs enregistrés des deux conjoints
+
+Si l'un des conjoints a un REER/FERR significativement plus élevé que l'autre, le ménage paie plus d'impôt que nécessaire : les retraits de l'un sont imposés aux taux marginaux les plus élevés pendant que les paliers bas de l'autre restent vides.
+
+**La solution :** Utiliser les cotisations REER de conjoint dans les dernières années de travail pour équilibrer les soldes. À la retraite, les deux partenaires retirent dans des paliers plus bas simultanément.
+
+**Exemple :** Conjoint A : 900 000 $ REER ; Conjoint B : 150 000 $. Sans équilibrage, les retraits obligatoires du FERR du Conjoint A à 80 ans+ sont imposés à 43-50 %+. Avec équilibrage à ~525 000 $ chacun, les deux retirent dans la plage 26-33 % — **économie de 3 000 $–8 000 $/an** en impôt combiné.
+
+Cette stratégie doit commencer des années avant la retraite — les cotisations REER de conjoint ont une règle d'attribution de 2 ans.
+
+---
+
 ## 🚨 **Les 5 erreurs qui coûtent le plus cher**
 
 ### **Erreur #1 : Attendre 71 ans sans rien faire**
@@ -288,4 +329,4 @@ Si vous avez entre 55 et 70 ans avec un REER de plus de 300 000 $, le coût d'in
 
 *Les exemples et calculs présentés sont à des fins éducatives et reflètent les données fiscales de 2026. Les taux et seuils sont sujets à modification annuelle. Consultez un planificateur financier agréé pour des conseils personnalisés adaptés à votre situation.*
 
-**Sources** : Agence du revenu du Canada (ARC), Retraite Québec, Service Canada — ainsi que les transcripts d'experts de Parallel Wealth (Adam Bornn), Next Step Wealth (Stefano Francescut, CFP) et TMFG.
+**Sources** : Agence du revenu du Canada (ARC), Retraite Québec, Service Canada — ainsi que les transcripts d'experts de Parallel Wealth (Adam Bornn) — GIVjIlhj73c, hD-c7IZplaQ, 8IF-cpxpoAs, IwwKmdERmVg, uaNyI1__M18 (adviice) — Next Step Wealth (Stefano Francescut, CFP) et TMFG.

@@ -2,7 +2,7 @@
 title: 'RRQ et RPC : quand les demander pour en avoir le maximum'
 slug: rrq-et-rpc-quand-les-demander-pour-en-avoir-le-maximum
 date: '2026-03-12'
-lastUpdated: '2026-03-12'
+lastUpdated: '2026-05-22'
 excerpt: Débuter votre RRQ/RPC à 60 ans ou attendre jusqu'à 70 ans peut faire une différence de 50 000 $ à 100 000 $ sur votre vie. Ce guide vous donne les calculs exacts, les points d'équilibre, et la stratégie de coordination avec le dégel REER pour maximiser votre retraite.
 category: Revenus de retraite
 language: fr
@@ -13,15 +13,15 @@ tags:
   - retraite
   - PSV
 status: published
-readingTime: 11
+readingTime: 15
 oqlfChecked: false
 relatedSlugFr: rrq-et-rpc-quand-les-demander-pour-en-avoir-le-maximum
-relatedSlugEn: qpp-and-cpp-when-to-apply-to-get-the-maximum
+relatedSlugEn: when-to-claim-cpp-to-maximize-benefits
 ---
 
 # RRQ et RPC : quand les demander pour en avoir le maximum
 
-*Mis à jour le 1er mars 2026 | Temps de lecture : 11 minutes*
+*Mis à jour le 4 mai 2026 | Temps de lecture : 15 minutes | Version 2.1 — Travailleurs autonomes, RRQ2, impact travail post-retraite*
 
 **Quand vous demandez votre RRQ ou RPC, c'est une décision permanente qui peut valoir 50 000 $ à 100 000 $ sur votre vie. Ce guide vous donne les calculs exacts, les points d'équilibre réels, et la stratégie souvent ignorée de coordination avec votre REER/FERR.**
 
@@ -93,6 +93,42 @@ Beaucoup de gens regardent seulement les montants mensuels. Ce qui compte vraime
 L'espérance de vie d'un Canadien de 65 ans en bonne santé est de **87 ans (homme) et 89 ans (femme)**. Environ la moitié des gens en bonne santé vivront au-delà de **90 ans**.
 
 **La conclusion des actuaires :** pour une personne en bonne santé avec d'autres revenus pour couvrir la période d'attente, **reporter à 70 ans est généralement optimal**.
+
+---
+
+## ⚡ Le seuil de rentabilité intégré : pourquoi 71–72 ans change le calcul
+
+Les seuils de rentabilité ci-dessus — 74 ans (60 vs. 65) et 82 ans (65 vs. 70) — sont calculés **en isolation** : ils comparent uniquement les deux flux de rente, sans tenir compte du dégel REER, de l'interaction PSV et des taux marginaux d'imposition.
+
+**Quand un scénario entièrement intégré est simulé** — report du RRQ/RPC coordonné avec le décaissement REER, l'interaction PSV et les taux marginaux réels — le seuil de rentabilité effectif se déplace dramatiquement plus tôt pour de nombreux retraités.
+
+> ⚠️ **Note importante :** Un seuil de rentabilité intégré d'environ **71–72 ans** est un *résultat de scénario*, pas une règle universelle. Il s'applique lorsque vous avez des actifs REER à utiliser pendant la période d'attente et que vous planifiez vos revenus stratégiquement. Votre résultat dépendra de vos chiffres précis — notamment votre solde REER, vos sources de revenus et votre séquence de retrait prévue.
+
+### Le scénario Ross et Rachel
+
+Quand un couple — Ross et Rachel — a simulé le RPC à 65 ans vs. à 70 ans dans un plan de retraite entièrement intégré (analyse Parallel Wealth) :
+
+| Métrique | Résultat |
+|----------|----------|
+| Revenu RPC supplémentaire par an (70 vs. 65 ans) | **+6 407 $/an** |
+| Revenu garanti supplémentaire à vie | **+255 000 $** |
+| Valeur de succession supplémentaire à 87 ans | **+448 000 $** |
+
+Pourquoi le seuil intégré se déplace-t-il aussi tôt? Chaque année de report du RPC est comblée par un retrait REER à un taux *plus bas* — ce qui réduit simultanément la croissance du REER et donc le solde futur du FERR et les retraits minimums obligatoires à 71 ans+. Chaque dollar retiré tôt du REER à 22 % est un dollar qui ne sera pas retiré à 40 %+ plus tard.
+
+### « Prendre le RPC tôt et investir » — Pourquoi le calcul fonctionne rarement
+
+Un argument populaire : prendre le RRQ/RPC à 60 ans et investir les paiements — on s'en sort sûrement gagnant?
+
+**Le problème :** Pour battre le report du RPC en investissant, il vous faudrait un rendement annuel constant de **10 à 15 %** — quasi impossible à un niveau de risque raisonnable sur 20 ans de retraite.
+
+Avec des rendements de portefeuille réalistes de 5 à 7 %, **reporter à 70 ans gagne dans la grande majorité des scénarios**.
+
+### Les mois comptent
+
+La bonification RRQ/RPC est calculée au *mois exact*, pas seulement à l'année. Commencer en **janvier vs. en décembre** de la même année peut représenter des milliers de dollars sur votre vie.
+
+**Conseil pratique :** Quand vous planifiez votre date de début RRQ/RPC, choisissez un mois précis selon vos besoins de revenus — pas seulement un âge rond.
 
 ---
 
@@ -168,6 +204,73 @@ Ce bonus de 10 % est permanent et indexé. Il signifie que vos besoins de liquid
 
 ---
 
+## 💼 **Pour les travailleurs autonomes et incorporés**
+
+Si vous êtes travailleur autonome ou propriétaire d'entreprise, votre situation est différente :
+
+### Cotisations RRQ/RPC
+- **Vous payez les deux parts** (employeur + employé) — le total est déductible de vos revenus
+- Vos cotisations maximales 2026 : ~$7,210 de cotisation totale (part employee + employer)
+- Ces cotisations réduisent votre revenu imposable
+
+### Impact sur votre rente
+- Plus vous cotisez = plus grande rente
+- **Carrière complète (39+ ans au maximum)** = rente maximum
+- **Carrière courte ou revenus inégaux** = rente réduite
+
+**Important :** Si vous avez une carrière inégale (revenus bas les premières années, élevés récemment), **reporter votre rente jusqu'à 70 ans** génère souvent **40–80 % d'avantage supplémentaire** vs prendre à 60 ans, car la bonification compense votre historique.
+
+### Exemple — Jacinthe, travailleuse autonome
+- Âges 18–35 : revenus bas, cotisations réduites
+- Âges 36–60 : revenus élevés, cotisations maximales
+- À 60 ans : rente calculée = moyenne de 42 ans = ~$850/mois
+- À 70 ans (dégel 40 ans + bonification) : rente = ~$1,200/mois (+41 %)
+
+---
+
+## 🔄 **Travailler après avoir demandé votre rente**
+
+Une question importante : **que se passe-t-il si je prends ma rente à 62 ans mais que je continue à travailler?**
+
+### Avant 65 ans — Il y a un « test de revenus »
+
+Si vous êtes au Québec, le RRQ appliquait historiquement un test de revenus : si vous travailliez et gagniez plus qu'un certain montant, votre rente était réduite. 
+
+**Mis à jour 2024-2026 :** Ce test a été assoupli. Consulter directement Retraite Québec pour les règles actuelles (elles ont changé récemment).
+
+### À 65 ans et plus — Pas de limite
+
+Une fois que vous avez 65 ans, vous pouvez travailler **autant que vous voulez** sans réduction de votre RRQ/RPC. C'est l'une des raisons pour lesquelles certains experts recommandent de prendre à 65 ans si vous pensez continuer à travailler : vous déverrouillez la possibilité de revenus sans pénalité.
+
+### Considération d'impôts
+
+Même sans pénalité RRQ/RPC, si votre revenu de travail + RRQ + PSV dépasse **95 323 $**, vous risquez la **clawback de PSV**. Planifier stratégiquement s'impose.
+
+---
+
+## 📈 **Bonification RRQ2 / RPC2 — 2019 à 2024**
+
+Depuis 2019, les deux régimes ont les bases d'une rente supplémentaire pour les cotisations après 2018 :
+
+- **Ancien régime (avant 2019) :** remplace ~25 % du revenu moyen
+- **Nouveau régime (2019+) :** remplace un additionnel ~8-10 %**
+
+Si vous avez cotisé entre 2019 et 2024, vous avez accumulé une **deuxième tranche de rente** qui s'ajoute :
+
+| Vous avez cotisé après 2019? | Impact sur votre rente |
+|-----|-----|
+| Non (avant 2019) | Rente = RRQ/RPC1 seulement (ancien régime) |
+| Oui (2019-2024) | Rente = RRQ/RPC1 + RRQ/RPC2 (addition 8-10 %) |
+
+**Exemple concret — François, né 1960 :**
+- Cotisations 1978–2019 (ancienne formule) : rente prévue 1 200 $/mois
+- Cotisations 2019–2024 (nouvelle formule) : rente supplémentaire +$80–120 $/mois
+- **Rente totale : ~1 300 $/mois**
+
+Ce bonus n'apparaît pas toujours clairement dans votre relevé — demandez explicitement à Retraite Québec ou Service Canada de le clarifier.
+
+---
+
 ## 👫 Stratégies pour couples
 
 ### Décalage intelligent
@@ -183,9 +286,22 @@ Si un conjoint est en moins bonne santé que l'autre, il peut prendre sa rente t
 
 Si votre conjoint décède, vous avez droit à une **rente de survivant** en plus de votre propre rente. Ce montant est soumis à un plafond combiné, mais c'est une protection importante — demandez-la à Retraite Québec ou à Service Canada.
 
-### Partage de rente CPP/RRQ
+### Partage de rente RRQ vs « Splitting » fiscal
 
-Si l'un des conjoints a une rente nettement plus élevée que l'autre, vous pouvez demander un partage de rente. Voir notre article : [Comment partager les revenus de retraite et économiser des impôts](/posts/fr/comment-partager-les-revenus-de-retraite-et-economiser-des-impots)
+**Important : ne pas confondre deux concepts distincts :**
+
+**1) Partage de rente RRQ/RPC (post-séparation/décès)** 
+- Si vous divorcez ou vous séparez, vous pouvez partager les droits accumulés pendant le mariage
+- C'est automatique au Québec après 1989
+- Vous revenez chacun avec vos droits pro-rata (par exemple, 50/50 si mariage de 30 ans)
+
+**2) Fractionnement temporaire des revenus de retraite (post-65 ans)**
+- Disponible seulement après 65 ans
+- Vous gardez vos droits RRQ/RPC entiers, mais déclarez une portion au conjoint à bas revenus
+- C'est fiscal, non permanent
+- Réduit votre impôt immédiatement
+
+**Conseil pratique** : Si vous êtes marié(e) depuis 25+ ans avec des revenus RRQ/RPC très déséquilibrés (p. ex., 1 600 $/mois pour l'un, 600 $/mois pour l'autre), vérifiez si un partage RRQ au divorce/séparation serait plus avantageux qu'une accumulation de fractures fiscales. Consultez un avocat family law + planificateur fiscal.
 
 ---
 
@@ -210,6 +326,42 @@ La décision optimale pour un couple est rarement de prendre les deux rentes au 
 ### Erreur 5 : Oublier de faire la demande
 
 Le gouvernement ne vous envoie **pas** votre rente automatiquement. Vous devez la demander environ **6 mois avant** la date de début souhaitée.
+
+---
+
+## 📐 **Comment votre rente est calculée (la vraie formule)**
+
+Beaucoup de gens pensent que leur rente RRQ/RPC est basée sur leur dernier salaire. C'est **faux**. Voici comment ça fonctionne vraiment:
+
+### Formule simplifiée (RRQ)
+
+1. **Relevé de cotisations** : Retraite Québec a un dossier de 42 ans de cotisations (âges 18 à 65)
+2. **Calcul du revenu moyen** : Ils éliminent les 15 % d'années les plus basses (congés, chômage, baisses de revenus)
+3. **Remplace ~33 %** du revenu moyen (après RRQ2 depuis 2019)
+4. **Bonifications** : Si vous attendez après 65 ans, la bonification augmente la rente
+
+### Exemple — Carole, cotisations 1983–2026 (carrière complète)
+
+| Période | Revenu moyen | Cotisations |
+|---------|--------------|------------|
+| 1983–1993 | 30 000 $/an | Régime ancien |
+| 1994–2018 | 55 000 $/an | Régime progressif |
+| 2019–2026 | 75 000 $/an | Nouveau régime + RRQ2 |
+| **Moyenne pondérée** | **~52 000 $** | **Carrière complète** |
+
+**Calcul de sa rente :**
+- Revenu moyen : 52 000 $
+- Remplace : 33 % = **17 160 $/an = 1 430 $/mois**
+- Si elle attend à 70 ans : 1 430 $ × 1.42 = **2 027 $/mois**
+
+### Cas : carrière courte ou inégale
+
+Si vous n'avez cotisé que 25 ans :
+- 42 ans moins 25 = 17 années de zéro comptent
+- Moyenne pondérée réduite
+- Rente souvent 40–60 % du maximum
+
+**Implication** : Si vous avez commencé à travailler tard ou avez pris des congés, **reporter votre rente** génère souvent plus d'avantage qu'une carrière complète, car la bonification compense la période manquante.
 
 ---
 
@@ -248,4 +400,4 @@ Le gouvernement ne vous envoie **pas** votre rente automatiquement. Vous devez l
 
 *Les montants de référence reflètent les maximums 2026. Votre rente personnelle dépend de votre historique de cotisation — consultez votre relevé officiel pour des chiffres précis. Pour des conseils personnalisés, consultez un planificateur financier certifié.*
 
-**Sources :** Retraite Québec, Service Canada, ARC, transcriptions d'experts (Parallel Wealth, Trans Canada Wealth, Ferguson Financial Planning, Blueprint Financial).
+**Sources :** Retraite Québec, Service Canada, ARC, transcriptions d'experts (Parallel Wealth — C8KWZOToasQ, yMXsCc-ncqE, RJlCsaa-T1Q, Bqb3-7N1__8, dBvMjUmSPv4 ; Trans Canada Wealth, Ferguson Financial Planning, Blueprint Financial).
