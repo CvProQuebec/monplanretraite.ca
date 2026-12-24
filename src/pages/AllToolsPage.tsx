@@ -129,7 +129,7 @@ const situations = [
 
 export default function AllToolsPage() {
   const location = useLocation();
-  const isEnglish = location.pathname.startsWith('/en') || location.pathname === '/tools';
+  const isEnglish = location.pathname.startsWith('/en') || location.pathname.replace(/\/+$/, '') === '/tools';
 
   const uniqueTools = useMemo(
     () => Array.from(new Map(TOOLS_CATALOG.map((tool) => [tool.id, tool])).values()),
@@ -305,7 +305,7 @@ export default function AllToolsPage() {
                 </div>
                 <div className="mpr-result-grid !grid-cols-1 lg:!grid-cols-3">
                   {tools.map((tool) => (
-                    <ToolCard key={tool!.id} tool={tool!} />
+                    <ToolCard key={tool!.id} tool={tool!} english={isEnglish} />
                   ))}
                 </div>
               </section>

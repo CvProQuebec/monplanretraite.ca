@@ -10,6 +10,12 @@ interface LanguageSelectorProps {
 }
 
 const routeMapping: { [key: string]: string } = {
+  '/optimisation-ferr': '/ferr-optimization',
+  '/ferr-optimization': '/optimisation-ferr',
+  '/optimisation-fiscale-multi-sources': '/multi-source-tax-optimization',
+  '/multi-source-tax-optimization': '/optimisation-fiscale-multi-sources',
+  '/analyse-oas-gis': '/oas-gis-analysis',
+  '/oas-gis-analysis': '/analyse-oas-gis',
   // FR -> EN
   "/": "/en",
   "/accueil": "/home",
@@ -53,7 +59,8 @@ const routeMapping: { [key: string]: string } = {
 const LanguageSelector = ({ isEnglish }: LanguageSelectorProps) => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { language, setLanguage } = useLanguage();
+  const { setLanguage } = useLanguage();
+  const language = isEnglish ? 'en' : 'fr';
 
   const handleLanguageToggle = () => {
     const newLang = language === 'fr' ? 'en' : 'fr';

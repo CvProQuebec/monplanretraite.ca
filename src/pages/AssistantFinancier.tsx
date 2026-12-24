@@ -36,7 +36,7 @@ export const AssistantFinancier: React.FC = () => {
   const [fourPercentAnalysis, setFourPercentAnalysis] = useState<any>(null);
 
   // Vérifier l'accès à l'Assistant financier personnel
-  const userPlan = user?.subscription?.plan || 'free';
+  const userPlan = user?.plan || 'free';
   const hasAccess = checkFeatureAccess('hasFinancialAssistant', userPlan);
 
   // Calculer l'analyse de la règle du 4% au chargement

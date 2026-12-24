@@ -46,7 +46,7 @@ export const FinancialMasterWizardDashboard: React.FC<FinancialMasterWizardDashb
   monthlyExpenses = 3200
 }) => {
   const { user } = useAuth();
-  const userPlan = user?.subscription?.plan || 'free';
+  const userPlan = user?.plan || 'free';
   
   const [wizard] = useState(() => FinancialMasterWizard.getInstance());
   const [governmentProfile, setGovernmentProfile] = useState<UserGovernmentProfile | null>(null);

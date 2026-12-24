@@ -29,7 +29,7 @@ export const Header: React.FC = () => {
   const { language } = useLanguage();
   const t = translations[language];
   const navigate = useNavigate();
-  const { user, signOut } = useAuth();
+  const { user, signOut, canSignIn, signInWithGoogle } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Sections regroupées par catégorie
@@ -231,9 +231,9 @@ export const Header: React.FC = () => {
 
           {/* Indicateur de plan actuel et utilisateur */}
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-2 px-6 py-3 bg-white/20 backdrop-blur-sm text-white rounded-full text-sm font-bold border-2 border-white/30 shadow-lg">
+            <div className="inline-flex items-center gap-2 px-6 py-3 bg-white/20 backdrop-blur-sm text-white rounded-full text-[16px] font-bold border-2 border-white/30 shadow-lg">
               <Shield className="w-5 h-5" />
-              {language === 'fr' ? 'Plan actuel : Gratuit' : 'Current plan: Free'}
+              {language === 'fr' ? 'Forfait actuel' : 'Current plan'} — {user?.plan === 'expert' ? 'Expert' : user?.plan === 'professional' ? (language === 'fr' ? 'Professionnel' : 'Professional') : (language === 'fr' ? 'Gratuit' : 'Free')}
             </div>
             
             {user ? (
@@ -248,9 +248,9 @@ export const Header: React.FC = () => {
                   {language === 'fr' ? 'Déconnexion' : 'Sign Out'}
                 </button>
               </div>
-            ) : (
+            ) : canSignIn && (
               <button
-                onClick={() => navigate('/')}
+                onClick={signInWithGoogle}
                 className="px-6 py-3 bg-white text-blue-600 rounded-lg font-medium hover:bg-blue-50 transition-colors"
               >
                 {language === 'fr' ? 'Se connecter' : 'Sign In'}

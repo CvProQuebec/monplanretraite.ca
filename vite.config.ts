@@ -1,11 +1,17 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 
 // Normalize paths to forward slashes so manualChunks checks work cross-OS
 const norm = (p: string) => p.replace(/\\/g, '/');
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
+  if (command === 'build') {
+    const env = loadEnv(mode, process.cwd(), 'VITE_');
+    if ([env.VITE_LOCAL_DEV_MODE, env.VITE_ENABLE_ALL_TOOLS].some(v => /^(true|1)$/i.test(v?.trim()))) {
+      throw new Error('Test permissions must be disabled before building.');
+    }
+  }
   const isAnalyze = mode === 'analyze';
 
   return {

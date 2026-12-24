@@ -1,3 +1,4 @@
+import { permits as hasPlanAccess, sectionPlans as SECTION_PLAN_REQUIREMENTS } from '@/config/planAccess';
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -22,37 +23,6 @@ interface PlanRestrictedSectionProps {
   showUpgrade?: boolean;
 }
 
-// Configuration des restrictions par section (même que dans PlanRestrictedButton)
-const SECTION_PLAN_REQUIREMENTS: Record<string, SubscriptionPlan> = {
-  'dashboard': 'free',
-  'personal': 'free',
-  'retirement': 'free',
-  'savings': 'free',
-  'cashflow': 'free', // Accessible gratuitement
-  'advanced-expenses': 'professional',
-  'tax': 'professional',
-  'simulator': 'professional',
-  'reports': 'professional',
-  'session': 'free',
-  'emergency-info': 'free',
-  'cpp': 'free', // Accessible gratuitement
-  'combined-pension': 'free', // Accessible gratuitement
-  'premium-features': 'ultimate',
-  'demos': 'free'
-};
-
-// Fonction pour vérifier si un plan a accès à une fonctionnalité
-const hasPlanAccess = (userPlan: SubscriptionPlan, requiredPlan: SubscriptionPlan): boolean => {
-  const planHierarchy: Record<SubscriptionPlan, number> = {
-    'free': 0,
-    'professional': 1,
-    'expert': 2
-  };
-
-  return planHierarchy[userPlan] >= planHierarchy[requiredPlan];
-};
-
-// Fonction pour obtenir l'icône du plan requis
 const getPlanIcon = (plan: SubscriptionPlan) => {
   switch (plan) {
     case 'professional':
@@ -82,12 +52,12 @@ const getPlanName = (plan: SubscriptionPlan, language: 'fr' | 'en'): string => {
     fr: {
       'free': 'Gratuit',
       'professional': 'Professionnel',
-      'ultimate': 'Expert'
+      'expert': 'Expert'
     },
     en: {
       'free': 'Free',
       'professional': 'Professional',
-      'ultimate': 'Expert'
+      'expert': 'Expert'
     }
   };
   return names[language][plan];
@@ -106,7 +76,7 @@ const getPlanFeatures = (plan: SubscriptionPlan, language: 'fr' | 'en'): string[
         'export PDF',
         'optimisation fiscale'
       ],
-      'ultimate': [
+      'expert': [
         'tout du plan Professionnel',
         'profils illimités',
         'conseils IA',
@@ -126,7 +96,7 @@ const getPlanFeatures = (plan: SubscriptionPlan, language: 'fr' | 'en'): string[
         'PDF export',
         'Tax optimization'
       ],
-      'ultimate': [
+      'expert': [
         'Everything from Professional',
         'Unlimited profiles',
         'AI advice',
@@ -150,31 +120,7 @@ export const PlanRestrictedSection: React.FC<PlanRestrictedSectionProps> = ({
   const { user } = useAuth();
   const { language } = useLanguage();
   
-  if (!user) {
-    return (
-      <Card className="border-dashed border-2 border-gray-300">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Lock className="w-5 h-5 text-gray-500" />
-            {language === 'fr' ? 'Connexion requise' : 'Login required'}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-muted-foreground mb-4">
-            {language === 'fr' 
-              ? 'Connectez-vous pour accéder à cette fonctionnalité'
-              : 'Please login to access this feature'
-            }
-          </p>
-          <Button variant="outline" className="w-full">
-            {language === 'fr' ? 'Se connecter' : 'Login'}
-          </Button>
-        </CardContent>
-      </Card>
-    );
-  }
-
-  const currentPlan = user.plan;
+  const currentPlan = user?.plan ?? 'free';
   const hasAccess = hasPlanAccess(currentPlan, requiredPlan);
 
   if (hasAccess) {

@@ -38,18 +38,18 @@ export const NavigationBar: React.FC<NavigationBarProps> = ({
     id: string;
     label: string;
     icon: React.ComponentType<{ className?: string }>;
-    requiredPlan: 'free' | 'professional' | 'ultimate';
+    requiredPlan: 'free' | 'professional' | 'expert';
     external?: boolean;
   }> = [
     { id: 'dashboard', label: t.navigation.dashboard, icon: BarChart3, requiredPlan: 'free' },
     { id: 'personal', label: t.navigation.profile, icon: Users, requiredPlan: 'free' },
     { id: 'retirement', label: t.navigation.retirement, icon: Shield, requiredPlan: 'free' },
     { id: 'savings', label: t.navigation.savings, icon: DollarSign, requiredPlan: 'free' },
-    { id: 'cashflow', label: t.navigation.cashflow, icon: TrendingUp, requiredPlan: 'professional' },
+    { id: 'cashflow', label: t.navigation.cashflow, icon: TrendingUp, requiredPlan: 'free' },
     { id: 'emergency-info', label: language === 'fr' ? 'Urgence' : 'Emergency', icon: AlertTriangle, requiredPlan: 'free' },
     { id: 'cpp', label: language === 'fr' ? 'CPP' : 'CPP', icon: Flag, requiredPlan: 'professional' },
     { id: 'combined-pension', label: language === 'fr' ? 'CPP+RRQ' : 'CPP+RRQ', icon: BarChart3, requiredPlan: 'professional' },
-    { id: 'premium-features', label: language === 'fr' ? 'Premium' : 'Premium', icon: Crown, requiredPlan: 'ultimate' },
+    { id: 'premium-features', label: language === 'fr' ? 'Premium' : 'Premium', icon: Crown, requiredPlan: 'expert' },
     { id: 'advanced-expenses', label: t.navigation.advancedExpenses, icon: Calendar, requiredPlan: 'professional' },
     { id: 'tax', label: t.navigation.taxOptimization, icon: Calculator, requiredPlan: 'professional' },
     { id: 'simulator', label: t.navigation.simulator, icon: Zap, requiredPlan: 'professional' },

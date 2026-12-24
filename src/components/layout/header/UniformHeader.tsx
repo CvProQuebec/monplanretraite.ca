@@ -1,3 +1,4 @@
+import './session-nav.css';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { BookOpen, ChevronDown, Compass, FolderOpen, Home, Menu, Shield, Wrench, X } from 'lucide-react';
@@ -152,8 +153,8 @@ export const UniformHeader: React.FC<UniformHeaderProps> = ({ isEnglish }) => {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-white/95 backdrop-blur" style={{ borderColor: 'var(--mpr-border)' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex min-h-[72px] items-center justify-between gap-4">
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6">
+        <div className="mpr-session-nav flex min-h-[72px] items-center justify-between gap-2">
           <button
             onClick={() => handleNavigation(isEnglish ? '/en' : '/fr')}
             className="flex items-center hover:opacity-80 transition-opacity"
@@ -170,7 +171,7 @@ export const UniformHeader: React.FC<UniformHeaderProps> = ({ isEnglish }) => {
             />
           </button>
 
-          <nav className="hidden md:flex items-center gap-2 submenu-container">
+          <nav className="hidden 2xl:flex items-center gap-2 submenu-container">
             {navigationItems.map((item) => {
               const active = item.path ? isPathActive(item.path) : item.submenu?.some((sub) => isPathActive(sub.path));
               const Icon = item.icon;
@@ -219,7 +220,7 @@ export const UniformHeader: React.FC<UniformHeaderProps> = ({ isEnglish }) => {
             <LanguageSelector isEnglish={isEnglish} />
             <button
               onClick={() => setIsMobileMenuOpen((value) => !value)}
-              className="md:hidden flex h-12 w-12 items-center justify-center rounded-xl border"
+              className="2xl:hidden flex h-12 w-12 items-center justify-center rounded-xl border"
               style={{ borderColor: 'var(--mpr-border)' }}
               aria-label={isMobileMenuOpen ? (isEnglish ? 'Close menu' : 'Fermer le menu') : (isEnglish ? 'Open menu' : 'Ouvrir le menu')}
               aria-expanded={isMobileMenuOpen}
@@ -230,7 +231,7 @@ export const UniformHeader: React.FC<UniformHeaderProps> = ({ isEnglish }) => {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="md:hidden border-t py-3" style={{ borderColor: 'var(--mpr-border)' }}>
+          <div className="2xl:hidden border-t py-3" style={{ borderColor: 'var(--mpr-border)' }}>
             <div className="space-y-2">
               {navigationItems.map((item) => {
                 const Icon = item.icon;

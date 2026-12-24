@@ -1,11 +1,11 @@
 import React from 'react';
 import { Mail } from 'lucide-react';
-import { useLanguage } from '../../features/retirement/hooks/useLanguage';
+
 
 const CONTACT_EMAIL = 'gerald.dore@gmail.com';
 
-const Footer: React.FC = () => {
-  const { isFr } = useLanguage();
+const Footer: React.FC<{ isEnglish: boolean }> = ({ isEnglish }) => {
+  const isFr = !isEnglish;
 
   return (
     <footer
@@ -28,7 +28,7 @@ const Footer: React.FC = () => {
         }}
       >
         {/* Copyright */}
-        <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.72)', margin: 0 }}>
+        <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.72)', margin: 0 }}>
           © {new Date().getFullYear()} MonPlanRetraite.ca —{' '}
           {isFr ? 'Tous droits réservés.' : 'All rights reserved.'}
         </p>
@@ -38,11 +38,13 @@ const Footer: React.FC = () => {
           href={`mailto:${CONTACT_EMAIL}`}
           style={{
             display: 'inline-flex',
+            maxWidth: '100%',
+            flexWrap: 'wrap',
             alignItems: 'center',
             gap: '8px',
             color: 'rgba(255,255,255,0.82)',
             textDecoration: 'none',
-            fontSize: '15px',
+            fontSize: '16px',
             fontWeight: 500,
             padding: '8px 16px',
             borderRadius: '8px',
@@ -62,8 +64,8 @@ const Footer: React.FC = () => {
           }}
         >
           <Mail size={16} aria-hidden="true" />
-          {isFr ? 'Questions ? ' : 'Questions? '}
-          <span style={{ color: '#93c5fd', textDecoration: 'underline', textDecorationColor: 'rgba(147,197,253,0.4)' }}>
+          {isFr ? 'Questions ? ' : 'Questions? '}
+          <span style={{ overflowWrap: 'anywhere', color: '#93c5fd', textDecoration: 'underline', textDecorationColor: 'rgba(147,197,253,0.4)' }}>
             {CONTACT_EMAIL}
           </span>
         </a>

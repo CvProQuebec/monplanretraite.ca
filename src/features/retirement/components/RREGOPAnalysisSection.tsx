@@ -21,7 +21,7 @@ import {
 import { useLanguage } from '../hooks/useLanguage';
 
 interface RREGOPAnalysisSectionProps {
-  userPlan: 'free' | 'professional' | 'ultimate';
+  userPlan: 'free' | 'professional' | 'expert' | 'ultimate';
 }
 
 export default function RREGOPAnalysisSection({ userPlan }: RREGOPAnalysisSectionProps) {

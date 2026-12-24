@@ -1,3 +1,4 @@
+import { permits as hasPlanAccess, sectionPlans as SECTION_PLAN_REQUIREMENTS } from '@/config/planAccess';
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -16,42 +17,11 @@ interface PlanRestrictedButtonProps {
   className?: string;
 }
 
-// Configuration des restrictions par section
-const SECTION_PLAN_REQUIREMENTS: Record<string, SubscriptionPlan> = {
-  'dashboard': 'free', // Toujours accessible
-  'personal': 'free', // Toujours accessible
-  'retirement': 'free', // Toujours accessible
-  'savings': 'free', // Toujours accessible
-  'cashflow': 'free', // Accessible gratuitement
-  'advanced-expenses': 'professional', // Plan Pro requis
-  'tax': 'professional', // Plan Pro requis
-  'simulator': 'professional', // Plan Pro requis
-  'reports': 'professional', // Plan Pro requis
-  'session': 'free', // Toujours accessible
-  'emergency-info': 'free', // Toujours accessible
-  'cpp': 'free', // Accessible gratuitement
-  'combined-pension': 'free', // Accessible gratuitement
-  'premium-features': 'ultimate', // Plan Ultimate requis
-  'demos': 'free' // Toujours accessible
-};
-
-// Fonction pour vérifier si un plan a accès à une fonctionnalité
-const hasPlanAccess = (userPlan: SubscriptionPlan, requiredPlan: SubscriptionPlan): boolean => {
-  const planHierarchy: Record<SubscriptionPlan, number> = {
-    'free': 0,
-    'professional': 1,
-    'ultimate': 2
-  };
-  
-  return planHierarchy[userPlan] >= planHierarchy[requiredPlan];
-};
-
-// Fonction pour obtenir l'icône du plan requis
 const getPlanIcon = (plan: SubscriptionPlan) => {
   switch (plan) {
     case 'professional':
       return <Star className="w-3 h-3 text-blue-600" />;
-    case 'ultimate':
+    case 'expert':
       return <Crown className="w-3 h-3 text-purple-600" />;
     default:
       return <Lock className="w-3 h-3 text-gray-500" />;
@@ -63,7 +33,7 @@ const getPlanColor = (plan: SubscriptionPlan) => {
   switch (plan) {
     case 'professional':
       return 'text-blue-600';
-    case 'ultimate':
+    case 'expert':
       return 'text-purple-600';
     default:
       return 'text-gray-500';
@@ -76,12 +46,12 @@ const getPlanName = (plan: SubscriptionPlan, language: 'fr' | 'en'): string => {
     fr: {
       'free': 'Gratuit',
       'professional': 'Professionnel',
-      'ultimate': 'Ultimate'
+      'expert': 'Expert'
     },
     en: {
       'free': 'Free',
       'professional': 'Professional',
-      'ultimate': 'Ultimate'
+      'expert': 'Expert'
     }
   };
   return names[language][plan];

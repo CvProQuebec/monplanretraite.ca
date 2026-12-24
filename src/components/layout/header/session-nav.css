@@ -1,0 +1,14 @@
+/* Keep the language and menu controls accessible next to the brand. */
+.seniors-mode .mpr-session-nav button {
+  min-width: 48px;
+  padding-inline: 12px;
+}
+
+.mpr-session-nav > button {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.mpr-session-nav > div:last-child {
+  flex-shrink: 0;
+}

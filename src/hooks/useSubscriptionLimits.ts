@@ -53,7 +53,7 @@ export const useSubscriptionLimits = () => {
     }
   };
 
-  const currentPlan = user?.subscription?.plan || 'free';
+  const currentPlan = user?.plan || 'free';
   const limits = getPlanLimits(currentPlan);
 
   const checkAccess = (feature: keyof SubscriptionLimits): boolean => {

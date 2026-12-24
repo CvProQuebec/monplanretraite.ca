@@ -1,8 +1,8 @@
+import { toolRoute } from '@/config/planAccess';
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AdaptiveHeader } from './header/AdaptiveHeader';
 import { useLanguage } from '../../features/retirement/hooks/useLanguage';
-import UnlockButton from '../ui/UnlockButton';
 import { SeniorsOptimizationService } from '../../services/SeniorsOptimizationService';
 import Footer from './Footer';
 
@@ -17,10 +17,13 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const location = useLocation();
   const { language } = useLanguage();
   
-  // Déterminer si on est sur une page anglaise
-  // Priorité 1: Hook useLanguage, Priorité 2: URL
-  const isEnglish = language === 'en' || location.pathname.startsWith('/en');
-  
+  const path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  const isEnglish = toolRoute(path)?.english ?? (
+    ['/tools', '/my-dossier', '/my-budget', '/home', '/en'].includes(path) || path.startsWith('/en/') ||
+    (!['/', '/fr', '/outils', '/mon-dossier', '/budget', '/mon-budget'].includes(path) &&
+      !path.startsWith('/fr/') && language === 'en')
+  );
+
   // Préchargement séquentiel des modules critiques pour seniors
   useEffect(() => {
     SeniorsOptimizationService.preloadCriticalModules();
@@ -44,13 +47,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Header adaptatif - ancienne navigation + 4 blocs seniors uniquement sur accueil */}
       <AdaptiveHeader isEnglish={isEnglish} />
       
-      {/* Boutons flottants - (Navigation toggle retiré pour mode seniors par défaut) */}
-      
-      {/* Bouton de déverrouillage discret */}
-      <UnlockButton />
-      
       <main>{children}</main>
-      <Footer />
+      <Footer isEnglish={isEnglish} />
     </div>
   );
 };

@@ -1,11 +1,10 @@
 // src/features/retirement/sections/BackupSection.tsx
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Shield, Download, Upload, Lock, FileText, AlertTriangle, CheckCircle, LogIn } from 'lucide-react';
 import DataBackupManager from '../components/DataBackupManager';
 import { UserData } from '../types';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../translations/index';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -16,44 +15,15 @@ interface BackupSectionProps {
 
 export const BackupSection: React.FC<BackupSectionProps> = ({ data, onDataLoad }) => {
   const { language } = useLanguage();
-  const { user, signInWithGoogle, loading, signOut } = useAuth();
-  const t = translations[language];
+  const { user, signInWithGoogle, loading, signOut, canSignIn } = useAuth();
 
-  // Logs de débogage
-  useEffect(() => {
-    console.log('🔍 BackupSection - État de l\'authentification:', { user, loading });
-    console.log('🔍 BackupSection - signInWithGoogle disponible:', typeof signInWithGoogle);
-    console.log('🔍 BackupSection - Variables Firebase:', {
-      apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-      authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-      projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID
-    });
-    console.log('🔍 BackupSection - Condition !user:', !user);
-    console.log('🔍 BackupSection - Type de user:', typeof user);
-    console.log('🔍 BackupSection - Valeur exacte de user:', user);
-    console.log('🔍 BackupSection - Condition de rendu de la carte de connexion:', !user && !loading);
-    
-    // Log spécifique pour l'utilisateur connecté
-    if (user) {
-      console.log('🔍 BackupSection - UTILISATEUR CONNECTÉ:', {
-        id: user.id,
-        email: user.email,
-        displayName: user.displayName,
-        plan: user.plan
-      });
-    } else {
-      console.log('🔍 BackupSection - AUCUN UTILISATEUR CONNECTÉ');
-    }
-  }, [user, loading, signInWithGoogle]);
-
+  const [failed, setFailed] = useState(false);
   const handleGoogleSignIn = async () => {
-    console.log('🚀 Tentative de connexion Google...');
+    setFailed(false);
     try {
-      console.log('📞 Appel de signInWithGoogle...');
       await signInWithGoogle();
-      console.log('✅ Connexion réussie !');
-    } catch (error) {
-      console.error('❌ Erreur de connexion:', error);
+    } catch {
+      setFailed(true);
     }
   };
 
@@ -117,52 +87,19 @@ export const BackupSection: React.FC<BackupSectionProps> = ({ data, onDataLoad }
         </Card>
       )}
 
-      {/* Section de connexion si l'utilisateur n'est pas connecté */}
-      {(() => {
-        console.log('🔍 BackupSection - Rendu conditionnel - user:', user, 'loading:', loading, '!user:', !user);
-        return !user && (
-          <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
-            <CardHeader className="text-center">
-              <CardTitle className="text-xl text-blue-800">
-                {language === 'fr' ? 'Connexion Requise' : 'Login Required'}
-              </CardTitle>
-              <CardDescription className="text-blue-600">
-                {language === 'fr' 
-                  ? 'Connectez-vous pour accéder à la sauvegarde sécurisée de vos données'
-                  : 'Sign in to access secure backup of your data'
-                }
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="text-center space-y-4">
-              <div className="space-y-2">
-                <p className="text-sm text-gray-500">
-                  État: {loading ? 'Chargement...' : 'Prêt'} | 
-                  Utilisateur: {user ? 'Connecté' : 'Non connecté'}
-                </p>
-              </div>
-              <Button 
-                onClick={handleGoogleSignIn}
-                disabled={loading}
-                className="bg-white text-gray-700 border-2 border-gray-300 hover:bg-gray-50 px-8 py-3"
-              >
-                <LogIn className="w-5 h-5 mr-3" />
-                {loading 
-                  ? (language === 'fr' ? 'Connexion...' : 'Signing in...')
-                  : (language === 'fr' ? 'Continuer avec Google' : 'Continue with Google')
-                }
-              </Button>
-              
-              <div className="text-sm text-blue-600">
-                <Shield className="w-4 h-4 inline mr-1" />
-                {language === 'fr' 
-                  ? 'Connexion sécurisée et privée'
-                  : 'Secure and private login'
-                }
-              </div>
-            </CardContent>
-          </Card>
-        );
-      })()}
+      {!user && (
+        <div className="mpr-result-card p-6 text-[16px]">
+          {canSignIn ? (
+            <Button onClick={handleGoogleSignIn} disabled={loading} className="senior-btn senior-btn-primary">
+              <LogIn aria-hidden="true" />
+              {language === 'fr' ? 'Continuer avec Google' : 'Continue with Google'}
+            </Button>
+          ) : (
+            <p>{language === 'fr' ? 'La connexion à un compte est désactivée dans cette version.' : 'Account sign-in is disabled in this version.'}</p>
+          )}
+          {failed && <p role="alert">{language === 'fr' ? 'Connexion impossible. Veuillez réessayer.' : 'Sign-in failed. Please try again.'}</p>}
+        </div>
+      )}
 
       {/* Gestionnaire de sauvegarde principal - visible seulement si connecté */}
       {user && <DataBackupManager data={data} onDataLoad={onDataLoad} />}

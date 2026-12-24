@@ -56,8 +56,6 @@ import { useRetirementData } from '@/features/retirement/hooks/useRetirementData
 import { IncomeIntegrationService } from '@/services/IncomeIntegrationService';
 import { useAuth } from '@/hooks/useAuth';
 import { checkFeatureAccess, getRequiredPlanForFeature, getContextualUpgradeMessage } from '@/config/plans';
-import { PromoCodeService } from '@/services/promoCodeService';
-import { usePromoCode } from '@/hooks/usePromoCode';
 import AdvancedUpgradeModal from '@/components/ui/advanced-upgrade-modal';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -173,7 +171,6 @@ const Budget: React.FC = () => {
   const { language } = useLanguage();
   const { userData, updateUserData } = useRetirementData();
   const { user } = useAuth();
-  const { appliedCode } = usePromoCode();
   const isFrench = language === 'fr';
 
   const [budgetData, setBudgetData] = useState<BudgetData>({
@@ -186,10 +183,9 @@ const Budget: React.FC = () => {
 
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
-  // VÃ©rifier l'accÃ¨s au Module Budget avec considÃ©ration des codes promo
-  const userPlan = user?.subscription?.plan || 'free';
-  const effectivePlan = PromoCodeService.getEffectivePlan(userPlan, appliedCode || '');
-  const hasAccess = checkFeatureAccess('hasBudgetModule', effectivePlan);
+  // Vérifier le forfait attribué au compte.
+  const userPlan = user?.plan || 'free';
+  const hasAccess = checkFeatureAccess('hasBudgetModule', userPlan);
   const requiredPlan = getRequiredPlanForFeature('hasBudgetModule');
   
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());

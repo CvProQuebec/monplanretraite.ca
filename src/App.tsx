@@ -1,3 +1,4 @@
+import { PlanModule, ToolAccess } from '@/routes/ToolAccess';
 import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { LanguageProvider } from './features/retirement/hooks/useLanguage';
@@ -114,6 +115,7 @@ function App() {
           <Layout>
             <BackupBootstrap />
             <Suspense fallback={<SeniorsLoadingSpinner />}>
+              <ToolAccess>
               <Routes>
               {/* 🏠 NOUVELLES ROUTES PRINCIPALES - Navigation restructurée */}
               
@@ -239,25 +241,25 @@ function App() {
         
         <Route path="/module-allocation-optimale" element={
           <div className="p-8">
-            <OptimalAllocationModule userPlan="professional" />
+            <PlanModule component={OptimalAllocationModule} />
           </div>
         } />
         
         <Route path="/detecteur-liquidites-excessives" element={
           <div className="p-8">
-            <ExcessLiquidityDetector userPlan="professional" />
+            <PlanModule component={ExcessLiquidityDetector} />
           </div>
         } />
         
         <Route path="/centre-protection-inflation" element={
           <div className="p-8">
-            <InflationProtectionCenter userPlan="professional" />
+            <PlanModule component={InflationProtectionCenter} />
           </div>
         } />
         
         <Route path="/educateur-biais-comportementaux" element={
           <div className="p-8">
-            <BehavioralBiasEducator userPlan="professional" />
+            <PlanModule component={BehavioralBiasEducator} />
           </div>
         } />
               
@@ -311,6 +313,7 @@ function App() {
               {/* Redirection par défaut vers la nouvelle page d'accueil */}
               <Route path="*" element={<Accueil />} />
               </Routes>
+              </ToolAccess>
             </Suspense>
           </Layout>
         </Router>

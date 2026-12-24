@@ -1,185 +1,101 @@
-// src/hooks/useAuth.tsx - FIREBASE RÉACTIVÉ + MODE DÉVELOPPEMENT LOCAL
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { 
-  signInWithPopup, 
-  signOut as firebaseSignOut, 
-  onAuthStateChanged,
-  User as FirebaseUser 
-} from 'firebase/auth';
-import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
-import { auth, db, googleProvider } from '@/lib/firebase';
-import { SubscriptionPlan, UserSubscription, User } from '@/types/subscription';
-
-// Mode développement local - DÉSACTIVE Firebase pour les tests
-const LOCAL_DEV_MODE = true; // FORCÉ pour les tests
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { GoogleAuthProvider, onIdTokenChanged, signInWithPopup, signOut as firebaseSignOut } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
+import type { User } from '@/types/subscription';
+import { verifiedPlan } from '@/config/planAccess';
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
+  canSignIn: boolean;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
-  updateUserPlan: (plan: SubscriptionPlan) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
+  if (!context) throw new Error('useAuth must be used within an AuthProvider');
   return context;
 };
 
-interface AuthProviderProps {
-  children: React.ReactNode;
-}
-
-export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
+export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(auth));
+  const version = useRef(0);
+  const signedOut = useRef(false);
 
-  // Créer ou récupérer un utilisateur
-  const createOrGetUser = async (firebaseUser: FirebaseUser): Promise<User> => {
-    const userRef = doc(db, 'users', firebaseUser.uid);
-    const userSnap = await getDoc(userRef);
-
-    if (userSnap.exists()) {
-      return userSnap.data() as User;
-    } else {
-      const newUser: User = {
-        id: firebaseUser.uid,
-        email: firebaseUser.email || '',
-        displayName: firebaseUser.displayName || 'Utilisateur',
-        plan: 'free',
-        createdAt: new Date(),
-        updatedAt: new Date()
-      };
-      await setDoc(userRef, newUser);
-      return newUser;
-    }
-  };
-
-  // Connexion avec Google
-  const signInWithGoogle = async () => {
-    if (LOCAL_DEV_MODE) {
-      // Mode développement local - utilisateur simulé
-      const mockUser: User = {
-        id: 'local-dev-user',
-        email: 'dev@monplanretraite.ca',
-        displayName: 'Développeur Local',
-        plan: 'expert', // Plan Expert pour tester toutes les fonctionnalités
-        createdAt: new Date(),
-        updatedAt: new Date()
-      };
-      setUser(mockUser);
-      return;
-    }
-
-    try {
-      const result = await signInWithPopup(auth, googleProvider);
-      const user = await createOrGetUser(result.user);
-      setUser(user);
-    } catch (error) {
-      console.error('Erreur de connexion:', error);
-    }
-  };
-
-  // Déconnexion
-  const signOut = async () => {
-    if (LOCAL_DEV_MODE) {
-      setUser(null);
-      return;
-    }
-
-    try {
-      await firebaseSignOut(auth);
-      setUser(null);
-    } catch (error) {
-      console.error('Erreur de déconnexion:', error);
-    }
-  };
-
-  // Mettre à jour le plan utilisateur
-  const updateUserPlan = async (plan: SubscriptionPlan) => {
-    if (!user) return;
-    
-    if (LOCAL_DEV_MODE) {
-      // Mode développement local - mise à jour simulée
-      setUser(prev => prev ? { ...prev, plan, updatedAt: new Date() } : null);
-      return;
-    }
-
-    try {
-      const userRef = doc(db, 'users', user.id);
-      await updateDoc(userRef, { plan, updatedAt: new Date() });
-      setUser(prev => prev ? { ...prev, plan, updatedAt: new Date() } : null);
-    } catch (error) {
-      console.error('Erreur de mise à jour du plan:', error);
-    }
-  };
-
-  // Écouter les changements d'authentification
   useEffect(() => {
-    if (LOCAL_DEV_MODE) {
-      // Mode développement local - utilisateur automatiquement connecté
-      console.log('🔧 MODE DÉVELOPPEMENT LOCAL ACTIVÉ - Firebase désactivé');
-      const mockUser: User = {
-        id: 'local-dev-user',
-        email: 'dev@monplanretraite.ca',
-        displayName: 'Développeur Local',
-        plan: 'expert', // Plan Expert pour tester toutes les fonctionnalités
-        createdAt: new Date(),
-        updatedAt: new Date()
-      };
-      setUser(mockUser);
+    const client = auth;
+    if (!client) return;
+    let timer: ReturnType<typeof setTimeout>;
+    let expires = 0;
+    const reset = () => {
+      version.current++;
+      clearTimeout(timer);
+      expires = 0;
+      setUser(null);
       setLoading(false);
-      return;
-    }
-
-    console.log('🔍 useAuth - Démarrage de l\'écouteur d\'authentification');
-    console.log('🔍 useAuth - Firebase auth disponible:', !!auth);
-      console.log('🔍 useAuth - Variables Firebase dans useAuth:', {
-        apiKey: (import.meta as any).env?.VITE_FIREBASE_API_KEY ? '***MASKED***' : 'undefined',
-        authDomain: (import.meta as any).env?.VITE_FIREBASE_AUTH_DOMAIN ? '***MASKED***' : 'undefined',
-        projectId: (import.meta as any).env?.VITE_FIREBASE_PROJECT_ID ? '***MASKED***' : 'undefined'
-      });
-    
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      console.log('🔍 useAuth - Changement d\'état Firebase détecté:', !!firebaseUser);
-      if (firebaseUser) {
-        console.log('🔍 useAuth - Utilisateur Firebase connecté:', firebaseUser.email);
-        try {
-          const user = await createOrGetUser(firebaseUser);
-          console.log('🔍 useAuth - Utilisateur créé/récupéré:', user);
-          setUser(user);
-        } catch (error) {
-          console.error('❌ useAuth - Erreur lors de la création/récupération:', error);
-        }
-      } else {
-        console.log('🔍 useAuth - Aucun utilisateur Firebase connecté');
-        setUser(null);
+    };
+    const checkExpiry = () => {
+      if (expires && Date.now() >= expires) reset();
+    };
+    const unsubscribe = onIdTokenChanged(client, async account => {
+      reset();
+      if (!account || signedOut.current) return;
+      const request = version.current;
+      setLoading(true);
+      try {
+        const token = await account.getIdTokenResult();
+        if (request !== version.current || client.currentUser?.uid !== account.uid) return;
+        const end = Date.parse(token.expirationTime);
+        if (!Number.isFinite(end) || end <= Date.now()) return;
+        expires = end;
+        timer = setTimeout(reset, end - Date.now());
+        // Only a trusted backend assigns claims. Remote services must enforce them independently.
+        setUser({
+          id: account.uid,
+          email: account.email ?? '',
+          displayName: account.displayName ?? '',
+          plan: verifiedPlan(token.claims.plan),
+          createdAt: new Date(account.metadata.creationTime ?? token.issuedAtTime),
+          updatedAt: new Date(token.issuedAtTime),
+        });
+      } catch {
+        if (request === version.current) reset();
+      } finally {
+        if (request === version.current) setLoading(false);
       }
-      setLoading(false);
-    });
-
+    }, reset);
+    window.addEventListener('pageshow', checkExpiry);
+    document.addEventListener('visibilitychange', checkExpiry);
     return () => {
-      console.log('🔍 useAuth - Nettoyage de l\'écouteur d\'authentification');
+      version.current++;
+      clearTimeout(timer);
       unsubscribe();
+      window.removeEventListener('pageshow', checkExpiry);
+      document.removeEventListener('visibilitychange', checkExpiry);
     };
   }, []);
 
-  const value = {
-    user,
-    loading,
-    signInWithGoogle,
-    signOut,
-    updateUserPlan
-  };
+  async function signInWithGoogle() {
+    if (!auth) return;
+    signedOut.current = false;
+    await signInWithPopup(auth, new GoogleAuthProvider());
+  }
+
+  async function signOut() {
+    signedOut.current = true;
+    version.current++;
+    setUser(null);
+    setLoading(false);
+    if (auth) await firebaseSignOut(auth);
+  }
 
   return (
-    <AuthContext.Provider value={value}>
+    <AuthContext.Provider value={{ user, loading, canSignIn: Boolean(auth), signInWithGoogle, signOut }}>
       {children}
     </AuthContext.Provider>
   );
-};
+}

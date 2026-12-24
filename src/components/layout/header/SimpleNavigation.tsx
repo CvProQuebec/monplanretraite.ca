@@ -19,7 +19,7 @@ import {
 export const SimpleNavigation: React.FC = () => {
   const { language } = useLanguage();
   const navigate = useNavigate();
-  const { user, signOut } = useAuth();
+  const { user, signOut, canSignIn, signInWithGoogle } = useAuth();
 
   const navigationItems = [
     { id: 'dashboard', label: language === 'fr' ? 'Tableau de bord' : 'Dashboard', icon: BarChart3 },
@@ -99,9 +99,9 @@ export const SimpleNavigation: React.FC = () => {
                   {language === 'fr' ? 'Déconnexion' : 'Sign Out'}
                 </button>
               </>
-            ) : (
+            ) : canSignIn && (
               <button
-                onClick={() => navigate('/')}
+                onClick={signInWithGoogle}
                 className="btn-secondary bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-3 text-sm font-semibold text-white rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 shadow-lg"
               >
                 {language === 'fr' ? 'Se connecter' : 'Sign In'}

@@ -51,12 +51,12 @@ const getPlanName = (plan: SubscriptionPlan, language: 'fr' | 'en'): string => {
     fr: {
       'free': 'Gratuit',
       'professional': 'Professionnel',
-      'ultimate': 'Expert'
+      'expert': 'Expert'
     },
     en: {
       'free': 'Free',
       'professional': 'Professional',
-      'ultimate': 'Expert'
+      'expert': 'Expert'
     }
   };
   return names[language][plan];
@@ -68,12 +68,12 @@ const getPlanDescription = (plan: SubscriptionPlan, language: 'fr' | 'en'): stri
     fr: {
       'free': 'Accès de base pour commencer',
       'professional': 'Pour les utilisateurs sérieux',
-      'ultimate': 'Solution complète avec IA'
+      'expert': 'Solution complète avec IA'
     },
     en: {
       'free': 'Basic access to get started',
       'professional': 'For serious users',
-      'ultimate': 'Complete solution with AI'
+      'expert': 'Complete solution with AI'
     }
   };
   return descriptions[language][plan];
@@ -85,12 +85,12 @@ const getPlanPrice = (plan: SubscriptionPlan, language: 'fr' | 'en'): string => 
     fr: {
       'free': 'Gratuit',
       'professional': '297 $/an',
-      'ultimate': '597 $/an'
+      'expert': '597 $/an'
     },
     en: {
       'free': 'Free',
       'professional': '$297/year',
-      'ultimate': '$597/year'
+      'expert': '$597/year'
     }
   };
   return prices[language][plan];
@@ -115,7 +115,7 @@ const getPlanFeatures = (plan: SubscriptionPlan, language: 'fr' | 'en'): string[
         'Export PDF',
         'Optimisation fiscale'
       ],
-      'ultimate': [
+      'expert': [
         'Tout du plan Professionnel',
         'Profils illimités',
         'Conseils IA',
@@ -141,7 +141,7 @@ const getPlanFeatures = (plan: SubscriptionPlan, language: 'fr' | 'en'): string[
         'PDF export',
         'Tax optimization'
       ],
-      'ultimate': [
+      'expert': [
         'Everything from Professional',
         'Unlimited profiles',
         'AI advice',

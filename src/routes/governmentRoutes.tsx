@@ -1,3 +1,4 @@
+import { PlanModule } from './ToolAccess';
 import React, { Suspense } from 'react';
 import { Route } from 'react-router-dom';
 import { LocalizedRoute } from './LocalizedRoute';
@@ -30,7 +31,8 @@ export function GovernmentRoutes() {
   return (
     <>
       {/* Module CCQ - Commission de la construction du Québec
-          IMPORTANT: React Router <Routes> n'accepte que <Route> ou <Fragment> comme enfants.
+          IMPORTANT: React Router <ToolAccess>
+              <Routes> n'accepte que <Route> ou <Fragment> comme enfants.
           Utiliser LocalizedRoute en appel de fonction pour injecter des <Route /> jumeaux. */}
       {LocalizedRoute({
         fr: "/retraite-construction",
@@ -52,8 +54,8 @@ export function GovernmentRoutes() {
       />
 
       {/* Module RREGOP (Régime de Retraite Gouvernemental) */}
-      <Route path="/module-rregop" element={<RREGOPAnalysisSection userPlan="professional" />} />
-      <Route path="/rregop-module" element={<RREGOPAnalysisSection userPlan="professional" />} />
+      <Route path="/module-rregop" element={<PlanModule component={RREGOPAnalysisSection} />} />
+      <Route path="/rregop-module" element={<PlanModule component={RREGOPAnalysisSection} />} />
 
       {/* Module RRQ/CPP */}
       <Route path="/rrq-cpp-analysis" element={<RRQCPPAnalysis />} />
