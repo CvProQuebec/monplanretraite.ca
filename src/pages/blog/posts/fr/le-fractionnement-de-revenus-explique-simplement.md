@@ -52,7 +52,7 @@ Au Canada et au Québec, l'impôt fonctionne par **paliers progressifs** : plus 
 | Montant personnel de base (fédéral) | **16 452 $** |
 | Montant personnel de base (Québec) | **17 183 $** |
 | Premier palier fédéral (revenus ≤ 57 375 $) | **14 %** (réduit de 15 %) |
-| Seuil de récupération PSV | **95 323 $** |
+| Seuil de récupération PSV (revenu 2026) | **95 323 $** |
 | Taux de récupération PSV | 15 cents par dollar au-dessus du seuil |
 
 ---

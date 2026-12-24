@@ -1,0 +1,22 @@
+--- a/weekly_content_analysis.py
++++ b/weekly_content_analysis.py
+@@ -20,7 +20,7 @@
+ BASE = Path(__file__).resolve().parent
+ CLEANED_DIR = BASE / "cleaned_transcripts"
+ REPORT_DIR = BASE / "rapport_archives"
+-SITE_POSTS_DIR = Path("H:/monplanretraite.ca/src/pages/blog/posts")
++SITE_POSTS_DIR = Path("E:/PRJ/Web/monplanretraite/src/pages/blog/posts")
+ LOCAL_BLOG_FR = BASE / "Blog"
+ LOCAL_BLOG_EN = BASE / "BlogEN"
+ 
+@@ -162,8 +162,8 @@
+         dirs.append((SITE_POSTS_DIR / "fr", "fr"))
+     if (SITE_POSTS_DIR / "en").exists():
+         dirs.append((SITE_POSTS_DIR / "en", "en"))
+-    if not dirs:
+-        dirs.extend([(LOCAL_BLOG_FR, "fr"), (LOCAL_BLOG_EN, "en")])
++    if len(dirs) != 2:
++        raise RuntimeError(f"Official bilingual site posts are unavailable at {SITE_POSTS_DIR}; refusing stale fallback copies")
+     return dirs
+ 
+ 

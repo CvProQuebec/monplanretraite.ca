@@ -2,7 +2,7 @@
 title: 'Retirement Taxes and Tax Return: The Complete 2026 Guide'
 slug: tax-return-retirement
 date: '2026-02-09'
-lastUpdated: '2026-03-15'
+lastUpdated: '2026-08-02'
 excerpt: Retirement changes your tax situation completely. New income sources, special credits, and one major trap to avoid — the OAS clawback. Here's everything you need to know to prepare your tax return and plan your taxes for 2026.
 category: Taxation
 language: en
@@ -183,10 +183,10 @@ Most retirement income goes here, except pensions received due to a spouse's dea
 
 If your income is too high, the government recovers part or all of your OAS pension.
 
-**2026 threshold: $95,323**
+**Threshold for 2026 income: $95,323**
 **Rate:** You repay 15¢ for every dollar above the threshold.
 
-> ⚠️ **Warning:** Many older guides still show $86,912 or $90,997 as the clawback threshold. These figures are no longer current. The 2026 threshold is **$95,323**.
+> ⚠️ **Warning:** Many older guides still show $86,912 or $90,997 as the clawback threshold. These figures are no longer current. The threshold for **2026 income** is **$95,323**.
 
 **2026 Example:**
 - Your income: $100,000
@@ -206,7 +206,7 @@ If your income is too high, the government recovers part or all of your OAS pens
 
 **Plan with your spouse:** Income splitting can help keep you under the threshold.
 
-**The RRSP Meltdown Strategy (ages 60–70):** One of the most powerful long-term strategies. Before your government pensions stack up, your taxable income is often in lower brackets. This is the ideal time to gradually withdraw from your RRSP (~$12,000–$20,000/year), pay tax at low rates, and reduce the size of your RRIF at 72. Smaller RRIF = smaller mandatory withdrawals = income stays below $95,323.
+**The RRSP Meltdown Strategy (ages 60–70):** One of the most powerful long-term strategies. Before your government pensions stack up, your taxable income is often in lower brackets. This is the ideal time to gradually withdraw from your RRSP (~$12,000–$20,000/year), pay tax at low rates, and reduce the size of your RRIF at 72. Smaller RRIF = smaller mandatory withdrawals = income stays below the applicable OAS threshold for that year.
 
 ---
 
@@ -227,7 +227,7 @@ If your income is too high, the government recovers part or all of your OAS pens
 
 **TFSA withdrawals are invisible to the CRA.** They don't count as income, don't affect your clawback risk, and don't impact GIS eligibility.
 
-**Strategy:** If your RRIF withdrawals risk pushing you above $95,323, cover extra expenses from your TFSA.
+**Strategy:** If your RRIF withdrawals risk pushing you above the applicable OAS threshold (for example, **$95,323 for 2026 income**), cover extra expenses from your TFSA.
 
 **2026 TFSA cumulative limit:** $109,000 (if you've never contributed since eligibility).
 
@@ -315,7 +315,7 @@ If you owed a lot of tax this year:
 
 **Withdraw only the required minimum** if you don't need more. This:
 - Reduces your taxes
-- Avoids OAS clawback (2026 threshold: $95,323)
+- Avoids OAS clawback (for example, the threshold for 2026 income is $95,323)
 - Keeps your money growing tax-sheltered
 
 ### Think About Splitting
@@ -332,7 +332,7 @@ If your spouse has lower income:
 ✅ Your retirement income is generally taxable (except TFSA withdrawals)
 ✅ You qualify for new tax credits at age 65
 ✅ Income splitting can save thousands per year
-✅ **OAS clawback threshold 2026: $95,323** (NOT $86,912 or $90,997!)
+✅ **OAS clawback threshold for 2026 income: $95,323** (NOT $86,912 or $90,997!)
 ✅ TFSA is your best weapon against the clawback
 ✅ RRSP meltdown between ages 60–70 protects OAS at 72
 ✅ File your tax return every year — even with low income

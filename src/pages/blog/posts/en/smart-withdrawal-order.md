@@ -2,7 +2,7 @@
 title: The Smart Order for Withdrawing Your Money in Retirement
 slug: smart-withdrawal-order
 date: '2026-01-06'
-lastUpdated: '2026-01-06'
+lastUpdated: '2026-08-02'
 excerpt: A poor withdrawal order can cost you $50,000 or more in unnecessary taxes and lost benefits. Discover the expert decumulation framework — RRSP meltdown, bracket filling, CPP/OAS coordination — to make your money last and maximize your estate.
 category: Investments
 language: en
@@ -87,7 +87,7 @@ In this phase, your income is potentially at its lowest retirement level. This i
 ### **Phase 2: The Transition (Ages 65–71)**
 
 CPP/QPP and/or OAS begin adding to your income. Key things to monitor:
-- The impact of RRSP/RRIF withdrawals on the OAS clawback threshold ($95,323 in 2026)
+- The impact of RRSP/RRIF withdrawals on the OAS clawback threshold for the income year being planned (for example, $95,323 for 2026 income)
 - The pension income tax credit (first $2,000 of RRIF income qualifies)
 - Pension income splitting with a spouse (up to 50%)
 
@@ -169,7 +169,7 @@ The RRSP meltdown and CPP/OAS deferral are complementary — one creates the tax
 
 The OAS clawback is a hidden tax that hits hard.
 
-**2026 Clawback Threshold**: $95,323 net income
+**Clawback Threshold for 2026 Income**: $95,323 net income
 **Rate**: 15 cents lost for every dollar above the threshold
 **Full clawback**: reached around $155,000 of income
 
@@ -184,7 +184,7 @@ What does **NOT count** (no clawback impact):
 - Return of capital ✗
 - Life insurance proceeds ✗
 
-**Strategy**: Use the TFSA as a buffer to stay under $95,323. Every dollar withdrawn from the TFSA instead of the RRIF means 15 cents of OAS clawback avoided.
+**Strategy**: Use the TFSA as a buffer to stay under the applicable OAS threshold. For example, staying under **$95,323 of 2026 income** avoids OAS clawback on that planning year.
 
 ### **Example: The Gagnon Couple (Age 70)**
 
@@ -278,7 +278,7 @@ Tax thresholds, account balances, and market conditions change. A decumulation p
 
 1. **Take the mandatory RRIF minimum** (no choice)
 2. **Calculate your total income**: RRIF + CPP + OAS + other fixed sources
-3. **Compare with the OAS threshold** ($95,323 in 2026)
+3. **Compare with the OAS threshold** for the income year being planned (for example, **$95,323 for 2026 income**)
 4. **If you need more**: use the TFSA first (zero tax impact)
 5. **Then**: non-registered accounts (capital gains treatment)
 6. **Split pension income** with your spouse if incomes are unequal

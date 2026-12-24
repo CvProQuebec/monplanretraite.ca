@@ -56,7 +56,7 @@ Les 6 facteurs qui déterminent si 1 M$ suffit :
 | RRQ/CPP bonifié à 70 ans | ~24 400 $/an |
 | PSV à 65 ans (65–74 ans) | ~8 808 $/an |
 | PSV à 70 ans | ~11 900 $/an |
-| Seuil de récupération PSV | 95 323 $ |
+| Seuil de récupération PSV (revenu 2026) | 95 323 $ |
 | Montant personnel de base (fédéral) | 16 452 $ |
 | Seuil SRG (personne seule, sans autre revenu) | ~22 000 $ |
 

@@ -1,0 +1,47 @@
+{
+  "production_root": "C:\\Users\\riven\\MonPlanRetraiteTranscriptMaster",
+  "status": "staged_only",
+  "files": [
+    {
+      "name": "local_daily_import.py",
+      "original_sha256": "31b7ed32d0e81ac4b656834ea825a62b04fdf9c959399950bcdbaf2333db41da",
+      "candidate_sha256": "2f16720297d0a36fc262fb02c0ef0286d8480863c070710ba83e7404d60df672"
+    },
+    {
+      "name": "weekly_content_analysis.py",
+      "original_sha256": "e31baf335bcc0c2f5a5b454038e7f7369d705e08f47594d9fe4028a453e22bfc",
+      "candidate_sha256": "041e516aff32649037016b1166301d836471aa9036e888cb65def81d431dc679"
+    },
+    {
+      "name": "apify_import.py",
+      "original_sha256": "edd5c209f2c1ab923c8b8be4f773f907b2781c35f85cd5f8dbb8d320408fb5fd",
+      "candidate": "channel-references.patch",
+      "status": "proposed_not_validated_by_apify"
+    }
+  ],
+  "metadata_repair": [
+    {
+      "path": "C:\\Users\\riven\\MonPlanRetraiteTranscriptMaster\\raw_transcripts\\0000-00-00 - The McClelland Financial Group - 7 Year-End Moves Every Canadian Retiree Must Make Before Dec 31st.txt",
+      "target": "C:\\Users\\riven\\MonPlanRetraiteTranscriptMaster\\raw_transcripts\\2026-12-03 - The McClelland Financial Group - 7 Year-End Moves Every Canadian Retiree Must Make Before Dec 31st.txt",
+      "original_sha256": "b8556f27917322c2b765391237be7589075c9b9a5adedb5f92643e2584a7463d",
+      "video_id": "vkPOUBDpflQ",
+      "old_date": "0000-00-00",
+      "new_date": "2026-12-03",
+      "source": "Apify discovery dataset cPxrSYvzkU6e8hKRi"
+    },
+    {
+      "path": "C:\\Users\\riven\\MonPlanRetraiteTranscriptMaster\\cleaned_transcripts\\0000-00-00 - The McClelland Financial Group - 7 Year-End Moves Every Canadian Retiree Must Make Before Dec 31st.txt",
+      "target": "C:\\Users\\riven\\MonPlanRetraiteTranscriptMaster\\cleaned_transcripts\\2026-12-03 - The McClelland Financial Group - 7 Year-End Moves Every Canadian Retiree Must Make Before Dec 31st.txt",
+      "original_sha256": "dd47a43ea718a79c07bb1fde69105a435232c7e5dfa6f1aa08fac85d63fc1d40",
+      "video_id": "vkPOUBDpflQ",
+      "old_date": "0000-00-00",
+      "new_date": "2026-12-03",
+      "source": "Apify discovery dataset cPxrSYvzkU6e8hKRi"
+    }
+  ],
+  "unresolved_channels": [
+    "@ScottGeorge-NovusPro",
+    "@FinancesQC"
+  ],
+  "language": "en unchanged pending validation"
+}

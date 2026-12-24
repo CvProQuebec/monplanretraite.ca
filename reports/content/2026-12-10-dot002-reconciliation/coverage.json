@@ -1,0 +1,179 @@
+{
+  "as_of": "2026-12-10",
+  "source_log": "C:\\Users\\riven\\MonPlanRetraiteTranscriptMaster\\import_logs\\import-2026-12-07-100150.json",
+  "selected": 20,
+  "returned": 14,
+  "gap": 6,
+  "created": 13,
+  "skipped": 1,
+  "empty": 0,
+  "rows": [
+    {
+      "id": "VpK6CM01FWY",
+      "title": "3 Canadian Retirement Trends That Will Break an Outdated Plan",
+      "date": "2026-12-05",
+      "source": "https://www.youtube.com/watch?v=VpK6CM01FWY",
+      "raw_present": true,
+      "cleaned_present": true,
+      "id_agrees": true,
+      "date_valid": true
+    },
+    {
+      "id": "huci2QliGRo",
+      "title": "5 Life Changes That Could Ruin Your Tax-Free Home Sale (Canada)",
+      "date": "2026-12-03",
+      "source": "https://www.youtube.com/watch?v=huci2QliGRo",
+      "raw_present": true,
+      "cleaned_present": true,
+      "id_agrees": true,
+      "date_valid": true
+    },
+    {
+      "id": "AFA6H53T41U",
+      "title": "Retire in 12-Months: A Retirement Case Study",
+      "date": "2026-12-07",
+      "source": "https://www.youtube.com/watch?v=AFA6H53T41U",
+      "raw_present": true,
+      "cleaned_present": true,
+      "id_agrees": true,
+      "date_valid": true
+    },
+    {
+      "id": "jbuyVzwXAAQ",
+      "title": "My Honest Advice If You're 59 and Still Working",
+      "date": "2026-12-04",
+      "source": "https://www.youtube.com/watch?v=jbuyVzwXAAQ",
+      "raw_present": true,
+      "cleaned_present": true,
+      "id_agrees": true,
+      "date_valid": true
+    },
+    {
+      "id": "CCuaBwjupeI",
+      "title": "The BEST Age to Retire in Canada (What the Data Reveals)",
+      "date": "2026-12-04",
+      "source": "https://www.youtube.com/watch?v=CCuaBwjupeI",
+      "raw_present": true,
+      "cleaned_present": true,
+      "id_agrees": true,
+      "date_valid": true
+    },
+    {
+      "id": "zp7VTfwtHW8",
+      "title": "Once You Retire in Canada, Upgrade These 7 Things ASAP",
+      "date": "2026-12-05",
+      "source": "https://www.youtube.com/watch?v=zp7VTfwtHW8",
+      "raw_present": true,
+      "cleaned_present": true,
+      "id_agrees": true,
+      "date_valid": true
+    },
+    {
+      "id": "ZWAyP_LAIAM",
+      "title": "Most Canadians Make This TFSA Mistake Before Retirement",
+      "date": "2026-12-03",
+      "source": "https://www.youtube.com/watch?v=ZWAyP_LAIAM",
+      "raw_present": true,
+      "cleaned_present": true,
+      "id_agrees": true,
+      "date_valid": true
+    },
+    {
+      "id": "K_V_MxyvbWI",
+      "title": "The most overlooked way to grow your wealth in Canada",
+      "date": "2026-12-03",
+      "source": "https://www.youtube.com/watch?v=K_V_MxyvbWI",
+      "raw_present": true,
+      "cleaned_present": true,
+      "id_agrees": true,
+      "date_valid": true
+    },
+    {
+      "id": "s4ah0OAMgQQ",
+      "title": "Mark Evans & Brad Joudrie: Conquest’s Journey and Success Story | Podcast #82",
+      "date": "2026-12-01",
+      "source": "https://www.youtube.com/watch?v=s4ah0OAMgQQ",
+      "raw_present": true,
+      "cleaned_present": true,
+      "id_agrees": true,
+      "date_valid": true
+    },
+    {
+      "id": "-OcOQZz271s",
+      "title": "How to Navigate Volatility in Retirement: What 100 Years of Returns Say | Wise Wealth Podcast Ep. 39",
+      "date": "2026-11-30",
+      "source": "https://www.youtube.com/watch?v=-OcOQZz271s",
+      "raw_present": true,
+      "cleaned_present": true,
+      "id_agrees": true,
+      "date_valid": true
+    },
+    {
+      "id": "vkPOUBDpflQ",
+      "title": "7 Year-End Moves Every Canadian Retiree Must Make Before Dec 31st",
+      "date": "0000-00-00",
+      "source": "https://www.youtube.com/watch?v=vkPOUBDpflQ",
+      "raw_present": true,
+      "cleaned_present": true,
+      "id_agrees": true,
+      "date_valid": false,
+      "discovery_date_evidence": "2026-12-03"
+    },
+    {
+      "id": "xMpPoWF6968",
+      "title": "Why Your Instincts Are Wrong About CPP: The Math vs. Reality",
+      "date": "2026-12-05",
+      "source": "https://www.youtube.com/watch?v=xMpPoWF6968",
+      "raw_present": true,
+      "cleaned_present": true,
+      "id_agrees": true,
+      "date_valid": true
+    },
+    {
+      "id": "BL_U3tKPPSE",
+      "title": "I Tested Melting Down a $1M RRSP. Here’s What I Found",
+      "date": "2026-12-05",
+      "source": "https://www.youtube.com/watch?v=BL_U3tKPPSE",
+      "raw_present": true,
+      "cleaned_present": true,
+      "id_agrees": true,
+      "date_valid": true
+    }
+  ],
+  "historical_runs": 24,
+  "historical_gap_events": 94,
+  "affected_runs": 19,
+  "run_id": "f8ZRyQ3Nax7WBsdOK",
+  "dataset_id": "QiFc6yJinCBydAj4F",
+  "missing_ids": [],
+  "export_status": "reconciled",
+  "video_requests": 14,
+  "discovery_errors": [
+    {
+      "url": "https://www.youtube.com/@AaronWealthManagement",
+      "error": "CHANNEL_DOES_NOT_EXIST"
+    },
+    {
+      "url": "https://www.youtube.com/@RealEstateTaxTips",
+      "error": "CHANNEL_DOES_NOT_EXIST"
+    },
+    {
+      "url": "https://www.youtube.com/@ScottGeorge-NovusPro",
+      "error": "CHANNEL_DOES_NOT_EXIST"
+    },
+    {
+      "url": "https://www.youtube.com/@RevenuQuebec",
+      "error": "CHANNEL_DOES_NOT_EXIST"
+    },
+    {
+      "url": "https://www.youtube.com/@GouvQc",
+      "error": "CHANNEL_DOES_NOT_EXIST"
+    },
+    {
+      "url": "https://www.youtube.com/@FinancesQC",
+      "error": "CHANNEL_DOES_NOT_EXIST"
+    }
+  ],
+  "unknown_requests": [],
+  "status": "coverage_incomplete"
+}

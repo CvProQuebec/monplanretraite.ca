@@ -2,7 +2,7 @@
 title: 'FERR et stratégie de décaissement : comment éviter la bombe fiscale de votre REER'
 slug: ferr-strategie-decaissement-eviter-la-bombe-fiscale-de-votre-reer
 date: '2026-03-16'
-lastUpdated: '2026-05-22'
+lastUpdated: '2026-08-02'
 excerpt: Convertir son REER en FERR sans stratégie, c'est offrir une fortune à l'impôt. Découvrez la technique du « REER Meltdown » utilisée par les planificateurs pros, les taux de retrait minimums 2026 et les 5 erreurs qui coûtent des dizaines de milliers de dollars.
 category: Revenus de retraite
 language: fr
@@ -70,7 +70,7 @@ Vous n'avez pas à attendre 71 ans. La question est : quand est-il *avantageux* 
 
 **Inconvénients si revenus déjà élevés à 65 ans :**
 - Revenus FERR s'ajoutent au RRQ, PSV, pensions d'employeur
-- Risque de récupération PSV si revenu net dépasse **95 323 $** en 2026
+- Risque de récupération PSV si revenu net dépasse **95 323 $** (seuil fondé sur le revenu de 2026)
 
 ---
 
@@ -199,7 +199,7 @@ Stefano Francescut de Next Step Wealth l'explique ainsi : *« Cette décision FE
 
 ### **Erreur #2 : Ignorer l'impact sur la PSV**
 
-Le seuil de récupération PSV en 2026 est de **95 323 $**. Chaque dollar au-delà entraîne une récupération de **15 ¢**.
+Pour le **revenu de 2026**, le seuil de récupération PSV est de **95 323 $**. Chaque dollar au-delà entraîne une récupération de **15 ¢**.
 
 Si vos revenus à 75 ans (RRQ + PSV + FERR minimums) dépassent ce seuil, vous remboursez une partie de votre PSV. Sur 15 ans de retraite, la perte peut dépasser **30 000 $**.
 
@@ -274,7 +274,7 @@ Retraits REER de 40 000 $/an de 62 à 69 ans. REER réduit à ~300 000 $ à 70 a
 ### **Étape 4 : Coordonnez avec RRQ et PSV**
 - [ ] Simulez l'impact de reporter le RRQ à 70 ans
 - [ ] Calculez votre revenu total à 71 ans avec et sans report
-- [ ] Vérifiez que vous restez sous le seuil de récupération PSV de 95 323 $
+- [ ] Vérifiez que vous restez sous le seuil de récupération PSV applicable à l'année de revenu que vous planifiez
 
 ### **Étape 5 : Révisez annuellement**
 - [ ] Revue chaque année en janvier (après les relevés FERR)
@@ -315,7 +315,7 @@ Retraits REER de 40 000 $/an de 62 à 69 ans. REER réduit à ~300 000 $ à 70 a
 2. **Pensez taux effectif, pas marginal** : à la retraite, c'est votre impôt total qui compte
 3. **Coordonnez tout** : FERR, RRQ, PSV, CELI et succession forment un seul plan
 4. **Utilisez l'âge du conjoint** si applicable — le choix est permanent, prenez-le au bon moment
-5. **Restez sous 95 323 $** de revenu net pour éviter la récupération PSV en 2026
+5. **Si vous planifiez le revenu 2026, restez sous 95 323 $** de revenu net pour éviter la récupération PSV
 
 ### **⚡ Action immédiate**
 

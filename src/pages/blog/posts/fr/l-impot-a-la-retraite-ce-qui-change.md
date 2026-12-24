@@ -2,7 +2,7 @@
 title: 'L''impôt à la retraite : ce qui change'
 slug: l-impot-a-la-retraite-ce-qui-change
 date: '2026-02-09'
-lastUpdated: '2026-02-09'
+lastUpdated: '2026-08-02'
 excerpt: À la retraite, votre situation fiscale change complètement. Plusieurs sources de revenus, de nouveaux crédits et un grand piège à éviter, notamment la récupération de la SV. Voici l'essentiel à comprendre pour 2026.
 category: Fiscalité
 language: fr
@@ -142,11 +142,11 @@ Vous et votre conjoint pouvez demander de partager vos rentes du RRQ.
 Si vos revenus dépassent un certain seuil, le gouvernement reprend une partie de votre pension de la Sécurité de la vieillesse.
 
 **Le seuil 2026 :**
-- La récupération commence à **95 323 $** de revenu net
+- La récupération commence à **95 323 $** de revenu net (seuil fondé sur le revenu de 2026)
 - Taux : vous remboursez **15 ¢ pour chaque dollar** au-dessus du seuil
 - Récupération complète vers **~153 000 $**
 
-> âš ï¸ **Attention :** D'anciens guides indiquent encore 86 912 $ ou 90 997 $ comme seuil de récupération â€” ces chiffres ne sont plus à jour. Le seuil 2026 est **95 323 $**.
+> âš ï¸ **Attention :** D'anciens guides indiquent encore 86 912 $ ou 90 997 $ comme seuil de récupération. Pour le **revenu de 2026**, le seuil pertinent est **95 323 $**.
 
 **Exemple concret 2026 :**
 - Vos revenus : 100 000 $
@@ -181,7 +181,7 @@ C'est l'une des stratégies les plus puissantes â€” et les plus méconnues.
 - Vous payez ces retraits à un taux d'imposition plus bas
 - Votre FERR sera plus petit à 72 ans
 - Des retraits obligatoires plus petits = revenus totaux plus faibles
-- Résultat : vos revenus restent sous le seuil de récupération de la SV de **95 323 $**
+- Résultat : vos revenus restent sous le seuil de récupération de la SV applicable au revenu de 2026, soit **95 323 $**
 
 **Exemple :** Marie a 200 000 $ dans son REER à 60 ans. Elle retire 15 000 $/an pendant 10 ans. Ã€ 71 ans, son FERR ne contient que 80 000 $ (croissance incluse). Ses retraits obligatoires à 72 ans sont de ~3 440 $/an â€” bien en dessous du seuil de récupération.
 
@@ -231,7 +231,7 @@ Vous pouvez baser les retraits minimums de votre FERR sur l'âge de votre conjoi
 
 ### 1. Oublier de planifier la récupération de la Sécurité de la vieillesse
 
-Beaucoup de gens sont surpris de devoir rembourser une partie de leur pension. Calculez vos revenus à l'avance et planifiez en conséquence. Le seuil 2026 est **95 323 $** â€” pas 86 912 $ ou 90 997 $.
+Beaucoup de gens sont surpris de devoir rembourser une partie de leur pension. Calculez vos revenus à l'avance et planifiez en conséquence. Pour le **revenu de 2026**, le seuil est **95 323 $** â€” pas 86 912 $ ou 90 997 $.
 
 ### 2. Ne pas profiter du fractionnement de revenus
 
@@ -257,7 +257,7 @@ C'est l'une des erreurs les plus coûteuses. Chaque année que vous pouvez retir
 
 1. **Faites le calcul de vos revenus de retraite prévus**
    - Ajoutez toutes vos sources de revenus
-   - Vérifiez si vous risquez de dépasser le seuil de récupération de 95 323 $
+   - Vérifiez si vous risquez de dépasser le seuil de récupération applicable à votre année de revenu
 
 2. **Ã‰valuez votre stratégie de dégel REER**
    - Si vous avez entre 60 et 70 ans, c'est maintenant qu'il faut agir
@@ -280,7 +280,7 @@ C'est l'une des erreurs les plus coûteuses. Chaque année que vous pouvez retir
 
 3. **Restez informés des changements**
    - Les seuils de récupération sont ajustés chaque année
-   - Le seuil 2026 est 95 323 $ â€” vérifiez chaque année la mise à jour
+   - Pour le revenu de 2026, le seuil est 95 323 $ â€” vérifiez chaque année la mise à jour
 
 ---
 

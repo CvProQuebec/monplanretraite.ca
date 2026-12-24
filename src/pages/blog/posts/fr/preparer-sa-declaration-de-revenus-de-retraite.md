@@ -2,7 +2,7 @@
 title: Préparer sa déclaration de revenus de retraité
 slug: preparer-sa-declaration-de-revenus-de-retraite
 date: '2026-03-15'
-lastUpdated: '2026-03-15'
+lastUpdated: '2026-08-02'
 excerpt: Préparer sa déclaration de revenus quand on est à la retraite, c'est différent de quand on travaillait. Vos sources de revenus ont changé et il y a de nouveaux crédits d'impôt dont vous pouvez profiter. Voici un guide simple pour vous aider à préparer votre déclaration sans stress.
 category: Fiscalité
 language: fr
@@ -169,10 +169,10 @@ Si vous avez le choix entre retirer du FERR ou du CELI pour couvrir une dépense
 
 Si vos revenus sont trop élevés, vous devrez rembourser une partie de votre pension de la SV.
 
-**Seuil 2026 : 95 323 $**
+**Seuil fondé sur le revenu de 2026 : 95 323 $**
 **Comment ça marche :** Vous remboursez 15 % de vos revenus qui dépassent ce seuil.
 
-> ⚠️ **Attention :** Certains guides indiquent encore 90 997 $ ou 86 912 $. Ces chiffres ne sont plus à jour. Le seuil officiel pour 2026 est **95 323 $**.
+> ⚠️ **Attention :** Certains guides indiquent encore 90 997 $ ou 86 912 $. Ces chiffres ne sont plus à jour. Pour le **revenu de 2026**, le seuil pertinent est **95 323 $**.
 
 **Exemple 2026 :**
 - Vos revenus : 100 000 $
@@ -280,7 +280,7 @@ Si vous avez dû payer beaucoup d'impôt cette année :
 
 **Retirez seulement le minimum requis** si vous n'avez pas besoin de plus. Cela :
 - Réduit vos impôts
-- Évite la récupération de la SV (seuil 2026 : 95 323 $)
+- Évite la récupération de la SV si votre revenu de 2026 approche **95 323 $**
 - Laisse votre argent croître à l'abri de l'impôt
 
 ### Pensez au fractionnement
@@ -299,7 +299,7 @@ Si votre conjoint a des revenus plus bas :
 ✅ Vos revenus de retraite sont généralement imposables (sauf le CELI)
 ✅ Vous avez droit à de nouveaux crédits d'impôt après 65 ans
 ✅ Le fractionnement peut vous faire économiser beaucoup d'impôt
-✅ Seuil de récupération de la SV 2026 : **95 323 $** (pas 90 997 $!)
+✅ Seuil de récupération de la SV pour le revenu de 2026 : **95 323 $** (pas 90 997 $)
 ✅ Organisez-vous bien avec tous vos feuillets
 ✅ Produisez votre déclaration chaque année pour maintenir vos prestations gouvernementales
 
@@ -307,4 +307,4 @@ Si votre conjoint a des revenus plus bas :
 
 ---
 
-*Mis à jour le 1er mars 2026. Les montants sont des références approximatives pour 2026, indexées périodiquement. Consultez toujours un professionnel pour vos décisions fiscales personnelles.*
+*Mis à jour le 2 août 2026. Les montants sont des références approximatives pour 2026, indexées périodiquement. Consultez toujours un professionnel pour vos décisions fiscales personnelles.*

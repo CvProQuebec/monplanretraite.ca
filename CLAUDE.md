@@ -85,7 +85,7 @@ MonPlanRetraite.ca est une **application React + TypeScript + Vite** de planific
 > `screenshot.mjs` n'existe pas dans ce projet. Utiliser Playwright avec Chrome système.
 
 ```js
-// Depuis H:/monplanretraite.ca
+// Depuis E:/PRJ/Web/monplanretraite
 const { chromium } = require('./node_modules/playwright');
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',

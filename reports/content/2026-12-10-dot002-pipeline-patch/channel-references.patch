@@ -1,0 +1,31 @@
+--- a/apify_import.py
++++ b/apify_import.py
+@@ -61,7 +61,7 @@
+ 
+ # ChaÃ®nes YouTube Ã  surveiller (URL complÃ¨te de la chaÃ®ne)
+ CHANNELS = [
+-    "https://www.youtube.com/@AaronWealthManagement",       # Aaron Wealth Management
++    "https://www.youtube.com/channel/UC41YopEoe0LdYf_20LfXNiQ",       # Aaron Wealth Management
+     "https://www.youtube.com/@adviice_ca",                  # Adviice.ca
+     "https://www.youtube.com/@beachesfinancialgroup",        # Beaches Financial Group - Bellwether Family Wealth
+     "https://www.youtube.com/@BeckerOrrWealthManagement",   # Becker Orr Wealth Management
+@@ -75,7 +75,7 @@
+     "https://www.youtube.com/@LivinginCanada",              # Living in Canada - Chiu Yen
+     "https://www.youtube.com/@NextStepWealth",              # Stefano Francescut, CFP - NextStepWealth.ca
+     "https://www.youtube.com/@PathwayWealth",               # Chad Wiebe CFP - PathwayWealth.ca
+-    "https://www.youtube.com/@RealEstateTaxTips",           # RealEstateTaxTips.ca
++    "https://www.youtube.com/channel/UCeF071nDgWkbpm4J65uLbmA",           # RealEstateTaxTips.ca
+     "https://www.youtube.com/@Retirement121",               # Retirement 121
+     "https://www.youtube.com/@retirementplanningsimplified", # Joe Curry, CFP - RetirementPlanningSimplified.ca
+     "https://www.youtube.com/@RetirewithMiro",              # Miro Svoboda - Sonora Wealth Group
+@@ -86,8 +86,8 @@
+     "https://www.youtube.com/@TmfgCa",                     # TMFG
+     "https://www.youtube.com/@TwainRyanLee",                # Ryan Lee, CFP - twainfinancial.ca
+     # â”€â”€ Nouvelles chaÃ®nes gouvernementales quÃ©bÃ©coises â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+-    "https://www.youtube.com/@RevenuQuebec",                # Revenu QuÃ©bec
+-    "https://www.youtube.com/@GouvQc",                      # Gouvernement du QuÃ©bec
++    "https://www.youtube.com/channel/UCtyVGGWAeXxDSGbdoId6PIw",                # Revenu QuÃ©bec
++    "https://www.youtube.com/channel/UCgi4UW4SNeYNl4n-AEvgKoQ",                      # Gouvernement du QuÃ©bec
+     "https://www.youtube.com/@FinancesQC",                  # MinistÃ¨re des Finances du QuÃ©bec
+ ]
+ 

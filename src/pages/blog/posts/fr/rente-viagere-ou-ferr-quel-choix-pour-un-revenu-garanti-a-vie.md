@@ -2,7 +2,7 @@
 title: 'Rente viagère ou FERR : quel choix pour un revenu garanti à vie ?'
 slug: rente-viagere-ou-ferr-quel-choix-pour-un-revenu-garanti-a-vie
 date: '2026-01-16'
-lastUpdated: '2026-01-16'
+lastUpdated: '2026-08-02'
 excerpt: 'C''est l''une des décisions les plus importantes à prendre au seuil de la retraite : garder ses économies dans un FERR (Fonds enregistré de revenu de retraite) en gérant soi-même les retraits, ou convertir tout ou partie en rente viagère auprès d''une compagnie d''assurance pour u...'
 category: Revenus de retraite
 language: fr
@@ -128,7 +128,7 @@ Le coût : ces options réduisent légèrement le montant du revenu mensuel gara
 
 ## 💸 L'impact fiscal : rente vs FERR
 
-**FERR** : tous les retraits sont imposés comme un revenu ordinaire. Si vous avez un FERR important (600 000 $+), les retraits minimums obligatoires augmenteront à mesure que vous vieillissez et pourront entraîner une récupération de la SV (clawback) si votre revenu dépasse **95 323 $ en 2026**.
+**FERR** : tous les retraits sont imposés comme un revenu ordinaire. Si vous avez un FERR important (600 000 $+), les retraits minimums obligatoires augmenteront à mesure que vous vieillissez et pourront entraîner une récupération de la SV (clawback) si votre revenu dépasse **95 323 $** sur une année de revenu comme 2026.
 
 **Rente viagère enregistrée** (provenant d'un REER) : les paiements sont entièrement imposables comme un revenu ordinaire — pas d'avantage fiscal particulier.
 

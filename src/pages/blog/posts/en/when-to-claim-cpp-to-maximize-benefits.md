@@ -2,7 +2,7 @@
 title: 'When to Claim CPP/QPP to Maximize Your Benefits'
 slug: when-to-claim-cpp-to-maximize-benefits
 date: '2026-03-12'
-lastUpdated: '2026-05-22'
+lastUpdated: '2026-08-02'
 excerpt: Claiming CPP at 60 versus waiting until 70 can mean a difference of $50,000 to $100,000 over your lifetime. This guide gives you the exact calculations, break-even points, and the often-overlooked strategy of coordinating with RRSP withdrawal sequencing to maximize your retirement.
 category: Retirement Income
 language: en
@@ -177,13 +177,13 @@ At 72, when mandatory RRIF withdrawals kick in, your CPP/QPP will be at maximum 
 
 **Without RRSP Meltdown + CPP claimed at 62:**
 - At 72: Total income = $42,000 + RRIF $25,000 + CPP $1,123 × 12 + OAS $8,808 = **~$89,284**
-- Dangerously close to OAS clawback threshold 2026: **$95,323**
+- Dangerously close to the OAS clawback threshold for 2026 income: **$95,323**
 
 **With RRSP Meltdown + CPP deferred to 70:**
 - Between 62–70: Withdraw ~$12,000/year from RRSP (at low bracket), reducing RRSP by ~$96,000
 - At 72: Reduced RRIF → smaller mandatory withdrawal; CPP max = $2,035/month
 - Total income at 72: $42,000 + RRIF $16,000 + CPP $24,420 + OAS $8,808 = **~$91,228**
-- Full OAS preserved (below $95,323)
+- Full OAS preserved (below the $95,323 threshold for 2026 income)
 - **Total savings over 20 years: $60,000 to $120,000**
 
 ---
@@ -241,7 +241,7 @@ Once you reach 65, you can work **as much as you want** without any reduction to
 
 ### Tax Consideration
 
-Even without a CPP/QPP penalty, if your work income + CPP + OAS exceeds **$95,323**, you risk **OAS clawback**. Strategic planning is essential.
+Even without a CPP/QPP penalty, if your work income + CPP + OAS exceeds the applicable OAS threshold (for example, **$95,323 for 2026 income**), you risk **OAS clawback**. Strategic planning is essential.
 
 ---
 
@@ -310,7 +310,7 @@ If you have other income, this logic is misleading. Every dollar of CPP/QPP clai
 
 ### Mistake 2: Ignoring the Tax Impact
 
-Your CPP/QPP is **fully taxable**. If you already have high income (employer pension, RRIF), adding CPP/QPP now can push you into a higher tax bracket — or trigger OAS clawback (2026 threshold: **$95,323**).
+Your CPP/QPP is **fully taxable**. If you already have high income (employer pension, RRIF), adding CPP/QPP now can push you into a higher tax bracket — or trigger OAS clawback (for example, **$95,323 for 2026 income**).
 
 ### Mistake 3: Not Learning About the CPP2/QPP2 Enhancement
 
@@ -371,7 +371,7 @@ If you contributed for only 25 years:
 | Employer pension + fair health | Defer 67–70 |
 | High income, substantial savings | Defer to 70 (RRSP meltdown) |
 | Excellent health, long-lived family | Defer to maximum (70–72) |
-| Total income approaches $95,323 | Deferring prevents OAS clawback |
+| Total income approaches the OAS threshold for the year (for example, $95,323 for 2026 income) | Deferring prevents OAS clawback |
 
 ---
 

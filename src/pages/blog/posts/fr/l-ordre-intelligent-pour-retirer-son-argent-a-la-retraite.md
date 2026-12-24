@@ -2,7 +2,7 @@
 title: L'ordre intelligent pour retirer son argent à la retraite
 slug: l-ordre-intelligent-pour-retirer-son-argent-a-la-retraite
 date: '2026-01-06'
-lastUpdated: '2026-01-06'
+lastUpdated: '2026-08-02'
 excerpt: Un mauvais ordre de retraits peut vous coûter 50 000 $ ou plus en impôts inutiles et en prestations perdues. Découvrez le cadre expert de la décumulation — dégel REER, remplissage de tranche, coordination RRQ/SV — pour faire durer votre argent et maximiser votre succession.
 category: Investissements
 language: fr
@@ -87,7 +87,7 @@ Dans cette phase, votre revenu est potentiellement à son niveau le plus bas de 
 ### **Phase 2 : La transition (65–71 ans)**
 
 Le RRQ et/ou la SV commencent à s'ajouter à votre revenu. Il faut surveiller :
-- L'impact des retraits REER/FERR sur le seuil de récupération SV (95 323 $ en 2026)
+- L'impact des retraits REER/FERR sur le seuil de récupération SV (**95 323 $**, seuil fondé sur le revenu de 2026)
 - L'optimisation du crédit de revenu de pension (premier 2 000 $ de revenu FERR)
 - Le fractionnement du revenu de pension avec le conjoint (jusqu'à 50 %)
 
@@ -166,7 +166,7 @@ Le dégel REER et le report du RRQ/SV fonctionnent en tandem — l'un crée l'es
 
 La récupération SV est un impôt caché qui frappe fort.
 
-**Seuil 2026** : 95 323 $ de revenu net
+**Seuil fondé sur le revenu de 2026** : 95 323 $ de revenu net
 **Taux** : 15 ¢ perdu pour chaque dollar au-delà du seuil
 **Récupération totale** : atteinte autour de 155 000 $ de revenu
 
@@ -181,7 +181,7 @@ Ce qui **ne compte pas** (n'affecte pas la récupération) :
 - Retour de capital ✗
 - Produits d'assurance-vie ✗
 
-**Stratégie** : Utilisez le CELI comme tampon pour rester sous le seuil de 95 323 $. Chaque dollar retiré du CELI au lieu du FERR représente 15 ¢ de récupération SV évitée.
+**Stratégie** : Utilisez le CELI comme tampon pour rester sous le seuil de **95 323 $** quand vous planifiez un revenu comme celui de 2026. Chaque dollar retiré du CELI au lieu du FERR représente 15 ¢ de récupération SV évitée.
 
 ### **Exemple : Couple Gagnon (70 ans)**
 
@@ -275,7 +275,7 @@ Les montants changent (seuils fiscaux, soldes des comptes, marchés), les situat
 
 1. **Prenez le retrait minimum obligatoire du FERR** (aucun choix)
 2. **Calculez votre revenu total** : FERR + RRQ + SV + autres sources fixes
-3. **Comparez avec le seuil SV** (95 323 $ en 2026)
+3. **Comparez avec le seuil SV applicable à l'année de revenu visée** (par exemple 95 323 $ pour le revenu de 2026)
 4. **Si vous avez besoin de plus** : utilisez le CELI en priorité (zéro impact fiscal)
 5. **Ensuite** : placements non enregistrés (gains en capital favorables)
 6. **Fractionnez le revenu de pension** avec votre conjoint si les revenus sont déséquilibrés

@@ -2,7 +2,7 @@
 title: 'Retraite en solo au Canada : les vrais chiffres et défis'
 slug: retraite-en-solo-au-canada-les-vrais-chiffres-et-defis
 date: '2026-05-23'
-lastUpdated: '2026-05-23'
+lastUpdated: '2026-08-02'
 excerpt: Les retraités seuls font face à tous les défis financiers des couples — sans partenaire pour partager les coûts, fractionner les revenus, assurer les soins ou absorber les risques. Ce guide couvre les différences concrètes de planification pour une retraite en solo au Canada — budget, décaissement, logement, santé, protection juridique et l'écart de revenu que la plupart des célibataires sous-estiment.
 category: Planification de retraite
 language: fr
@@ -170,9 +170,9 @@ Les couples peuvent diversifier le calendrier CPP — l'un prend tôt, l'autre p
 
 ### FERR : sans fractionnement, la récupération PSV est un risque plus net
 
-Sans fractionnement de revenus, chaque dollar de revenu FERR frappe votre déclaration à votre taux marginal personnel complet. À 95 323 $ (2026), la récupération PSV commence — un risque que les couples gèrent conjointement mais que les retraités solo affrontent seuls.
+Sans fractionnement de revenus, chaque dollar de revenu FERR frappe votre déclaration à votre taux marginal personnel complet. À 95 323 $ (seuil fondé sur le revenu de 2026), la récupération PSV commence — un risque que les couples gèrent conjointement mais que les retraités solo affrontent seuls.
 
-**Ciblez des retraits FERR qui maintiennent le revenu total sous 95 323 $** une fois CPP/RRQ et PSV en cours. Si le FERR est important, le décaissement accéléré avant 70 ans (la stratégie de lissage fiscal) est plus critique pour les retraités solo que pour les couples.
+**Ciblez des retraits FERR qui maintiennent le revenu total sous 95 323 $ lorsque vous planifiez un revenu comme celui de 2026** une fois CPP/RRQ et PSV en cours. Si le FERR est important, le décaissement accéléré avant 70 ans (la stratégie de lissage fiscal) est plus critique pour les retraités solo que pour les couples.
 
 **Voir :** [Lissage fiscal à la retraite](/blog/lissage-fiscal-retraite-annees-zero-impot-erreur)
 
@@ -214,7 +214,7 @@ Les retraités solo devraient viser un **cash wedge minimum de 18 mois** (vs. 12
 
 **Stratégie :**
 1. Cash wedge de 24 mois dans le CELI (couvre loyer + essentiels quelle que soit la performance FERR)
-2. Retrait FERR calibré pour maintenir le revenu total sous 95 323 $
+2. Retrait FERR calibré pour maintenir le revenu total sous le seuil SV applicable à l'année de revenu visée
 3. Assurance soins de longue durée contractée à 67 ans (dernier âge favorable pour des primes abordables)
 4. Testament et mandats mis à jour avec deux personnes nommées séparément
 

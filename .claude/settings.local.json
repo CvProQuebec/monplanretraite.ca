@@ -1,7 +1,7 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git -C \"h:/monplanretraite.ca\" diff HEAD -- dist/index.html)",
+      "Bash(git -C \"e:/Projets/monplanretraite\" diff HEAD -- dist/index.html)",
       "Bash(python3 -c \":*)"
     ]
   }

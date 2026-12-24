@@ -2,7 +2,7 @@
 title: 'Old Age Security (OAS): What You Need to Know'
 slug: old-age-security-what-you-need-to-know
 date: '2026-02-16'
-lastUpdated: '2026-02-16'
+lastUpdated: '2026-08-02'
 excerpt: OAS is your right — no need to have worked, just lived in Canada. But mismanaging it can cost you thousands of dollars. Here's everything you need to know to protect your OAS in 2026.
 category: Retirement Income
 language: en
@@ -74,7 +74,7 @@ If your income is too high, the government recovers part or all of your OAS. Thi
 
 **2026 Thresholds:**
 
-- **Clawback begins at: $95,323** net income
+- **Clawback begins at: $95,323 of 2026 net income**
 - **Rate: 15¢ per dollar** above the threshold
 - **Fully clawed back at approximately** ~$153,000
 
@@ -98,7 +98,7 @@ You lose $701 of OAS for that year.
 
 ### 1. Monitor Your RRIF Withdrawals
 
-Your RRIF withdrawals count fully as income. The more you withdraw, the more you risk exceeding $95,323.
+Your RRIF withdrawals count fully as income. The more you withdraw, the more you risk exceeding the applicable OAS threshold for the income year you are planning.
 
 **Tip:** Withdraw only the mandatory minimum if your other income is already high. And if you can, convert part of your RRSP to TFSA during lower-income years.
 
@@ -106,7 +106,7 @@ Your RRIF withdrawals count fully as income. The more you withdraw, the more you
 
 Money you withdraw from your TFSA does **not** count as income. It's your best weapon against the clawback.
 
-**Strategy:** If your RRIF withdrawals risk pushing you above $95,323, use your TFSA to cover extra expenses.
+**Strategy:** If your RRIF withdrawals risk pushing you above the applicable OAS threshold (for example, **$95,323 for 2026 income**), use your TFSA to cover extra expenses.
 
 ### 3. The RRSP Meltdown Strategy (Between Ages 60 and 70)
 
@@ -114,7 +114,7 @@ This is the most powerful strategy for protecting your OAS long-term.
 
 **Principle:** Between ages 60 and 70, before your government pensions stack up, your taxable income is often in lower brackets. This is the ideal time to gradually withdraw from your RRSP (~$12,000–$20,000/year).
 
-**Result at age 72:** Your RRIF is smaller → mandatory minimum withdrawals are smaller → total income stays below the $95,323 OAS clawback threshold.
+**Result at age 72:** Your RRIF is smaller → mandatory minimum withdrawals are smaller → total income stays below the OAS clawback threshold that applies to that income year.
 
 > For the complete strategy: [The Smart Order to Withdraw Your Money in Retirement](/posts/en/smart-withdrawal-order)
 
@@ -240,7 +240,7 @@ Old Age Security is your safety net for retirement. But to benefit from it fully
 
 **Key Points for 2026:**
 - Apply 6 months before you turn 65
-- 2026 clawback threshold: **$95,323** (not $86,912!)
+- Clawback threshold for 2026 income: **$95,323** (not $86,912!)
 - TFSA is your best weapon against the clawback
 - RRSP meltdown between 60 and 70 protects your OAS at 72
 - The 10% bonus at 75 is automatic — no action required

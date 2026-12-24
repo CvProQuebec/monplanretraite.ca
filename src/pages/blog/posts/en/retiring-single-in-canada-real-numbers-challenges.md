@@ -2,7 +2,7 @@
 title: 'Retiring Single in Canada: Real Numbers, Real Challenges'
 slug: retiring-single-in-canada-real-numbers-challenges
 date: '2026-05-23'
-lastUpdated: '2026-05-23'
+lastUpdated: '2026-08-02'
 excerpt: Single retirees face every financial challenge couples do — with no partner to share costs, split income, provide backup care, or absorb risk. This guide covers the concrete planning differences for solo retirement in Canada — budget, decumulation, housing, healthcare, legal protection, and the income security gap that most solo retirees underestimate.
 category: Retirement Planning
 language: en
@@ -169,9 +169,9 @@ At age 70:
 
 ### RRIF: no splitting, so OAS clawback is a sharper risk
 
-Without income splitting, every dollar of RRIF income hits your personal return at full marginal rates. At $95,323 (2026), OAS clawback starts — a risk couples can manage jointly but solo retirees face alone.
+Without income splitting, every dollar of RRIF income hits your personal return at full marginal rates. For **2026 income**, OAS clawback starts at **$95,323** — a risk couples can manage jointly but solo retirees face alone.
 
-**Target RRIF withdrawals to stay below $95,323 combined income** once CPP and OAS are running. If the RRIF is large, aggressive drawdown before age 70 (the tax smoothing strategy) is more critical for single retirees than for couples.
+**Target RRIF withdrawals to stay below the applicable OAS threshold** once CPP and OAS are running. For example, the threshold is **$95,323 for 2026 income**. If the RRIF is large, aggressive drawdown before age 70 (the tax smoothing strategy) is more critical for single retirees than for couples.
 
 **See:** [Tax Smoothing in Retirement](/blog/tax-smoothing-retirement-zero-tax-years-mistake)
 
@@ -213,7 +213,7 @@ Solo retirees should target a **minimum 18-month cash wedge** (vs. 12 months for
 
 **Strategy:**
 1. Cash wedge of 24 months in TFSA (covers rent + essentials regardless of RRIF performance)
-2. RRIF withdrawal calibrated to keep total income below $95,323
+2. RRIF withdrawal calibrated to keep total income below the applicable OAS threshold (for example, $95,323 for 2026 income)
 3. Long-term care insurance taken at 67 (last good age for affordable premiums)
 4. Will and POAs updated with two separate named individuals
 

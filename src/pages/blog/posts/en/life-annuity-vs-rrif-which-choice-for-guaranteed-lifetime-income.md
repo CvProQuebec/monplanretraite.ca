@@ -2,7 +2,7 @@
 title: 'Life Annuity vs RRIF: Which Choice for Guaranteed Lifetime Income?'
 slug: life-annuity-vs-rrif-which-choice-for-guaranteed-lifetime-income
 date: '2026-01-16'
-lastUpdated: '2026-01-16'
+lastUpdated: '2026-08-02'
 excerpt: 'It''s one of the most important decisions to make at the threshold of retirement: keep your savings in a RRIF (Registered Retirement Income Fund) and manage withdrawals yourself, or convert all or part to a life annuity with an insurance company for income guaranteed until death?'
 category: Retirement Income
 language: en
@@ -128,7 +128,7 @@ The cost: these options slightly reduce the monthly guaranteed income amount.
 
 ## 💸 Tax Impact: Annuity vs RRIF
 
-**RRIF**: all withdrawals are taxed as ordinary income. If you have a large RRIF ($600,000+), mandatory minimum withdrawals will increase as you age and can trigger OAS clawback if income exceeds **$95,323 in 2026**.
+**RRIF**: all withdrawals are taxed as ordinary income. If you have a large RRIF ($600,000+), mandatory minimum withdrawals will increase as you age and can trigger OAS clawback if income exceeds the applicable threshold for that income year — for example, **$95,323 for 2026 income**.
 
 **Registered life annuity** (from an RRSP): payments are fully taxable as ordinary income — no particular tax advantage.
 

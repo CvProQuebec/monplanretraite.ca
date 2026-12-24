@@ -2,7 +2,7 @@
 title: 'Retiring Abroad: Impact on Your Canadian Pensions'
 slug: retiring-abroad-impact-on-your-canadian-pensions
 date: '2026-02-05'
-lastUpdated: '2026-02-05'
+lastUpdated: '2026-08-02'
 excerpt: 'The high cost of living in Canada is pushing more and more retirees to consider life elsewhere: Portugal, Spain, Mexico, Thailand, Costa Rica. But before you pack your bags permanently, it''s essential to understand how your departure will affect your government pensions, regis...'
 category: Retirement Basics
 language: en
@@ -74,7 +74,7 @@ Once converted to a RRIF, withdrawals are treated like RRSP withdrawals for non-
 
 ## 💸 OAS Clawback Abroad
 
-The OAS clawback still applies if you're a non-resident, based on your declared worldwide income. The 2026 threshold is **$95,323**: above this, OAS is recovered at 15 cents for each additional dollar.
+The OAS clawback still applies if you're a non-resident, based on your declared worldwide income. The threshold changes with the income year: for **2026 income**, it is **$95,323**. Above the applicable threshold, OAS is recovered at 15 cents for each additional dollar.
 
 However — and this is a lesser-known advantage — if you live in a country with a **tax treaty with Canada** that excludes the OAS clawback, you can receive full OAS **regardless of your worldwide income**.
 

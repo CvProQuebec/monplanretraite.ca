@@ -7,6 +7,8 @@ import { FourPercentRuleModule } from '@/components/ui/FourPercentRuleModule';
 import FourPercentRuleModuleEn from '@/components/ui/FourPercentRuleModuleEn';
 import TroussePage from '@/pages/TroussePage';
 
+const KitPreview = import.meta.env.DEV ? React.lazy(() => import('@/features/kit-order/KitOrder')) : null;
+
 /**
  * MarketingExtrasRoutes
  * - Déplace les pages marketing statiques (placeholders) hors de App.tsx
@@ -29,6 +31,12 @@ export function MarketingExtrasRoutes() {
 
   return (
     <>
+      {KitPreview && LocalizedRoute({
+        fr: "/trousse/commande",
+        en: "/kit/order",
+        elementFr: <React.Suspense fallback={null}><KitPreview initial="FR" /></React.Suspense>,
+        elementEn: <React.Suspense fallback={null}><KitPreview initial="EN" /></React.Suspense>
+      })}
       {/* Trousse de protection familiale et successorale */}
       {LocalizedRoute({
         fr: "/trousse",

@@ -54,7 +54,7 @@ La stratégie de lissage ne signifie pas payer plus d'impôt chaque année. Elle
 | Montant personnel de base (fédéral) | 16 452 $ | Revenu libre d'impôt — à utiliser chaque année |
 | Plafond du premier palier | 57 375 $ | Taux fédéral de 14 % — remplir avant de forcer des taux plus élevés plus tard |
 | Plafond du deuxième palier | 111 733 $ | ~26–33 % combiné — encore moins que le taux marginal forcé à la succession |
-| Début de la récupération PSV | 95 323 $ | Rester en dessous pour protéger votre PSV |
+| Début de la récupération PSV (revenu 2026) | 95 323 $ | Rester en dessous pour protéger votre PSV |
 | Seuil de revenu SRG (personne seule) | ~22 000 $ | Au-dessus = pas de SRG; en dessous = SRG possible |
 
 ---

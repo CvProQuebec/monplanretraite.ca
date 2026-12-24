@@ -111,7 +111,7 @@ Les revenus garantis vous protègent contre le risque de vivre trop longtemps. M
 **1. Sécurité de la vieillesse (SV)**
 - Montant 2026 : environ **727 $/mois** (65–74 ans) | **800 $/mois** (75+)
 - **Stratégie :** Reportez-la jusqu'à 70 ans pour +36 % à vie
-- **Attention :** La SV est récupérée à 15 % si vos revenus dépassent **95 323 $** en 2026 — planifiez vos retraits FERR en conséquence
+- **Attention :** La SV est récupérée à 15 % si vos revenus dépassent **95 323 $** (seuil fondé sur le revenu de 2026) — planifiez vos retraits FERR en conséquence
 
 **2. Régime de rentes du Québec (RRQ)**
 - Maximum 2026 : environ **1 433 $/mois** à 65 ans (cotisation maximale)

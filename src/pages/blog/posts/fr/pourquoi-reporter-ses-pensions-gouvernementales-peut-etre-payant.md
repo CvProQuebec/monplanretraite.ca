@@ -78,7 +78,7 @@ Entre 60 et 70 ans, pendant que vous attendez votre rente, vos revenus imposable
 
 En retirant graduellement de votre REER (12 000 $–20 000 $/an) pendant cette période, vous :
 - Réduisez les retraits minimums obligatoires du FERR à 72 ans
-- Réduisez le risque de récupération de la PSV (seuil 2026 : **95 323 $**)
+- Réduisez le risque de récupération de la PSV (seuil fondé sur le revenu de 2026 : **95 323 $**)
 - Restez dans des paliers fiscaux favorables même quand la RRQ/RPC et la PSV s'ajoutent
 
 **Voir la stratégie complète :** [L'ordre intelligent pour retirer son argent à la retraite](/posts/fr/l-ordre-intelligent-pour-retirer-son-argent-a-la-retraite)

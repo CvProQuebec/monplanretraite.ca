@@ -78,7 +78,7 @@ Si votre revenu est de 35 000 $ et votre plafond de palier est 57 375 $, vous av
 
 ### 2. Protéger votre PSV contre la récupération
 
-Si votre solde FERR est encore important quand les retraits obligatoires commencent à 71 ans et que vous recevez aussi CPP/RRQ et PSV, le revenu combiné peut dépasser le **seuil de récupération PSV de 95 323 $ (2026)**. Chaque dollar au-dessus vous coûte 15 cents de PSV.
+Si votre solde FERR est encore important quand les retraits obligatoires commencent à 71 ans et que vous recevez aussi CPP/RRQ et PSV, le revenu combiné peut dépasser le **seuil de récupération PSV de 95 323 $** (seuil fondé sur le revenu de 2026). Chaque dollar au-dessus vous coûte 15 cents de PSV.
 
 Retirer davantage pendant la fenêtre 60–70 ans réduit le solde avant le début des retraits forcés — protégeant votre PSV à long terme.
 

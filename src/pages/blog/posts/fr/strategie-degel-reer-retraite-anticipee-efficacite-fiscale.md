@@ -78,7 +78,7 @@ Imaginez deux scénarios:
 - La SV peut être commencée
 - Continuer les retraits volontaires du REER
 - Retirer seulement assez pour rester dans une tranche d'imposition plus basse
-- Éviter de déclencher la récupération de SV (seuil: 95323$ en 2026)
+- Éviter de déclencher la récupération de SV (seuil fondé sur le revenu de 2026 : 95 323 $)
 
 **Année 12+ (71+ ans)**
 - REER converti en FERR (solde plus petit que s'il était resté intact)

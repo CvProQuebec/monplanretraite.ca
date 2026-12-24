@@ -1,0 +1,35 @@
+{
+  "run": "2026-12-10-dot002-pilote-en",
+  "date": "2026-12-09",
+  "slug": "rrsp-vs-tfsa-the-complete-decision-guide-to-maximize-your-retirement-savings",
+  "mode": "pilot-only",
+  "stages": {
+    "collecteur": {
+      "status": "à valider",
+      "reason": "Collecte existante non déclenchée; couverture à réconcilier."
+    },
+    "analyseur": {
+      "status": "terminé — tri exploratoire",
+      "audit": "E:\\PRJ\\Web\\monplanretraite\\reports\\content\\2026-12-09-editorial-audit\\editorial-audit.json",
+      "candidates": 5
+    },
+    "vérificateur": {
+      "status": "à valider",
+      "reason": "Aucun changement de fond autorisé par les pistes YouTube seules."
+    },
+    "redacteur": {
+      "status": "prompt préparé",
+      "file": "E:\\PRJ\\Web\\monplanretraite\\reports\\content\\2026-12-10-dot002-pilote-en\\brouillons\\rrsp-vs-tfsa-the-complete-decision-guide-to-maximize-your-retirement-savings-prompt.md",
+      "reason": "Aucune inférence lancée."
+    },
+    "controle-qualite": {
+      "status": "à valider",
+      "reason": "Le brouillon, les chiffres, les sources et la cohérence bilingue ne sont pas encore validés."
+    },
+    "superviseur": {
+      "status": "à valider",
+      "reason": "Aucune modification de l’article ni publication."
+    }
+  },
+  "publication": "interdite"
+}

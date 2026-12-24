@@ -183,7 +183,7 @@ L'extension de l'âge de report de 70 à 72 ans en 2024 reconnaît l'évolution 
 ## Considérations spéciales
 
 ### L'impôt de récupération
-Si votre revenu de retraite dépasse 95 323 $ (seuil 2026), vous devrez rembourser une partie de votre pension de SV. Cette réalité rend les retraits du CELI particulièrement attrayants pour les revenus élevés.
+Si votre revenu de retraite dépasse 95 323 $ (seuil fondé sur le revenu de 2026), vous devrez rembourser une partie de votre pension de SV. Cette réalité rend les retraits du CELI particulièrement attrayants pour les revenus élevés.
 
 ### Le fractionnement des revenus
 Les couples peuvent diviser leurs revenus de pension pour réduire leur fardeau fiscal global. Cette stratégie peut être appliquée automatiquement pour la plupart des revenus, mais doit être demandée manuellement pour la rente RRQ.

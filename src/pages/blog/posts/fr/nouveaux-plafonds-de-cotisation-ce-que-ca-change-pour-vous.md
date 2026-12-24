@@ -2,7 +2,7 @@
 title: 'Plafonds de cotisation 2025–2026 : tout ce qui change pour vos comptes de retraite'
 slug: nouveaux-plafonds-de-cotisation-ce-que-ca-change-pour-vous
 date: '2026-02-21'
-lastUpdated: '2026-02-21'
+lastUpdated: '2026-08-02'
 excerpt: 'Les règles pour épargner dans vos comptes enregistrés continuent d''évoluer. Pour 2025 et 2026, les changements vont bien au-delà des nouveaux plafonds REER et CELI : ils touchent le RPC, les paliers d''imposition, le seuil de récupération de la SV et de nouvelles stratégies à connaître.'
 category: Fiscalité
 language: fr
@@ -45,9 +45,9 @@ Plutôt que de chercher à maximiser aveuglément votre REER, les planificateurs
 
 *Exemple (Québec) :* Si votre revenu est d'environ 110 000 $, une cotisation REER de 5 000 à 8 000 $ pourrait vous faire éviter le taux marginal supérieur sur cette tranche, représentant une économie concrète de 2 000 $ ou plus en impôts.
 
-### La date limite de la saison REER : 3 mars 2026
+### La date limite de la saison REER : 2 mars 2026
 
-Vous avez jusqu'au **3 mars 2026** pour cotiser à votre REER et déduire ce montant de vos **impôts 2025**. N'attendez pas à la dernière minute — les institutions financières sont très achalandées en fin de saison REER.
+Vous aviez jusqu'au **2 mars 2026** pour cotiser à votre REER et déduire ce montant de vos **impôts 2025**. N'attendez pas à la dernière minute lors des prochaines saisons REER — les institutions financières sont très achalandées en fin de période.
 
 **Astuce méconnue :** Vous n'avez pas besoin de déposer de l'argent comptant pour cotiser à votre REER. Vous pouvez transférer des placements *en nature* depuis votre CELI ou votre compte non enregistré vers votre REER — le transfert compte comme une cotisation. Un retrait de votre CELI vers votre REER ne génère pas d'impôt, et vous retrouvez vos droits CELI le 1er janvier suivant. Si vous êtes dans un palier marginal de 40 %, un transfert de 10 000 $ de votre CELI vers votre REER peut vous rapporter un remboursement d'impôt de 4 000 $.
 
@@ -88,19 +88,19 @@ Si vous gagnez 85 000 $ ou plus, votre cotisation totale au RPC en tant qu'emplo
 
 **Ce que ça signifie à la retraite :** Ces cotisations supplémentaires se traduiront éventuellement par des prestations de RPC plus élevées. Si vous êtes déjà à la retraite ou à quelques années de l'être, ce changement vous affecte peu directement — mais c'est utile à savoir si vous avez des proches qui travaillent encore.
 
-### 4. Seuil de récupération de la SV : désormais 95 323 $
+### 4. Seuil de récupération de la SV : bien distinguer l'année de revenu
 
-La récupération de la Sécurité de la vieillesse entre maintenant en jeu à **95 323 $ de revenu net** — contre 93 454 $ en 2025. Au-delà de ce seuil, votre SV est réduite de 15 cents pour chaque dollar supplémentaire.
+Pour la **planification basée sur le revenu de 2026**, le seuil de récupération de la Sécurité de la vieillesse est de **95 323 $**. Pour les paiements de SV versés de **juillet 2026 à juin 2027**, le seuil applicable fondé sur le revenu de 2025 est plutôt de **93 454 $**. Au-delà du seuil applicable, votre SV est réduite de 15 cents pour chaque dollar supplémentaire.
 
 Ce seuil est crucial pour la planification de vos retraits FERR. Des retraits importants, des gains en capital ou des revenus exceptionnels peuvent vous faire dépasser cette limite. Des stratégies comme le « dégel » progressif du REER avant 71 ans ou l'étalement des revenus sur plusieurs années peuvent vous aider à rester sous le seuil.
 
-### 5. Gains en capital : aucun changement (taux d'inclusion maintenu à 50 %)
+### 5. Gains en capital : vérifier la règle applicable à votre date de transaction
 
-En 2024, le gouvernement fédéral avait proposé de hausser le taux d'inclusion des gains en capital de 50 % à 66,67 % au-delà de 250 000 $. Cette mesure a finalement été abandonnée. Le taux d'inclusion reste à **50 %** pour 2026 et au-delà — ce qui signifie que votre planification fiscale basée sur les règles actuelles demeure valide.
+Les règles entourant le taux d'inclusion des gains en capital ont beaucoup bougé dans les communications officielles. L'ARC a confirmé que les gains réalisés **avant le 1er janvier 2026** demeuraient assujettis au taux d'inclusion de **50 %**. Pour une disposition réalisée **en 2026 ou après**, surtout si vos gains dépassent 250 000 $ ou si vous détenez des actifs par société, validez toujours la règle applicable au moment de la transaction.
 
 ### 6. Exonération cumulative des gains en capital : 1 250 000 $
 
-Pour les Canadiens qui détiennent des actions admissibles de petites entreprises ou des biens agricoles ou de pêche, l'exonération cumulative des gains en capital confirmée pour **2025 est de 1 250 000 $**. Le plafond 2026 n'a pas encore été officiellement annoncé par l'ARC — il sera publié plus tard en 2026 pour la saison d'impôts 2027. Consultez un fiscaliste pour confirmer vos droits restants si vous avez déjà utilisé une partie de cette exonération.
+Pour les Canadiens qui détiennent des actions admissibles de petites entreprises ou des biens agricoles ou de pêche, le montant confirmé est de **1 250 000 $ pour 2025**. Les sources officielles indiquent aussi que l'indexation reprend en **2026**. Comme le montant applicable dépend de l'année de disposition et des publications fiscales en vigueur, confirmez toujours le plafond exact avant une vente importante.
 
 ---
 
@@ -135,7 +135,7 @@ Le CELIAPP combine les déductions fiscales du REER sur les cotisations et les r
 
 **Surcotiser au REER :** La pénalité de 1 % par mois sur les sommes excédentaires s'accumule rapidement. Vérifiez votre avis de cotisation ou votre compte ARC en ligne avant de cotiser.
 
-**Rater la date limite REER :** La date limite est fixe. Les cotisations effectuées après le 3 mars 2026 s'appliquent à l'année d'imposition 2026, et non 2025.
+**Rater la date limite REER :** La date limite est fixe. Les cotisations effectuées après le **2 mars 2026** s'appliquent à l'année d'imposition 2026, et non 2025.
 
 **Ignorer le facteur d'équivalence :** Si vous participez à un régime de pension d'employeur, vos droits REER peuvent être nettement inférieurs à 18 % de votre revenu. Vérifiez toujours avant de cotiser.
 
@@ -154,10 +154,10 @@ Le CELIAPP combine les déductions fiscales du REER sur les cotisations et les r
 |---|---|---|
 | Taux fédéral 1er palier | 15 % | 14 % |
 | Montant personnel de base | ~16 129 $ | 16 452 $ |
-| Seuil de récupération SV | 93 454 $ | 95 323 $ |
+| Seuil de récupération SV (année de revenu) | 93 454 $ | 95 323 $ |
 | Plafond de base RPC | 71 300 $ | 74 600 $ |
 | Taux d'inclusion des gains en capital | 50 % | 50 % |
 
 ---
 
-*Cet article est à titre informatif seulement et a été mis à jour en fonction des informations publiquement disponibles au début de 2026. Consultez toujours un conseiller financier ou un fiscaliste qualifié pour les décisions propres à votre situation.*
+*Cet article est à titre informatif seulement et a été mis à jour en fonction des informations publiquement disponibles au 2 août 2026. Consultez toujours un conseiller financier ou un fiscaliste qualifié pour les décisions propres à votre situation.*

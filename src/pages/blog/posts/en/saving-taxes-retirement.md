@@ -2,8 +2,8 @@
 title: How to Save on Your Retirement Taxes
 slug: saving-taxes-retirement
 date: '2026-03-11'
-lastUpdated: '2026-05-04'
-excerpt: In retirement, you control your tax bill more than at any other point in your life. Discover 7 expert strategies — investment location, the micro-RRIF at 65, securities donations, GIS protection, avoiding the $95,323 OAS clawback — to keep tens of thousands more in your pocket.
+lastUpdated: '2026-08-02'
+excerpt: In retirement, you control your tax bill more than at any other point in your life. Discover 7 expert strategies — investment location, the micro-RRIF at 65, securities donations, GIS protection, and avoiding OAS clawback using the right income-year threshold — to keep tens of thousands more in your pocket.
 category: Taxation
 language: en
 tags:
@@ -60,7 +60,7 @@ In retirement, you can often choose where your income comes from — and that ch
 
 | Parameter | 2026 Value |
 |-----------|------------|
-| OAS clawback threshold | **$95,323** |
+| OAS clawback threshold (for 2026 income) | **$95,323** |
 | Annual TFSA limit | **$7,000** |
 | TFSA cumulative room (since 2009) | **$109,000** |
 | Basic personal amount (federal) | **$16,452** |
@@ -77,7 +77,7 @@ In retirement, you can often choose where your income comes from — and that ch
 Many retirees confuse OAS clawback and GIS — they are two different mechanisms with different thresholds:
 
 ### OAS (Old Age Security) — Clawback at Higher Incomes
-- **2026 Threshold**: $95,323
+- **Threshold for 2026 income**: $95,323
 - **Clawback rate**: 15¢ per dollar above threshold
 - **Impact**: You gradually lose OAS if income is too high
 - **Who's affected**: Retirees with investment income, large RRIF withdrawals, rental properties
@@ -183,7 +183,7 @@ If you still have RRSP contribution room and are under age 71, contributing to a
 
 The OAS clawback threshold is often misunderstood — and expensive for those who cross it unknowingly.
 
-**2026 Threshold: $95,323** (↑ from $93,454 in 2025)
+**Threshold for 2026 income: $95,323** (↑ from $93,454 for 2025 income)
 **Rate**: 15 cents lost for every dollar above the threshold
 
 What **counts** as income (can trigger clawback):
@@ -240,7 +240,7 @@ If you wait until 80 (by which time you'd have CPP, OAS, and mandatory RRIF with
 
 1. **Assess your mandatory RRIF minimum at 71** using the RRIF withdrawal factor
 2. **Work backwards**: If your RRIF minimum at 71 would be $15,000, reducing your RRSP now by $100,000 lowers that future minimum by $7,000
-3. **Fill the gap with the low marginal rate**: Between 60–70, withdraw enough to stay below the OAS clawback threshold ($95,323 in 2026)
+3. **Fill the gap with the low marginal rate**: Between 60–70, withdraw enough to stay below the OAS clawback threshold for the income year you are planning (for example, **$95,323 for 2026 income**)
 4. **Deposit RRSP withdrawals into your TFSA** if you don't need the cash immediately
 
 ### When NOT to Use This Strategy
@@ -351,7 +351,7 @@ In a high-income year (large withdrawals, asset sales), a strategic in-kind dona
 - Jean's income: $50,800 → estimated tax: ~$11,000
 - Marie's income: $25,000 → estimated tax: ~$3,500
 - Household tax: **$14,500/year**
-- Approach OAS clawback risk? Yes (Jean approaching $95,323)
+- Approach OAS clawback risk? Yes (Jean approaching the OAS threshold for the year, such as $95,323 for 2026 income)
 
 **With 2026 strategies applied:**
 1. Jean withdraws RRIF minimum ($10,800) and splits 50% with Marie → each reports $5,400 pension income
@@ -364,7 +364,7 @@ In a high-income year (large withdrawals, asset sales), a strategic in-kind dona
 - Jean's taxable income (after splitting): ~$45,400 → tax: ~$8,200
 - Marie's taxable income (after splitting): ~$30,400 → tax: ~$4,600
 - Household tax: **$12,800/year**
-- OAS clawback avoided: Protected below $95,323
+- OAS clawback avoided: Protected below the $95,323 threshold for 2026 income
 - **Annual savings: $1,700 → $25,500 over 15 years**
 
 ---
@@ -451,7 +451,7 @@ Versus keeping that $2,000 in a **TFSA** (earns the same $2,000, 0 tax, 0 GIS im
 1. Check your available TFSA room at CRA My Account
 2. Estimate your total taxable income for this year
 3. Compare with **two thresholds**:
-   - OAS clawback threshold: **$95,323** (if income above, you lose 15¢ per dollar in OAS)
+   - OAS clawback threshold for 2026 income: **$95,323** (if income is above it, you lose 15¢ per dollar in OAS)
    - GIS eligibility threshold: **~$21,000** (if income above, you lose 50¢ per dollar in GIS)
 
 ### This Month

@@ -90,7 +90,7 @@ En revanche, si vous retirez graduellement dès 58–65 ans, vous contrôlez le 
 **Sans dégel REER :**
 - À 72 ans, REER = 500 000 $ → retrait minimum : ~27 000 $/an
 - Revenus totaux : 42 000 $ (pension) + 27 000 $ (FERR) + 15 000 $ (CPP) + 8 500 $ (PSV) = **92 500 $**
-- PSV partiellement récupérée (seuil 2026 : 95 323 $) — risque élevé de récupération
+- PSV partiellement récupérée (seuil fondé sur le revenu de 2026 : 95 323 $) — risque élevé de récupération
 
 **Avec dégel REER entre 60 et 70 ans :**
 - Retrait annuel : 15 000 $/an du REER (dans le palier le plus bas)

@@ -246,7 +246,7 @@ Répartissez selon le modèle moderne :
 - RRQ : Jusqu'à ~1 433 $/mois (à 65 ans) | RPC : ~1 395 $/mois
 - SV : ~727 $/mois (65–74 ans) | ~800 $/mois (75+)
 - SV + SRG : Jusqu'à ~1 100 $/mois combinés pour revenus modestes
-- **Impact** : Réduisent les besoins de capital privé — et protègent la SV si vos revenus restent sous **95 323 $**
+- **Impact** : Réduisent les besoins de capital privé — et protègent la SV si vos revenus restent sous **95 323 $** (seuil fondé sur le revenu de 2026)
 
 **Fiscalité différente**
 - Fractionnement de revenu de pension à 65 ans

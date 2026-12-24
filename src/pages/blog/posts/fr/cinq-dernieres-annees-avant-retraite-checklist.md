@@ -82,7 +82,7 @@ La règle du pouce : si vous êtes en bonne santé et n'avez pas besoin des pres
 
 Entre 60 et 71 ans, si vos revenus sont plus bas qu'ils ne le seront quand vous serez forcé de retirer du FERR, c'est le **meilleur moment pour faire des retraits REER progressifs**.
 
-Pourquoi? Parce qu'à 71 ans, vous *devez* convertir votre REER en FERR et retirer un minimum chaque année. Ces retraits s'ajoutent à votre RRQ, à votre SV, et peuvent faire grimper votre revenu au-delà du seuil de récupération de la SV (**95 323 $** en 2026).
+Pourquoi? Parce qu'à 71 ans, vous *devez* convertir votre REER en FERR et retirer un minimum chaque année. Ces retraits s'ajoutent à votre RRQ, à votre SV, et peuvent faire grimper votre revenu au-delà du seuil de récupération de la SV (**95 323 $**, seuil fondé sur le revenu de 2026).
 
 En retirant du REER maintenant, à un taux d'imposition plus bas, vous réduisez ce problème futur. C'est ce qu'on appelle la **stratégie de la fonte du REER**.
 

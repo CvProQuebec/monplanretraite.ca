@@ -46,7 +46,7 @@ Le système d'impôt canadien est progressif — plus un individu gagne, plus so
 | Élément | Valeur 2026 |
 |---------|-------------|
 | Montant personnel de base (fédéral) | **16 452 $** |
-| Seuil de récupération PSV | **95 323 $** (vous perdez 15 ¢ par $ au-dessus) |
+| Seuil de récupération PSV (revenu 2026) | **95 323 $** (vous perdez 15 ¢ par $ au-dessus) |
 | Maximum CPP/RRQ à 65 ans | ~1 433 $/mois |
 | PSV mensuelle à 65–74 ans | ~734 $/mois |
 | PSV mensuelle à 75 ans et plus | ~807 $/mois (+10 %) |

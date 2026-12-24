@@ -2,8 +2,8 @@
 title: Comment économiser sur vos impôts de retraité
 slug: comment-economiser-sur-vos-impots-de-retraite
 date: '2026-03-11'
-lastUpdated: '2026-05-04'
-excerpt: À la retraite, vous avez plus de contrôle fiscal qu'à n'importe quel autre moment de votre vie. Découvrez les 7 stratégies expertes — emplacement des placements, micro-FERR à 65 ans, dons de titres, éviter la récupération SV 95 323 $ — pour garder des dizaines de milliers de dollars de plus.
+lastUpdated: '2026-08-02'
+excerpt: À la retraite, vous avez plus de contrôle fiscal qu'à n'importe quel autre moment de votre vie. Découvrez les 7 stratégies expertes — emplacement des placements, micro-FERR à 65 ans, dons de titres, éviter la récupération SV liée au seuil de revenu 2026 de 95 323 $ — pour garder des dizaines de milliers de dollars de plus.
 category: Fiscalité
 language: fr
 tags:
@@ -60,7 +60,7 @@ Même montant, même personne. La différence? La *source* du revenu.
 
 | Paramètre | Valeur 2026 |
 |-----------|-------------|
-| Seuil récupération SV | **95 323 $** |
+| Seuil récupération SV (revenu 2026) | **95 323 $** |
 | Plafond CELI annuel | **7 000 $** |
 | Droits CELI cumulatifs (depuis 2009) | **109 000 $** |
 | Montant personnel de base (fédéral) | **16 452 $** |
@@ -77,7 +77,7 @@ Même montant, même personne. La différence? La *source* du revenu.
 Beaucoup de retraités confondent la **récupération OAS** et le **GIS** — ce sont deux mécanismes différents avec des seuils différents :
 
 ### OAS (Sécurité de la vieillesse) — Récupération à revenus élevés
-- **Seuil 2026** : 95 323 $
+- **Seuil fondé sur le revenu de 2026** : 95 323 $
 - **Taux de clawback** : 15 ¢ par dollar au-dessus du seuil
 - **Impact** : Vous perdez progressivement votre OAS si revenus trop élevés
 - **Qui est affecté** : Retraités avec revenus de placement, FERR élevés, propriétés locatives
@@ -200,7 +200,7 @@ Si vous n'avez pas encore 71 ans et avez encore des droits de cotisation REER, c
 
 Le seuil de récupération SV est souvent mal connu — et coûte cher à ceux qui le franchissent.
 
-**Seuil 2026 : 95 323 $** (↑ de 93 454 $ en 2025)
+**Seuil fondé sur le revenu de 2026 : 95 323 $** (le seuil fondé sur le revenu de 2025 était de 93 454 $)
 **Taux** : 15 ¢ perdu pour chaque dollar au-delà du seuil
 
 Ce qui compte dans vos revenus (et peut déclencher la récupération) :
@@ -426,7 +426,7 @@ Si votre revenu est bas (< 25 000 $), vous êtes probablement admissible au GIS.
 1. Vérifiez vos droits CELI disponibles dans Mon dossier ARC
 2. Estimez votre revenu imposable total pour cette année
 3. **Comparez avec deux seuils** :
-   - Seuil SV (récupération OAS) : 95 323 $ — y a-t-il un risque?
+   - Seuil SV pour le revenu 2026 : 95 323 $ — votre revenu imposable s'en approche-t-il?
    - Seuil GIS (revenu faible) : ~21 000 $ — êtes-vous éligible? Si oui, protégez ce statut!
 4. Si eligible GIS : calculez combien de revenus supplémentaires vous coûteront réellement (après impôt + perte GIS)
 
@@ -441,7 +441,7 @@ Si votre revenu est bas (< 25 000 $), vous êtes probablement admissible au GIS.
 ### Chaque automne (révision annuelle — critique!)
 1. Révisez votre revenu estimé pour l'année fiscale en cours
 2. **Si vous êtes en zone GIS** (< 21 000 $), vérifiez que vos placements/retraits ne vous en sortent pas
-3. **Si vous risquez clawback OAS** (> 95 323 $), planifiez les retraits de décembre vs janvier
+3. **Si vous risquez la récupération de la SV sur votre revenu 2026** (> 95 323 $), planifiez les retraits de décembre vs janvier
 4. Documentez vos frais médicaux pour le crédit annuel
 5. Évaluez si un don de titres en fin d'année pourrait réduire votre impôt + clawback OAS
 6. **Revoyez l'ordre de vos retraits** — vos soldes CELI/FERR/RRSP changent, l'optimisation aussi

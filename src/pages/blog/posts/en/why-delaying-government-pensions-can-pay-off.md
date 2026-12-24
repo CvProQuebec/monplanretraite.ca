@@ -2,7 +2,7 @@
 title: Why Delaying Government Pensions Can Pay Off
 slug: why-delaying-government-pensions-can-pay-off
 date: '2026-01-17'
-lastUpdated: '2026-05-04'
+lastUpdated: '2026-08-02'
 excerpt: Delaying your CPP/QPP and OAS isn't just about a higher monthly cheque — it's a complete tax strategy. Discover why healthy retirees with other income almost always benefit from waiting, and how to fund the waiting period.
 category: Retirement Income
 language: en
@@ -78,7 +78,7 @@ Between ages 60–70, while you wait for your pension, your taxable income is of
 
 By gradually withdrawing from your RRSP ($12,000–$20,000/year) during this period, you:
 - Reduce mandatory RRIF withdrawals at 72
-- Reduce OAS clawback risk (2026 threshold: **$95,323**)
+- Reduce OAS clawback risk (for example, the threshold for **2026 income** is **$95,323**)
 - Stay in favourable tax brackets even when CPP/QPP and OAS are added
 
 **See the full strategy**: [Optimal Withdrawal Sequencing for Retirement](/posts/en/optimal-withdrawal-sequencing)
@@ -232,7 +232,7 @@ Deferral isn't universal. Here's when it's better to take benefits without waiti
 
 ## 🛡️ **Clawback Avoidance Strategies**
 
-The 2026 OAS clawback threshold is **$95,323**. If you exceed it, you lose 15¢ of OAS per dollar above — down to $0 OAS at ~$145,000.
+The OAS clawback threshold changes with the income year. For **2026 income**, it is **$95,323**. If you exceed the applicable threshold, you lose 15¢ of OAS per dollar above it — down to $0 OAS at roughly ~$145,000.
 
 Here's how to keep your full OAS.
 

@@ -54,7 +54,7 @@ Le premier pilier, c'est l'argent que les gouvernements vous donnent quand vous 
 
 **Important à savoir :**
 - Cette pension est imposable
-- Si vos revenus nets dépassent **95 323 $** par année, vous devrez en rembourser une partie (taux de récupération : 15 ¢ par dollar au-dessus du seuil)
+- Si vos revenus nets dépassent **95 323 $** par année (seuil fondé sur le revenu de 2026), vous devrez en rembourser une partie (taux de récupération : 15 ¢ par dollar au-dessus du seuil)
 - Vous pouvez reporter cette pension jusqu'à 70 ans pour avoir plus (+36 % à vie si vous attendez 5 ans)
 
 > âš ï¸ **Mise à jour 2026 :** Le seuil de récupération est maintenant **95 323 $**. Certaines sources indiquent encore 90 997 $ ou 86 912 $ â€” ces chiffres sont dépassés.

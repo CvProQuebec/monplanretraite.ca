@@ -27,6 +27,11 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   }, []);
   
 
+  // The local order preview supplies its own bilingual header.
+  if (import.meta.env.DEV && ['/trousse/commande', '/kit/order'].includes(location.pathname.replace(/\/$/, ''))) {
+    return <main>{children}</main>;
+  }
+
   return (
     <div className="seniors-mode high-contrast min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 font-sans">
       <style>{`

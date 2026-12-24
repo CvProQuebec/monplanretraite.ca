@@ -6,11 +6,11 @@ sections here unless they are needed for fast orientation.
 
 ## Source Of Truth
 
-- Detailed project guide: `H:\monplanretraite.ca\CLAUDE.md`
-- Shared brain profile: `C:\.ClaudeCode\ai-shared-brain\projects\monplanretraite.md`
+- Detailed project guide: `E:\PRJ\Web\monplanretraite\CLAUDE.md`
+- Shared brain profile: `E:\PRJ\ai-shared-brain\projects\monplanretraite.md`
 - Knowledge/documents: `H:\_monplanretraite.ca`
 - Transcript pipeline: `C:\Users\riven\MonPlanRetraiteTranscriptMaster`
-- Dashboard: `C:\.ClaudeCode\ai-shared-brain\dashboard`
+- Dashboard: `E:\PRJ\ai-shared-brain\dashboard`
 
 ## Project Map
 
@@ -39,7 +39,7 @@ sections here unless they are needed for fast orientation.
 
 ## Safe Commands
 
-Run from `H:\monplanretraite.ca`.
+Run from `E:\PRJ\Web\monplanretraite`.
 
 ```powershell
 npm run typecheck

@@ -2,7 +2,7 @@
 title: 'REER vs CELI : le guide décisionnel complet pour maximiser votre épargne-retraite'
 slug: reer-vs-celi-le-guide-decisionnel-complet-pour-maximiser-votre-epargne-retraite
 date: '2026-01-09'
-lastUpdated: '2026-05-13'
+lastUpdated: '2026-08-02'
 excerpt: REER ou CELI? La réponse peut vous faire économiser des dizaines de milliers de dollars en impôts. Découvrez les 10 facteurs critiques — y compris la protection des créanciers, la cotisation patronale et le choix de l'âge FERR — avec notre guide décisionnel mis à jour pour 2026.
 category: Les bases de la retraite
 language: fr
@@ -111,7 +111,7 @@ Elle devrait choisir le CELI si son taux d'imposition à la retraite est **supé
 
 **Le piège méconnu** : Les retraits FERR peuvent déclencher la récupération de la Sécurité de la vieillesse.
 
-**Seuil de récupération SV 2026** : **95 323 $ de revenu net**
+**Seuil de récupération SV 2026** : **95 323 $ de revenu net** (seuil fondé sur le revenu de 2026)
 - **Récupération** : 15¢ par dollar supplémentaire au-delà du seuil
 - La récupération totale s'atteint autour de 155 000 $ de revenu
 
@@ -121,7 +121,7 @@ Elle devrait choisir le CELI si son taux d'imposition à la retraite est **supé
 #### **Exemple concret : Couple Gagnon**
 - **Revenus retraite** : 80 000 $ (RRQ + pensions + placements)
 - **Retraits FERR** : 25 000 $ → Total **105 000 $**
-- **Pénalité SV** : (105 000 - 95 323) × 0,15 = **1 451 $ perdus par année**
+- **Pénalité SV sur un revenu 2026 de 105 000 $** : (105 000 - 95 323) × 0,15 = **1 451 $ perdus par année**
 - **Avec CELI à la place** : 80 000 $ + 25 000 $ CELI = **80 000 $** aux fins fiscales → **0 $ perdu**
 
 Ce seul facteur peut représenter plus de 20 000 $ sur une retraite de 15 ans.
@@ -262,7 +262,7 @@ Pour les couples, le REER reste optimal. Pour les legs aux enfants adultes, le C
 
 **Plan d'action** :
 1. REER pour réduction immédiate d'impôt
-2. CELI pour éviter récupération SV future (seuil 2026 : 95 323 $)
+2. CELI pour éviter une future récupération SV si votre revenu 2026 ou une année semblable approche 95 323 $
 3. Planifier retraits REER dès 60 ans pour éviter le cumul avec RRQ/SV
 4. Ratio recommandé : 60% REER / 40% CELI
 
@@ -312,7 +312,7 @@ Pour les couples, le REER reste optimal. Pour les legs aux enfants adultes, le C
 - REER conjugal : cotiser au REER du conjoint à revenus plus bas pour égaliser les revenus futurs
 - CELI de chacun : utiliser les droits des deux conjoints
 - Après 65 ans : fractionner jusqu'à 50 % des revenus FERR
-- Équilibrer pour rester sous le seuil de récupération SV de 95 323 $
+- Équilibrer pour rester sous le seuil de récupération SV applicable à l'année de revenu visée
 
 ### **Stratégie #4 : La planification succession**
 
@@ -340,7 +340,7 @@ Pour les couples, le REER reste optimal. Pour les legs aux enfants adultes, le C
 
 ### **Erreur #2 : Ignorer la récupération des prestations**
 
-**Coût** : Jusqu'à 1 500 $ ou plus par année de SV récupérée (seuil 2026 : 95 323 $)
+**Coût** : Jusqu'à 1 500 $ ou plus par année de SV récupérée si votre revenu dépasse le seuil de **95 323 $** fondé sur le revenu de 2026
 **Solution** : Simuler les revenus futurs avec retraits FERR **avant** de prendre vos décisions de cotisation
 
 ### **Erreur #3 : Maximiser uniquement un véhicule**
@@ -497,7 +497,7 @@ Au-delà des mathématiques, la recherche comportementale révèle que les biais
 **5. Vos revenus de retraite prévus (RRQ+SV+autres)?**
 - Moins de 40 000 $ : +2 points CELI (risque SRG)
 - 40-80 000 $ : +1 point équilibre
-- Plus de 80 000 $ : +1 point REER (pas de SRG; attention seuil SV 95 323 $)
+- Plus de 80 000 $ : +1 point REER (pas de SRG; attention au seuil SV de **95 323 $** pour le revenu de 2026)
 
 **6. Avez-vous déjà maximisé un des véhicules?**
 - REER maximal : +2 points CELI
@@ -629,7 +629,7 @@ Au-delà des mathématiques, la recherche comportementale révèle que les biais
 - REER conjugal : le conjoint au revenu élevé cotise dans le REER du conjoint au revenu bas
 - Utiliser les CELI des deux conjoints pour doubler les droits
 - Après 65 ans : fractionner jusqu'à 50 % des revenus FERR
-- Équilibrer les retraits futurs pour rester sous le seuil SV de 95 323 $
+- Équilibrer les retraits futurs pour rester sous le seuil SV applicable à l'année de revenu concernée
 
 ### **Q: Les retraits de mon CELI comptent-ils comme revenu à la retraite? Affecteront-ils mes allocations gouvernementales?**
 

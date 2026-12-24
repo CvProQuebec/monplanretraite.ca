@@ -70,7 +70,7 @@ Avant de faire votre budget, vous devez savoir combien d'argent va rentrer chaqu
 
 **Les programmes du gouvernement :**
 - **Régime de rentes du Québec (RRQ)** : Environ 25 % à 33 % de votre ancien salaire. Maximum 2026 : environ **1 433 $/mois** à 65 ans
-- **Pension de la Sécurité de la vieillesse (SV)** : Environ **727 $/mois** (65–74 ans) | **800 $/mois** (75 ans et plus) en 2026. *Attention :* récupérée si vos revenus dépassent **95 323 $**
+- **Pension de la Sécurité de la vieillesse (SV)** : Environ **727 $/mois** (65–74 ans) | **800 $/mois** (75 ans et plus) en 2026. *Attention :* récupérée si vos revenus dépassent **95 323 $** (seuil fondé sur le revenu de 2026)
 - **Supplément de revenu garanti (SRG)** : Si vos revenus sont bas. Maximum 2026 : environ **1 100 $/mois** (non imposable)
 
 **Votre épargne personnelle :**

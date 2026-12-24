@@ -2,7 +2,7 @@
 title: 'Prendre sa retraite à l''étranger : impact sur vos pensions canadiennes'
 slug: prendre-sa-retraite-a-l-etranger-impact-sur-vos-pensions-canadiennes
 date: '2026-02-05'
-lastUpdated: '2026-02-05'
+lastUpdated: '2026-08-02'
 excerpt: 'Le coût de la vie élevé au Québec et au Canada pousse de plus en plus de retraités à envisager une vie ailleurs : Portugal, Espagne, Mexique, Thaïlande, Costa Rica. Mais avant de faire vos valises définitivement, il est essentiel de comprendre comment ce départ affectera vos p...'
 category: Les bases de la retraite
 language: fr
@@ -74,7 +74,7 @@ Une fois converti en FERR, les retraits sont traités comme des retraits REER po
 
 ## 💸 La récupération de la SV (« claw-back ») à l'étranger
 
-La récupération de la SV s'applique toujours si vous êtes non-résident, en fonction de votre revenu mondial déclaré. Le seuil de 2026 est de **95 323 $** : au-delà, la SV est récupérée à raison de 15 % pour chaque dollar supplémentaire.
+La récupération de la SV s'applique toujours si vous êtes non-résident, en fonction de votre revenu mondial déclaré. Pour le **revenu de 2026**, le seuil pertinent est de **95 323 $** : au-delà, la SV est récupérée à raison de 15 % pour chaque dollar supplémentaire.
 
 Cependant — et c'est un avantage méconnu — si vous vivez dans un pays ayant une **convention fiscale avec le Canada** qui exclut la récupération de la SV, vous pouvez recevoir la pleine SV **peu importe votre revenu mondial**.
 

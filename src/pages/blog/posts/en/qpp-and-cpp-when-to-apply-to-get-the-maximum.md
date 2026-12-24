@@ -2,7 +2,7 @@
 title: 'QPP and CPP: When to Apply to Get the Maximum'
 slug: qpp-and-cpp-when-to-apply-to-get-the-maximum
 date: '2026-03-12'
-lastUpdated: '2026-05-22'
+lastUpdated: '2026-08-02'
 excerpt: Starting your QPP/CPP at 60 or waiting until 70 can make a difference of $50,000 to $100,000 over your lifetime. This guide gives you the exact calculations, real break-even points, and the RRSP coordination strategy to maximize your retirement.
 category: Retirement Income
 language: en
@@ -177,13 +177,13 @@ At 72, when mandatory RRIF withdrawals kick in, your QPP/CPP will be at maximum 
 
 **Without RRSP meltdown + QPP taken at 62:**
 - At 72: total income = $42,000 + RRIF $25,000 + QPP $1,123 × 12 + OAS $8,808 = **~$89,284**
-- Dangerously approaching the OAS clawback threshold 2026: **$95,323**
+- Dangerously approaching the OAS clawback threshold for 2026 income: **$95,323**
 
 **With RRSP meltdown + QPP deferred to 70:**
 - Between 62 and 70: withdraw ~$12,000/year from RRSP (in the low bracket), RRSP reduced by ~$96,000
 - At 72: RRIF reduced → smaller minimum withdrawal; QPP max = $2,035/month
 - Total income at 72: $42,000 + RRIF $16,000 + QPP $24,420 + OAS $8,808 = **~$91,228**
-- Full OAS preserved (below $95,323)
+- Full OAS preserved (below the $95,323 threshold for 2026 income)
 - **Total savings over 20 years: $60,000 to $120,000**
 
 > For complete details of this strategy: [The Smart Order to Withdraw Your Money in Retirement](/posts/en/smart-withdrawal-order)
@@ -232,7 +232,7 @@ If you have other income, this logic is misleading. Every dollar of CPP/QPP take
 
 ### Mistake 2: Ignoring the Tax Impact
 
-Your CPP/QPP is **fully taxable**. If you already have high income (employer pension, RRIF), adding CPP/QPP now can push you into a higher tax bracket — or trigger the OAS clawback (2026 threshold: **$95,323**).
+Your CPP/QPP is **fully taxable**. If you already have high income (employer pension, RRIF), adding CPP/QPP now can push you into a higher tax bracket — or trigger the OAS clawback (for example, **$95,323 for 2026 income**).
 
 ### Mistake 3: Not Checking Your QPP2/CPP2 Enhancement
 
@@ -257,7 +257,7 @@ The government does **not** automatically send you your pension. You must apply 
 | Employer pension + reasonable health | Wait 67–70 |
 | High income, significant savings | Wait to 70 (RRSP meltdown) |
 | Excellent health, long-lived family | Wait to maximum (70–72) |
-| Total income approaching $95,323 | Deferring avoids OAS clawback |
+| Total income approaching the OAS threshold for the year (for example, $95,323 for 2026 income) | Deferring avoids OAS clawback |
 
 ---
 

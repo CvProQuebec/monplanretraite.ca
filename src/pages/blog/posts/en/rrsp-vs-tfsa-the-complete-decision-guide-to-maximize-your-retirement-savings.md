@@ -2,7 +2,7 @@
 title: 'RRSP vs TFSA: The Complete Decision Guide to Maximize Your Retirement Savings'
 slug: rrsp-vs-tfsa-the-complete-decision-guide-to-maximize-your-retirement-savings
 date: '2026-01-09'
-lastUpdated: '2026-05-13'
+lastUpdated: '2026-08-02'
 excerpt: RRSP or TFSA? The answer can save you tens of thousands of dollars in taxes. Discover 10 critical decision factors — including employer matching, creditor protection, and the permanent RRIF age choice — with our complete guide updated for 2026.
 category: Retirement Basics
 language: en
@@ -111,7 +111,7 @@ She should choose a TFSA if her retirement tax rate is **above 40%**.
 
 **The hidden trap**: RRIF withdrawals count as income and can trigger OAS clawbacks.
 
-**OAS clawback threshold 2026**: **$95,323 of net income**
+**OAS clawback threshold for 2026 income**: **$95,323 of net income**
 - **Clawback rate**: 15 cents per dollar above the threshold
 - Full clawback reached around $155,000 of income
 
@@ -264,7 +264,7 @@ For couples, the RRSP is often optimal. For bequests to adult children, the TFSA
 
 **Action plan**:
 1. RRSP for immediate tax reduction
-2. TFSA to avoid future OAS clawback (2026 threshold: $95,323)
+2. TFSA to avoid future OAS clawback (for example, the threshold for 2026 income is $95,323)
 3. Plan RRSP withdrawals starting at age 60 to avoid stacking with CPP/OAS
 4. Recommended ratio: 60% RRSP / 40% TFSA
 
@@ -314,7 +314,7 @@ For couples, the RRSP is often optimal. For bequests to adult children, the TFSA
 - Spousal RRSP: higher earner contributes to lower earner's RRSP
 - Both TFSAs: use the full room of both spouses
 - After age 65: split up to 50% of RRIF income for tax purposes
-- Balance future withdrawals to stay below the $95,323 OAS clawback threshold
+- Balance future withdrawals to stay below the OAS clawback threshold for the income year involved
 
 ### **Strategy #4: Estate Planning**
 
@@ -340,7 +340,7 @@ For couples, the RRSP is often optimal. For bequests to adult children, the TFSA
 
 ### **Mistake #2: Ignoring Benefit Clawbacks**
 
-**Cost**: Up to $1,500+ per year in lost OAS (threshold 2026: $95,323)
+**Cost**: Up to $1,500+ per year in lost OAS (for example, the 2026-income threshold is $95,323)
 **Solution**: Simulate your future income including RRIF withdrawals **before** making contribution decisions
 
 ### **Mistake #3: Maximizing Only One Account Type**
@@ -497,7 +497,7 @@ Beyond the math, behavioral research reveals that psychological biases sabotage 
 **5. What are your projected retirement income sources (CPP + OAS + other)?**
 - Less than $40,000: +2 TFSA points (GIS risk)
 - $40,000–$80,000: +1 balance point
-- More than $80,000: +1 RRSP point (no GIS; watch OAS threshold at $95,323)
+- More than $80,000: +1 RRSP point (no GIS; watch the OAS threshold for the income year involved, such as $95,323 for 2026 income)
 
 **6. Have you already maximized one of the accounts?**
 - RRSP maxed: +2 TFSA points
@@ -587,7 +587,7 @@ Beyond the math, behavioral research reveals that psychological biases sabotage 
 - Spousal RRSP: higher earner contributes to lower earner's RRSP for better income splitting later
 - Both TFSAs: use the full room of both spouses
 - After age 65: split up to 50% of RRIF income for tax purposes
-- Balance future withdrawals to stay below the $95,323 OAS clawback threshold
+- Balance future withdrawals to stay below the OAS clawback threshold for the relevant income year
 
 ### **Q: Does withdrawing from my TFSA count as income in retirement? Will it affect my benefits?**
 

@@ -2,7 +2,7 @@
 title: 'Contribution Limits 2025–2026: Everything That''s Changing for Your Retirement Accounts'
 slug: contribution-limits-2025
 date: '2026-02-21'
-lastUpdated: '2026-02-21'
+lastUpdated: '2026-08-02'
 excerpt: The rules for saving in your registered accounts keep evolving. For 2025 and 2026, the changes go well beyond just higher RRSP and TFSA limits — they touch CPP contributions, income tax brackets, Old Age Security clawbacks, and a brand new RRSP strategy worth knowing. Here's e...
 category: Taxation
 language: en
@@ -34,9 +34,9 @@ Instead of simply trying to maximize your RRSP, experienced planners use a targe
 
 *Example (Ontario):* If your income is around $155,000, contributing $5,000 to your RRSP drops you to $150,000, avoiding the 43.41% bracket on that $5,000 — a real saving of over $2,000 in taxes.
 
-### The RRSP Season Deadline: March 3, 2026
+### The RRSP Season Deadline: March 2, 2026
 
-You have until **March 3, 2026** to contribute to your RRSP and apply it against your **2025** taxes. Don't wait — financial institutions get extremely busy in the final days of RRSP season.
+You had until **March 2, 2026** to contribute to your RRSP and apply it against your **2025** taxes. Don't wait until the last minute in future RRSP seasons — financial institutions get extremely busy in the final days.
 
 **Lesser-known tip:** You don't need to deposit fresh cash to make an RRSP contribution. You can transfer investments *in kind* from your TFSA or non-registered account into your RRSP — the transfer counts as a contribution. Moving from a TFSA to an RRSP triggers a TFSA withdrawal (you regain that room on January 1st of the following year) but no tax on the TFSA side. If you're in a 40% tax bracket, a $10,000 TFSA-to-RRSP transfer could generate a $4,000 tax refund.
 
@@ -77,19 +77,19 @@ If you earn $85,000 or more, your total CPP employee contribution rises to appro
 
 **What this means in retirement:** These additional contributions will eventually translate into higher CPP benefits. If you're already retired or within a few years of retirement, this change has minimal direct impact on your benefit — but it's good context if you have adult children still contributing.
 
-### 4. OAS Clawback Threshold: Now $95,323
+### 4. OAS Clawback Threshold: Distinguish the Income Year
 
-The Old Age Security recovery tax (clawback) now kicks in at **$95,323 of net income** — up from $93,454 in 2025. Above this threshold, OAS is reduced by 15 cents for every dollar of additional income.
+For **2026 income planning**, the Old Age Security recovery tax threshold is **$95,323**. For OAS payments made from **July 2026 to June 2027**, the applicable threshold based on 2025 income is **$93,454**. Above the applicable threshold, OAS is reduced by 15 cents for every extra dollar of income.
 
 This threshold matters for RRSP-to-RRIF conversion planning. Large RRIF withdrawals, capital gains, or one-time income spikes can push you into clawback territory. Strategic withdrawals — such as drawing down your RRSP gradually before age 71, or spreading income across years — can help you stay below this line.
 
-### 5. Capital Gains: No Change (50% Inclusion Rate Stays)
+### 5. Capital Gains: Confirm the Rule for Your Transaction Date
 
-In 2024, the federal government proposed raising the capital gains inclusion rate from 50% to 66.67% on gains above $250,000. This change was ultimately cancelled. The inclusion rate remains at **50%** for 2026 and beyond, which means investment planning based on the existing rules still holds.
+Official guidance on capital gains changed several times. The CRA confirmed that gains realized **before January 1, 2026** remained subject to the **50%** inclusion rate. For a disposition in **2026 or later**, especially above $250,000 or inside a corporation or trust, verify the rule in force at the time of the transaction before acting.
 
-### 6. Lifetime Capital Gains Exemption: $1,250,000
+### 6. Lifetime Capital Gains Exemption: $1,250,000 in 2025
 
-For Canadians who own qualifying small business shares or farm/fishing property, the confirmed lifetime capital gains exemption is **$1,250,000** for 2025. The 2026 limit has not yet been officially announced by the CRA — it will be published later in 2026 for the 2027 tax season. Consult a tax professional to confirm your remaining exemption if you've used part of it in prior years.
+For Canadians who own qualifying small business shares or farm or fishing property, the confirmed lifetime capital gains exemption is **$1,250,000** for 2025. Official sources also indicate that indexation resumes in **2026**. Because the amount to use depends on the year of disposition and current tax publications, confirm the exact indexed limit before a major sale.
 
 ---
 
@@ -124,7 +124,7 @@ As a general framework for Canadians building retirement savings:
 
 **Over-contributing to the RRSP:** The 1% monthly penalty on excess amounts adds up fast. Check your Notice of Assessment or your CRA My Account to confirm your available room before contributing.
 
-**Missing the RRSP deadline:** The deadline is firm. Contributions made after March 3, 2026, apply to the 2026 tax year, not 2025.
+**Missing the RRSP deadline:** The deadline is firm. Contributions made after **March 2, 2026** apply to the 2026 tax year, not 2025.
 
 **Ignoring the pension adjustment:** If you belong to a workplace pension, your RRSP room may be much smaller than 18% of your income. Always verify.
 
@@ -143,10 +143,10 @@ As a general framework for Canadians building retirement savings:
 |---|---|---|
 | Federal 1st bracket rate | 15% | 14% |
 | Basic personal amount | ~$16,129 | $16,452 |
-| OAS clawback threshold | $93,454 | $95,323 |
+| OAS clawback threshold (income year) | $93,454 | $95,323 |
 | CPP base ceiling | $71,300 | $74,600 |
 | Capital gains inclusion rate | 50% | 50% |
 
 ---
 
-*This article is for informational purposes only and is updated based on publicly available information as of early 2026. Always consult a qualified financial advisor or tax professional for decisions specific to your situation.*
+*This article is for informational purposes only and is updated based on publicly available information as of August 2, 2026. Always consult a qualified financial advisor or tax professional for decisions specific to your situation.*

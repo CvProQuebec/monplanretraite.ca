@@ -1,0 +1,11 @@
+# Minimal Codex adapter config for MonPlanRetraite.ca.
+# No secrets belong in this file. Keep API keys in local environment files only.
+
+project_name = "monplanretraite.ca"
+default_workdir = "E:\\PRJ\\Web\\monplanretraite"
+
+[safety]
+no_secrets = true
+protect_private_docs = true
+require_user_approval_for_publication = true
+

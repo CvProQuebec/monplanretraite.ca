@@ -1,0 +1,164 @@
+--- a/local_daily_import.py
++++ b/local_daily_import.py
+@@ -19,6 +19,8 @@
+ import os
+ import sys
+ import time
++import re
++from urllib.parse import urlparse, parse_qs
+ from datetime import datetime, timedelta, timezone
+ from pathlib import Path
+ 
+@@ -96,28 +98,77 @@
+ 
+ 
+ def parse_item_date(item: dict) -> str:
+-    raw = item.get("date") or item.get("publishedAt") or item.get("publishDate") or ""
+-    return legacy.parse_date(raw)
++    for field in ("date", "publishedAt", "publishDate"):
++        value = legacy.parse_date(item.get(field) or "")
++        try:
++            return datetime.strptime(value, "%Y-%m-%d").date().isoformat()
++        except ValueError:
++            pass
++    return "0000-00-00"
+ 
+ 
+ def item_url(item: dict) -> str:
+     return item.get("url") or item.get("videoUrl") or item.get("videoURL") or ""
+ 
+ 
+-def recent_items(items: list[dict], days: int) -> list[dict]:
+-    cutoff = (datetime.now() - timedelta(days=days)).date()
+-    selected = []
++def item_video_id(item: dict) -> str:
++    url = urlparse(item_url(item))
++    if url.scheme not in {"https", "http"}:
++        return ""
++    if url.hostname in {"www.youtube.com", "youtube.com", "m.youtube.com"} and url.path == "/watch":
++        video_id = parse_qs(url.query).get("v", [""])[0]
++    elif url.hostname == "youtu.be":
++        video_id = url.path.strip("/")
++    else:
++        return ""
++    supplied = item.get("videoId") or item.get("id")
++    return video_id if re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id) and (not supplied or supplied == video_id) else ""
++
++
++def classify_discovery(items: list[dict], days: int, today=None):
++    today = today or datetime.now().date()
++    cutoff = today - timedelta(days=days)
++    selected, rejected, unknown_dates = {}, [], []
+     for item in items:
++        ident = item_video_id(item)
++        if item.get("error") or not ident or item.get("type") not in (None, "", "video"):
++            rejected.append({"url": item_url(item), "reason": item.get("error") or "not_a_valid_video"})
++            continue
+         date_text = parse_item_date(item)
+         if date_text == "0000-00-00":
+-            selected.append(item)
++            unknown_dates.append(ident)
++        elif datetime.strptime(date_text, "%Y-%m-%d").date() < cutoff:
+             continue
+-        try:
+-            if datetime.strptime(date_text, "%Y-%m-%d").date() >= cutoff:
+-                selected.append(item)
+-        except ValueError:
+-            selected.append(item)
+-    return selected
++        elif datetime.strptime(date_text, "%Y-%m-%d").date() > today:
++            rejected.append({"url": item_url(item), "reason": "future_date"})
++            continue
++        # Prefer a duplicate carrying valid metadata, never discard a real video solely for a missing date.
++        if ident not in selected or parse_item_date(selected[ident]) == "0000-00-00":
++            selected[ident] = item
++    return selected, rejected, sorted(set(unknown_dates))
++
++
++def reconcile_returns(items, selected):
++    qualified, issues, date_recovered = {}, [], []
++    for item in items:
++        ident = item_video_id(item)
++        if not ident or ident not in selected or item.get("error") or ident in qualified:
++            issues.append({"url": item_url(item), "reason": "unexpected_invalid_or_duplicate_return", "error": item.get("error")})
++            continue
++        item = dict(item)
++        original, discovery = parse_item_date(item), parse_item_date(selected[ident])
++        if original == "0000-00-00" and discovery != "0000-00-00":
++            item["date"] = discovery
++            date_recovered.append({"id": ident, "date": discovery, "source": "discovery"})
++        elif original == "0000-00-00":
++            issues.append({"id": ident, "reason": "unresolved_publication_date"})
++        elif discovery != "0000-00-00" and original != discovery:
++            issues.append({"id": ident, "reason": "date_conflict", "transcript_date": original, "discovery_date": discovery})
++        if parse_item_date(item) != "0000-00-00":
++            item["date"] = parse_item_date(item)
++        qualified[ident] = item
++    missing = sorted(set(selected) - set(qualified))
++    return list(qualified.values()), issues, date_recovered, missing
+ 
+ 
+ def write_log(data: dict) -> Path:
+@@ -218,20 +269,29 @@
+             "sortOrder": "latest",
+         }
+         run1, ds1, discovered = call_actor(DISCOVERY_ACTOR, discovery_payload)
+-        recent = recent_items(discovered, args.days)
+-        urls = [item_url(item) for item in recent if item_url(item)]
+-        urls = list(dict.fromkeys(urls))
++        selected, discovery_errors, unknown_dates = classify_discovery(discovered, args.days, now_local.date())
++        urls = [f"https://www.youtube.com/watch?v={ident}" for ident in selected]
+ 
+         log.update({
+             "apify_run_id_step1": run1,
+             "dataset_id_step1": ds1,
+             "videos_step1_discovered": len(discovered),
+             "videos_step2_filtered_recent": len(urls),
++            "discovery_errors": discovery_errors,
++            "discovery_unknown_date_ids": unknown_dates,
++            "selected_video_ids": sorted(selected),
++            "selected_video_urls": urls,
+         })
++        # Preserve the exact request manifest before any paid transcription step.
++        IMPORT_LOGS.mkdir(parents=True, exist_ok=True)
++        selection_path = IMPORT_LOGS / f"selection-{now_local.strftime('%Y-%m-%d-%H%M%S-%f')}.json"
++        with selection_path.open("x", encoding="utf-8") as f:
++            json.dump({"run_id": run1, "dataset_id": ds1, "selected_video_ids": sorted(selected), "startUrls": urls, "discovery_errors": discovery_errors}, f, ensure_ascii=False, indent=2)
++        log["selection_manifest"] = str(selection_path)
+ 
+         if args.dry_run or not urls:
+             log.update({
+-                "status": "dry_run" if args.dry_run else "success",
++                "status": "dry_run" if args.dry_run else ("partial_error" if discovery_errors else "success"),
+                 "apify_run_id_step2": None,
+                 "dataset_id_step2": None,
+                 "videos_step2_returned": 0,
+@@ -253,19 +313,25 @@
+             "maxConcurrency": 5,
+         }
+         run2, ds2, transcript_items = call_actor(TRANSCRIPT_ACTOR, transcript_payload)
+-        created, skipped, empty, errors, videos_added = save_transcripts(transcript_items)
++        qualified, return_issues, date_recovered, missing = reconcile_returns(transcript_items, selected)
++        created, skipped, empty, errors, videos_added = save_transcripts(qualified)
+         log.update({
+             "apify_run_id_step2": run2,
+             "dataset_id_step2": ds2,
+             "videos_step2_returned": len(transcript_items),
++            "returned_video_ids": sorted({item_video_id(i) for i in transcript_items if item_video_id(i)}),
++            "qualified_returned_video_ids": sorted({item_video_id(i) for i in qualified}),
++            "missing_video_ids": missing,
++            "return_issues": return_issues,
++            "dates_recovered": date_recovered,
+             "files_created_raw": created,
+             "files_skipped_existing": skipped,
+             "files_empty_transcript": empty,
+             "errors": errors,
+             "videos_added": videos_added,
+         })
+-        if errors:
+-            log["status"] = "partial_error" if created else "error"
++        if errors or discovery_errors or return_issues or missing:
++            log["status"] = "partial_error" if created or skipped else "error"
+         path = write_log(log)
+         print(f"Log written: {path}")
+         return 0 if log["status"] in {"success", "partial_error"} else 1

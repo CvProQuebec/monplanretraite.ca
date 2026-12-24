@@ -2,7 +2,7 @@
 title: 'RRIF Decumulation Strategy: How to Avoid the RRSP Tax Bomb'
 slug: rrif-decumulation-strategy-avoid-the-rrsp-tax-bomb
 date: '2026-03-16'
-lastUpdated: '2026-02-19'
+lastUpdated: '2026-08-02'
 excerpt: Converting your RRSP to a RRIF without a strategy can hand a fortune to the CRA. Discover the RRSP meltdown approach, 2026 minimum withdrawal rates, and the key mistakes that can cost you tens of thousands of dollars.
 category: Retirement Income
 language: en
@@ -65,7 +65,7 @@ Once you convert your RRSP to a RRIF, you must withdraw a percentage of the acco
 | 90 | 11.92% | $59,600/year |
 | 95+ | 20.00% | $100,000/year |
 
-**Key insight**: At 95, you're forced to withdraw 20% per year. If your account has grown significantly, these forced withdrawals can push your income well above the OAS clawback threshold ($95,323 in 2026) and into the top marginal bracket.
+**Key insight**: At 95, you're forced to withdraw 20% per year. If your account has grown significantly, these forced withdrawals can push your income well above the OAS clawback threshold for the income year involved (for example, **$95,323 for 2026 income**) and into the top marginal bracket.
 
 ---
 
@@ -157,7 +157,7 @@ Bernard delayed everything and now has a RRIF with $1.5M. Minimums are ~$102,000
 
 1. **Waiting until 71 to start withdrawals** â€” the golden window is wasted
 2. **Taking only the RRIF minimum** â€” mandatory minimums are the floor, not the target
-3. **Ignoring OAS clawback risk** â€” large RRIF withdrawals + CPP + OAS can push income above $95,323
+3. **Ignoring OAS clawback risk** â€” large RRIF withdrawals + CPP + OAS can push income above the applicable OAS threshold (for example, **$95,323 for 2026 income**)
 4. **Not using the TFSA as the overflow account** â€” TFSA shelters meltdown surplus from future taxation
 5. **Not planning as a couple** â€” income splitting and spousal RRSP are powerful tools often underused
 
@@ -205,4 +205,3 @@ The RRSP tax bomb is real, but it's entirely preventable with early planning:
 ---
 
 *âš ï¸ This article is for informational purposes only and does not constitute personalized financial advice. Consult a Certified Financial Planner (CFP) before making important retirement decisions.*
-

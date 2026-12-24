@@ -2,7 +2,7 @@
 title: 'Comment optimiser vos prestations RRQ, RPC et Sécurité de la vieillesse : le guide stratégique complet'
 slug: comment-optimiser-vos-prestations-rrq-rpc-et-securite-de-la-vieillesse-le-guide-strategique-complet
 date: '2026-01-17'
-lastUpdated: '2026-03-01'
+lastUpdated: '2026-08-02'
 excerpt: Débuter vos prestations gouvernementales à 60, 65 ou 70 ans peut faire une différence de 100 000 $ sur votre vie. Découvrez les stratégies d'optimisation méconnues — incluant le dégel REER — qui transforment ces programmes en piliers financiers de votre retraite.
 category: Les bases de la retraite
 language: fr
@@ -88,7 +88,7 @@ Mais attention! Ces calculs simplistes ne révèlent pas toute la vérité. La *
 
 #### Seuils de récupération 2026
 
-- **Récupération commence** : **95 323 $** de revenu net
+- **Récupération commence** : **95 323 $** de revenu net (seuil fondé sur le revenu de 2026)
 - **Taux de récupération** : 15 ¢ par dollar supplémentaire
 - **Récupération complète** : environ 153 000 $ de revenu net
 
@@ -187,13 +187,13 @@ Entre 60 et 70 ans, pendant que vous attendez votre rente, vos revenus imposable
 
 **Sans dégel REER + RRQ pris à 62 ans :**
 - À 72 ans : 42 000 $ + FERR 25 000 $ + RRQ 1 123 $ × 12 + PSV 8 808 $ = **~89 284 $/an**
-- Approche dangereusement du seuil de récupération PSV 2026 : **95 323 $**
+- Approche dangereusement du seuil de récupération PSV fondé sur le revenu de 2026 : **95 323 $**
 
 **Avec dégel REER + RRQ reporté à 70 ans :**
 - Entre 62 et 70 : retire ~12 000 $/an du REER (palier bas), REER réduit de ~96 000 $
 - À 72 : FERR réduit → retrait minimum plus petit ; RRQ max = 2 035 $/mois
 - Revenus totaux : 42 000 $ + FERR 16 000 $ + RRQ 24 420 $ + PSV 8 808 $ = **~91 228 $/an**
-- PSV complète préservée (sous 95 323 $)
+- PSV complète préservée si le revenu 2026 reste sous 95 323 $
 - **Économie totale sur 20 ans : 60 000 $ à 120 000 $**
 
 > Pour les détails complets de cette stratégie : [L'ordre intelligent pour retirer son argent à la retraite](/posts/fr/l-ordre-intelligent-pour-retirer-son-argent-a-la-retraite)
@@ -224,7 +224,7 @@ Entre 60 et 70 ans, pendant que vous attendez votre rente, vos revenus imposable
 
 ### Stratégie 3 : L'optimisation « anti-récupération »
 
-**Pour revenus élevés** (risque de récupération PSV au-dessus de 95 323 $)
+**Pour revenus élevés** (risque de récupération PSV au-dessus de 95 323 $ sur un revenu comme 2026)
 
 **Plan d'action :**
 - **Reporter RRQ/RPC jusqu'à 67–70 ans** (bonifications maximales)
@@ -343,7 +343,7 @@ Entre 60 et 70 ans, pendant que vous attendez votre rente, vos revenus imposable
 
 ### Erreur 2 : Ignorer la récupération de la PSV
 
-**CRITIQUE :** Le seuil 2026 est **95 323 $** — pas 86 912 $ (ancienne valeur). Si vos revenus approchent ce seuil, reporter le RRQ/RPC ET dégeler le REER devient une priorité absolue.
+**CRITIQUE :** Pour le revenu de 2026, le seuil est **95 323 $** — pas 86 912 $ ni 90 997 $. Si vos revenus approchent ce seuil, reporter le RRQ/RPC et dégeler le REER devient une priorité absolue.
 
 ### Erreur 3 : Ne pas coordonner les décisions du couple
 
@@ -383,7 +383,7 @@ Le gouvernement ne vous envoie **pas** votre rente automatiquement. Vous devez l
 ### Étape 2 : Analyse comparative
 
 - Calculez 3 scénarios : début à 60/65/70 ans
-- Intégrez la fiscalité et la récupération PSV (seuil 95 323 $)
+- Intégrez la fiscalité et la récupération PSV en fonction du seuil applicable à l'année de revenu
 - Simulez le dégel REER si vous avez des épargnes enregistrées
 - Projetez vos revenus totaux à 72 ans
 
@@ -458,7 +458,7 @@ Vos prestations sont **proportionnelles à vos années de résidence/cotisation*
 | Pension d'employeur + santé correcte | Attendez 67–70 ans |
 | Revenus élevés, épargne importante | Attendez 70 ans (dégel REER) |
 | Excellent santé, famille longévive | Attendez le maximum (70–72 ans) |
-| Revenu total approche 95 323 $ | Reporter évite récupération PSV |
+| Revenu total approche le seuil SV de 95 323 $ | Reporter évite récupération PSV |
 
 ---
 

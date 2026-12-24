@@ -2,7 +2,7 @@
 title: 'RRQ et RPC : quand les demander pour en avoir le maximum'
 slug: rrq-et-rpc-quand-les-demander-pour-en-avoir-le-maximum
 date: '2026-03-12'
-lastUpdated: '2026-05-22'
+lastUpdated: '2026-08-02'
 excerpt: Débuter votre RRQ/RPC à 60 ans ou attendre jusqu'à 70 ans peut faire une différence de 50 000 $ à 100 000 $ sur votre vie. Ce guide vous donne les calculs exacts, les points d'équilibre, et la stratégie de coordination avec le dégel REER pour maximiser votre retraite.
 category: Revenus de retraite
 language: fr
@@ -178,13 +178,13 @@ Entre 60 et 70 ans, pendant que vous attendez votre rente, vos paliers fiscaux s
 
 **Sans dégel REER + RRQ pris à 62 ans :**
 - À 72 ans : revenus totaux = 42 000 $ + FERR 25 000 $ + RRQ 1 123 $ × 12 + PSV 8 808 $ = **~89 284 $**
-- Approche dangereusement du seuil PSV 2026 : **95 323 $**
+- Approche dangereusement du seuil PSV 2026 : **95 323 $** (seuil fondé sur le revenu de 2026)
 
 **Avec dégel REER + RRQ reporté à 70 ans :**
 - Entre 62 et 70 : retire ~12 000 $/an du REER (dans le palier bas), REER réduit d'~$96 000
 - À 72 : FERR réduit → retrait minimum plus petit ; RRQ max = 2 035 $/mois
 - Revenus totaux à 72 : 42 000 $ + FERR 16 000 $ + RRQ 24 420 $ + PSV 8 808 $ = **~91 228 $**
-- PSV complète préservée (sous 95 323 $)
+- PSV complète préservée si votre revenu de 2026 reste sous 95 323 $
 - **Économie totale sur 20 ans : 60 000 $ à 120 000 $**
 
 > Pour les détails complets de cette stratégie : [L'ordre intelligent pour retirer son argent à la retraite](/posts/fr/l-ordre-intelligent-pour-retirer-son-argent-a-la-retraite)
@@ -244,7 +244,7 @@ Une fois que vous avez 65 ans, vous pouvez travailler **autant que vous voulez**
 
 ### Considération d'impôts
 
-Même sans pénalité RRQ/RPC, si votre revenu de travail + RRQ + PSV dépasse **95 323 $**, vous risquez la **clawback de PSV**. Planifier stratégiquement s'impose.
+Même sans pénalité RRQ/RPC, si votre revenu de travail + RRQ + PSV dépasse **95 323 $** sur une année de revenu comme 2026, vous risquez la **récupération de la PSV**. Planifier stratégiquement s'impose.
 
 ---
 
@@ -313,7 +313,7 @@ Si vous avez d'autres revenus, cette logique est trompeuse. Chaque dollar de RRQ
 
 ### Erreur 2 : Ignorer l'impact fiscal
 
-Votre RRQ/RPC est **entièrement imposable**. Si vous avez déjà des revenus élevés (pension d'employeur, FERR), ajouter le RRQ maintenant peut vous pousser dans un palier fiscal plus élevé — ou déclencher la récupération de la PSV (seuil 2026 : **95 323 $**).
+Votre RRQ/RPC est **entièrement imposable**. Si vous avez déjà des revenus élevés (pension d'employeur, FERR), ajouter le RRQ maintenant peut vous pousser dans un palier fiscal plus élevé — ou déclencher la récupération de la PSV si votre revenu de 2026 dépasse **95 323 $**.
 
 ### Erreur 3 : Ne pas s'informer sur la bonification RRQ2/RPC2
 
@@ -374,7 +374,7 @@ Si vous n'avez cotisé que 25 ans :
 | Pension d'employeur + santé correcte | Attendez 67–70 ans |
 | Revenus élevés, épargne importante | Attendez 70 ans (dégel REER) |
 | Excellent santé, famille longévive | Attendez le maximum (70–72 ans) |
-| Revenu total approche 95 323 $ | Reporter évite récupération PSV |
+| Revenu total approche le seuil SV de 95 323 $ | Reporter évite récupération PSV |
 
 ---
 

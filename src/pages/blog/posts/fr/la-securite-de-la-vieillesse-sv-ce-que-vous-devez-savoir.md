@@ -2,7 +2,7 @@
 title: 'La Sécurité de la vieillesse (SV) : ce que vous devez savoir'
 slug: la-securite-de-la-vieillesse-sv-ce-que-vous-devez-savoir
 date: '2026-02-16'
-lastUpdated: '2026-02-16'
+lastUpdated: '2026-08-02'
 excerpt: La pension de la Sécurité de la vieillesse, c'est votre droit — pas besoin d'avoir travaillé, juste d'avoir vécu au Canada. Mais mal la gérer peut vous coûter des milliers de dollars. Voici tout ce qu'il faut savoir pour 2026.
 category: Revenus de retraite
 language: fr
@@ -75,18 +75,18 @@ Si vos revenus sont trop élevés, le gouvernement récupère une partie ou tout
 
 **Seuils 2026 :**
 
-- **Récupération commence à : 95 323 $** de revenu net
+- **Récupération commence à : 95 323 $** de revenu net (seuil fondé sur le revenu de 2026)
 - **Taux : 15 ¢ par dollar** au-dessus du seuil
 - **Récupération complète vers** : ~153 000 $ (65–74 ans)
 
 > ⚠️ **Attention** : Le seuil a été mis à jour en 2026. D'anciens guides indiquent encore des montants comme $86 912 $ ou $90 997 $ — ces chiffres ne sont plus à jour.
 
-**Exemple concret 2026 :**
+**Exemple concret pour un revenu 2026 :**
 - Votre revenu : 100 000 $
 - Montant au-dessus du seuil : 100 000 $ − 95 323 $ = **4 677 $**
 - Récupération : 4 677 $ × 15 % = **701 $/an**
 
-Vous perdez 701 $ de PSV pour cette année-là.
+Vous perdez 701 $ de PSV pour la période de versement liée à cette année de revenu.
 
 **Exemple à haut revenu :**
 - Revenu de 110 000 $
@@ -99,7 +99,7 @@ Vous perdez 701 $ de PSV pour cette année-là.
 
 ### 1. Surveillez vos retraits de FERR
 
-Vos retraits de FERR comptent intégralement comme du revenu. Plus vous retirez, plus vous risquez de dépasser 95 323 $.
+Vos retraits de FERR comptent intégralement comme du revenu. Plus vous retirez, plus vous risquez de dépasser le seuil de **95 323 $** applicable au revenu de 2026.
 
 **Conseil :** Retirez seulement le minimum obligatoire si vos autres revenus sont déjà élevés. Et si vous pouvez, convertissez une partie du REER en CELI pendant les années de faibles revenus.
 
@@ -107,7 +107,7 @@ Vos retraits de FERR comptent intégralement comme du revenu. Plus vous retirez,
 
 L'argent que vous retirez de votre CELI ne compte **pas** comme du revenu. C'est votre meilleure arme contre la récupération.
 
-**Stratégie :** Si vos retraits de FERR risquent de vous faire dépasser 95 323 $, utilisez votre CELI pour combler vos dépenses supplémentaires.
+**Stratégie :** Si vos retraits de FERR risquent de vous faire dépasser ce seuil de **95 323 $** sur le revenu de 2026, utilisez votre CELI pour combler vos dépenses supplémentaires.
 
 ### 3. La stratégie du dégel REER (entre 60 et 70 ans)
 
@@ -115,7 +115,7 @@ C'est la stratégie la plus puissante pour protéger votre PSV à long terme.
 
 **Principe :** Entre 60 et 70 ans, avant que vos pensions gouvernementales s'ajoutent, vos revenus imposables sont souvent dans les paliers bas. C'est le moment idéal pour retirer graduellement du REER (~12 000 $–20 000 $/an).
 
-**Résultat à 72 ans :** Votre FERR est plus petit → vos retraits obligatoires sont plus petits → vos revenus totaux restent sous le seuil de récupération PSV de 95 323 $.
+**Résultat à 72 ans :** Votre FERR est plus petit → vos retraits obligatoires sont plus petits → vos revenus totaux ont plus de chances de rester sous le seuil de récupération PSV de **95 323 $** lié au revenu de 2026.
 
 > Pour la stratégie complète : [L'ordre intelligent pour retirer son argent à la retraite](/posts/fr/l-ordre-intelligent-pour-retirer-son-argent-a-la-retraite)
 
@@ -241,7 +241,7 @@ La Sécurité de la vieillesse, c'est votre filet de sécurité. Mais pour en pr
 
 **Points clés 2026 :**
 - Faites votre demande 6 mois avant vos 65 ans
-- Seuil de récupération 2026 : **95 323 $** (pas $86 912 $!)
+- Seuil fondé sur le revenu de 2026 : **95 323 $** (pas 86 912 $ ni 90 997 $)
 - Le CELI est votre meilleure arme contre la récupération
 - Le dégel REER entre 60 et 70 ans protège votre SV à 72 ans
 - Le bonus de 10 % à 75 ans est automatique — aucune démarche requise
