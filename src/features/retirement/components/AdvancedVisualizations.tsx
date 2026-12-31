@@ -103,7 +103,7 @@ export const AdvancedVisualizations: React.FC<AdvancedVisualizationsProps> = ({
       labels: [t.cpp, t.rrq, t.personalSavings],
       datasets: [{
         data: [
-          combinedResults.cpp.pensionMensuelle,
+          combinedResults.cpp.montantMensuel,
           combinedResults.rrq.pensionMensuelle,
           combinedResults.personalSavings.revenuMensuel
         ],
@@ -225,7 +225,7 @@ export const AdvancedVisualizations: React.FC<AdvancedVisualizationsProps> = ({
                         fill="none"
                         stroke="#3B82F6"
                         strokeWidth="40"
-                        strokeDasharray={`${(combinedResults.cpp.pensionMensuelle / combinedResults.totalMonthlyIncome) * 628} 628`}
+                        strokeDasharray={`${(combinedResults.cpp.montantMensuel / combinedResults.totalMonthlyIncome) * 628} 628`}
                         transform="rotate(-90 128 128)"
                       />
                       {/* RRQ */}
@@ -260,7 +260,7 @@ export const AdvancedVisualizations: React.FC<AdvancedVisualizationsProps> = ({
                     <div className="w-4 h-4 bg-blue-500 rounded mx-auto"></div>
                     <div className="text-sm font-medium">{t.cpp}</div>
                     <div className="text-lg font-bold text-blue-600">
-                      ${combinedResults.cpp.pensionMensuelle.toFixed(2)}
+                      ${combinedResults.cpp.montantMensuel.toFixed(2)}
                     </div>
                   </div>
                   <div className="space-y-2">

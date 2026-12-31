@@ -76,7 +76,7 @@ export class OQLFValidator {
     }
 
     // Validation des espaces devant les symboles
-    const spaceBeforeSymbols = text.match(this.rules.spaceBeforeSymbols);
+    const spaceBeforeSymbols = text.match(this.rules.spaceBeforeSymbols.pattern);
     if (spaceBeforeSymbols) {
       results.push({
         text,
@@ -88,7 +88,7 @@ export class OQLFValidator {
     }
 
     // Validation des espaces avant la ponctuation
-    const noSpaceBeforePunctuation = text.match(this.rules.noSpaceBeforePunctuation);
+    const noSpaceBeforePunctuation = text.match(this.rules.noSpaceBeforePunctuation.pattern);
     if (noSpaceBeforePunctuation) {
       results.push({
         text,

@@ -107,7 +107,7 @@ export const BackupSecuritySection: React.FC<BackupSecuritySectionProps> = ({ da
       const backupData = await SecurityService.createCompleteBackup(savePassword, saveDescription);
 
       // Télécharger le fichier
-      const blob = new Blob([backupData], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(backupData)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;

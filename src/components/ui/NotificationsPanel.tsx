@@ -24,9 +24,9 @@ const formatDate = (iso: string) => {
 
 const mapTypeLabel = (t: ScheduledNotification['type']) => {
   switch (t) {
-    case 'RRQ': return 'Demande RRQ';
-    case 'SV': return 'Demande SV';
-    case 'FERR': return 'Conversion REER→FERR';
+    case 'RRQ_APPLICATION': return 'Demande RRQ';
+    case 'OAS_APPLICATION': return 'Demande SV';
+    case 'FERR_CONVERSION': return 'Conversion REER→FERR';
     case 'WITHDRAWAL_NOTICE': return 'Préavis retrait';
     default: return t;
   }
@@ -52,7 +52,7 @@ export const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ scenario
   const upcoming = useMemo(() => {
     const now = Date.now();
     return notifications
-      .filter(n => new Date(n.scheduledAt).getTime() >= now)
+      .filter(n => new Date(n.dateISO).getTime() >= now)
       .slice(0, 10);
   }, [notifications]);
 
@@ -191,7 +191,7 @@ export const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ scenario
                       <div className="text-xs text-slate-600">{n.message}</div>
                     </div>
                   </div>
-                  <div className="text-sm text-slate-700">{formatDate(n.scheduledAt)}</div>
+                  <div className="text-sm text-slate-700">{formatDate(n.dateISO)}</div>
                 </div>
               ))}
             </div>

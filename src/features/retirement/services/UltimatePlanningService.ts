@@ -22,7 +22,15 @@ import {
   TransferPlan,
   Beneficiary
 } from '../types/ultimate-planning';
-import { EmergencyInfoData } from '../types/emergency-info';
+import type { EmergencyInfoData as CurrentData } from '../types/emergency-info';
+
+// Older reports may include additional financial and family details.
+type EmergencyInfoData = CurrentData & {
+  informationsEmploi?: {statutMatrimonial?:string; province?:string; revenuMensuel?:number; nomConjoint?:string};
+  informationsMedicales: CurrentData['informationsMedicales'] & { dateNaissance?: Date };
+  preferencesFuneraires: CurrentData['preferencesFuneraires'] & { procurationMedicale?:boolean };
+};
+
 
 export class UltimatePlanningService {
   private static readonly STORAGE_KEY = 'ultimate_planning_data';
@@ -188,7 +196,7 @@ export class UltimatePlanningService {
 
   private static generateExecutiveSummary(emergencyData: EmergencyInfoData): string {
     const contactCount = emergencyData.contactsUrgence?.length || 0;
-    const medicalCount = emergencyData.informationsMedicales?.medicaments?.length || 0;
+    const medicalCount = emergencyData.informationsMedicales?.medicamentsActuels?.length || 0;
     const dependentCount = emergencyData.personnesCharge?.length || 0;
     const documentCount = emergencyData.documentsImportants?.length || 0;
     const propertyCount = emergencyData.proprietes?.length || 0;
@@ -201,23 +209,22 @@ export class UltimatePlanningService {
   }
 
   private static generatePersonalInfoSummary(emergencyData: EmergencyInfoData): any {
-    // Extraction des informations personnelles depuis les données d'urgence
-    const primaryContact = emergencyData.contactsUrgence?.[0];
+    // An emergency contact is not the plan holder.
     
     return {
-      fullName: primaryContact?.nomComplet || 'Non spécifié',
-      dateOfBirth: emergencyData.informationsMedicales?.dateNaissance || new Date(),
+      fullName: 'Non spécifié',
+      dateOfBirth: emergencyData.informationsMedicales?.dateNaissance ?? null,
       maritalStatus: emergencyData.informationsEmploi?.statutMatrimonial || 'Non spécifié',
       dependents: emergencyData.personnesCharge?.length || 0,
       province: emergencyData.informationsEmploi?.province || 'Non spécifié',
-      citizenship: 'Canadien' // Valeur par défaut
+      citizenship: 'Non spécifié' // Valeur par défaut
     };
   }
 
   private static generateFinancialSummary(emergencyData: EmergencyInfoData): any {
     const totalAssets = emergencyData.proprietes?.reduce((sum, prop) => sum + (prop.valeurEstimee || 0), 0) || 0;
-    const totalLiabilities = emergencyData.informationsFinancieres?.pretsPersonnels?.reduce((sum, loan) => sum + (loan.soldeRestant || 0), 0) || 0;
-    const insuranceCoverage = emergencyData.assurances?.reduce((sum, ins) => sum + (ins.montantCouverture || 0), 0) || 0;
+    const totalLiabilities = emergencyData.informationsFinancieres?.pretsPersonnels?.reduce((sum, loan) => sum + (loan.soldeRestant ?? loan.montant ?? 0), 0) || 0;
+    const insuranceCoverage = emergencyData.assurances?.reduce((sum, ins) => sum + (ins.montantCouverture ?? ins.montant ?? 0), 0) || 0;
 
     return {
       totalAssets,
@@ -225,7 +232,7 @@ export class UltimatePlanningService {
       netWorth: totalAssets - totalLiabilities,
       liquidAssets: emergencyData.informationsFinancieres?.comptesBancaires?.reduce((sum, acc) => sum + (acc.soldeActuel || 0), 0) || 0,
       realEstate: totalAssets,
-      investments: emergencyData.informationsFinancieres?.investissements?.reduce((sum, inv) => sum + (inv.valeurActuelle || 0), 0) || 0,
+      investments: emergencyData.investissements?.reduce((sum, inv) => sum + (inv.valeurActuelle || 0), 0) || 0,
       insuranceCoverage,
       monthlyIncome: emergencyData.informationsEmploi?.revenuMensuel || 0,
       monthlyExpenses: 0 // À calculer selon les données disponibles
@@ -235,10 +242,10 @@ export class UltimatePlanningService {
   private static generateFamilySummary(emergencyData: EmergencyInfoData): any {
     return {
       spouse: emergencyData.informationsEmploi?.nomConjoint || 'Non spécifié',
-      children: emergencyData.personnesCharge?.filter(d => d.lienParente === 'enfant').map(d => d.nomComplet) || [],
-      parents: emergencyData.personnesCharge?.filter(d => d.lienParente === 'parent').map(d => d.nomComplet) || [],
-      siblings: emergencyData.personnesCharge?.filter(d => d.lienParente === 'frère/sœur').map(d => d.nomComplet) || [],
-      otherDependents: emergencyData.personnesCharge?.filter(d => !['enfant', 'parent', 'frère/sœur'].includes(d.lienParente)).map(d => d.nomComplet) || [],
+      children: emergencyData.personnesCharge?.filter(d => d.lienParente === 'enfant').map(d => d.nom) || [],
+      parents: emergencyData.personnesCharge?.filter(d => d.lienParente === 'parent').map(d => d.nom) || [],
+      siblings: emergencyData.personnesCharge?.filter(d => d.lienParente === 'frère/sœur').map(d => d.nom) || [],
+      otherDependents: emergencyData.personnesCharge?.filter(d => !['enfant', 'parent', 'frère/sœur'].includes(d.lienParente)).map(d => d.nom) || [],
       familyBusiness: false // À déterminer selon les données
     };
   }
@@ -250,7 +257,7 @@ export class UltimatePlanningService {
     return {
       properties,
       vehicles: 0, // À ajouter si nécessaire
-      investments: emergencyData.informationsFinancieres?.investissements?.length || 0,
+      investments: emergencyData.investissements?.length || 0,
       collectibles: 0, // À ajouter si nécessaire
       businessInterests: 0, // À ajouter si nécessaire
       totalValue
@@ -258,8 +265,8 @@ export class UltimatePlanningService {
   }
 
   private static generateInsuranceSummary(emergencyData: EmergencyInfoData): any {
-    const lifeInsurance = emergencyData.assurances?.filter(ins => ins.type === 'vie').reduce((sum, ins) => sum + (ins.montantCouverture || 0), 0) || 0;
-    const totalCoverage = emergencyData.assurances?.reduce((sum, ins) => sum + (ins.montantCouverture || 0), 0) || 0;
+    const lifeInsurance = emergencyData.assurances?.filter(ins => ins.type === 'vie').reduce((sum, ins) => sum + (ins.montantCouverture ?? ins.montant ?? 0), 0) || 0;
+    const totalCoverage = emergencyData.assurances?.reduce((sum, ins) => sum + (ins.montantCouverture ?? ins.montant ?? 0), 0) || 0;
     const monthlyPremiums = emergencyData.assurances?.reduce((sum, ins) => sum + (ins.primeMensuelle || 0), 0) || 0;
 
     return {
@@ -273,11 +280,11 @@ export class UltimatePlanningService {
   }
 
   private static generateDigitalAccessSummary(emergencyData: EmergencyInfoData): any {
-    const emailAccounts = emergencyData.accesNumeriques?.comptesCourriel?.length || 0;
-    const socialNetworks = emergencyData.accesNumeriques?.reseauxSociaux?.length || 0;
-    const onlineBanking = emergencyData.accesNumeriques?.servicesBancairesEnLigne?.length || 0;
-    const twoFactorEnabled = (emergencyData.accesNumeriques?.comptesCourriel?.filter(e => e.doubleAuthentification).length || 0) +
-                             (emergencyData.accesNumeriques?.servicesBancairesEnLigne?.filter(b => b.doubleAuthentification).length || 0);
+    const emailAccounts = emergencyData.comptesCourriels?.length || 0;
+    const socialNetworks = emergencyData.reseauxSociaux?.length || 0;
+    const onlineBanking = emergencyData.informationsFinancieres?.servicesBancairesEnLigne?.length || 0;
+    const twoFactorEnabled = (emergencyData.comptesCourriels?.filter(e => e.authentificationDeuxFacteurs).length || 0) +
+                             (emergencyData.informationsFinancieres?.servicesBancairesEnLigne?.filter(b => b.doubleAuthentification).length || 0);
 
     return {
       emailAccounts,
@@ -291,12 +298,19 @@ export class UltimatePlanningService {
 
   private static generatePreferencesSummary(emergencyData: EmergencyInfoData): any {
     return {
-      funeralPreferences: emergencyData.preferencesFuneraires?.type || 'Non spécifié',
-      organDonation: emergencyData.preferencesFuneraires?.donOrganes || false,
-      medicalDirectives: emergencyData.preferencesFuneraires?.directivesMedicales || false,
+      funeralPreferences: emergencyData.preferencesFuneraires?.volonte || 'Non spécifié',
+      organDonation: emergencyData.informationsMedicales?.directivesMedicalesAnticipees?.donOrganes === 'oui',
+      medicalDirectives: ([
+        'reanimationCardiaque', 'ventilationArtificielle', 'defibrillation', 'antibiotiquesIV',
+        'transfusions', 'chimiotherapie', 'dialyse', 'sondeGastrique', 'hydratationIV',
+        'nutritionParentale', 'soinsPalliatifs', 'sedation', 'ventilationProlongee', 'tracheotomie'
+      ] as const).some(key => {
+        const answer = emergencyData.informationsMedicales?.directivesMedicalesAnticipees?.[key];
+        return answer === 'oui' || answer === 'non';
+      }),
       powerOfAttorney: emergencyData.preferencesFuneraires?.procurationMedicale || false,
-      executor: emergencyData.testamentSuccession?.executeur || 'Non spécifié',
-      backupExecutor: emergencyData.testamentSuccession?.executeurSuppleant || 'Non spécifié'
+      executor: emergencyData.testamentSuccession?.executeurTestamentaire?.nom || 'Non spécifié',
+      backupExecutor: emergencyData.testamentSuccession?.executeurSubstitut?.nom || 'Non spécifié'
     };
   }
 

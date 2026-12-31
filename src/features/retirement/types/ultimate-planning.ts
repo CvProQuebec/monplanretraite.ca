@@ -420,6 +420,7 @@ export interface WorkflowStep {
 }
 
 export interface NotificationSetting {
+  id?: string;
   type: 'email' | 'push' | 'sms';
   event: string;
   enabled: boolean;
@@ -439,7 +440,7 @@ export interface SecuritySettings {
 
 export interface PersonalInfoSummary {
   fullName: string;
-  dateOfBirth: Date;
+  dateOfBirth: Date | null;
   maritalStatus: string;
   dependents: number;
   province: string;

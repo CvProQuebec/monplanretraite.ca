@@ -68,7 +68,7 @@ export const PhysicsCard: React.FC<PhysicsCardProps> = ({
   const rotateX = useTransform(y, [-100, 100], [10, -10]);
   const rotateY = useTransform(x, [-100, 100], [-10, 10]);
   const scale = useTransform([x, y], ([latestX, latestY]) => {
-    const distance = Math.sqrt(latestX * latestX + latestY * latestY);
+    const distance = Math.hypot(Number(latestX), Number(latestY));
     return 1 + Math.min(distance / 500, 0.1);
   });
 
@@ -99,10 +99,9 @@ export const PhysicsCard: React.FC<PhysicsCardProps> = ({
   const dragConstraints = { left: -150, right: 150, top: -150, bottom: 150 };
   
   const dragTransition = {
-    type: "spring",
-    damping: config.friction * 30,
-    stiffness: config.bounce * 100,
-    mass: config.inertia ? 1 : 0.5
+    bounceDamping: config.friction * 30,
+    bounceStiffness: config.bounce * 100,
+    power: config.inertia ? 1 : 0.5
   };
 
   // Classes dynamiques basées sur l'état

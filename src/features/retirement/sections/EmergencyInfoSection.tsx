@@ -13,7 +13,7 @@ import {
   Phone, 
   Heart, 
   Users, 
-  PawPrint, 
+  HeartHandshake,
   Briefcase, 
   FileText, 
   Stethoscope,

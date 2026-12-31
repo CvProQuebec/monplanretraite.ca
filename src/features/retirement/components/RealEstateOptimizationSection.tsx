@@ -16,7 +16,9 @@ import {
   PieChart, BarChart3, Target, Clock
 } from 'lucide-react';
 
-import { RealEstateOptimizationService, RealEstateProperty, RREGOPContext, SaleScenario } from '@/services/RealEstateOptimizationService';
+import { RealEstateOptimizationService } from '@/services/RealEstateOptimizationService';
+import type { RealEstateProperty, RREGOPContext, SaleScenario } from '@/types/real-estate';
+import { PlanRestrictedSection } from './PlanRestrictedSection';
 interface RealEstateOptimizationSectionProps {
   className?: string;
   userPlan: 'free' | 'professional' | 'ultimate';
@@ -155,13 +157,11 @@ export const RealEstateOptimizationSection: React.FC<RealEstateOptimizationSecti
   // Si l'utilisateur n'a pas accès, afficher le message d'upgrade
   if (!hasRealEstateAccess) {
     return (
-      <PlanRestrictedSection
-        featureName="Module d'optimisation immobilière de retraite"
-        requiredPlan="professional"
-        userPlan={userPlan}
-        description="Analysez vos propriétés à revenus et optimisez votre retraite avec des stratégies RREGOP avancées."
-        icon={Home}
-      />
+      <section className="p-6" aria-label="Optimisation immobilière">
+        <h2>Optimisation immobilière de retraite</h2>
+        <p>Ce module nécessite le forfait Professionnel ou Expert.</p>
+        <a className="underline" href="/tarifs">Comparer les forfaits</a>
+      </section>
     );
   }
   

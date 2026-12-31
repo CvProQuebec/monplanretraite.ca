@@ -676,11 +676,11 @@ const Budget: React.FC = () => {
         const dueISO = (f as any)?.dueDate?.slice(0, 10);
         if (!dueISO) continue;
         try {
-          NotificationSchedulerService.scheduleWithdrawalNotice(scenarioId, dueISO, {
+          NotificationSchedulerService.scheduleSeries({
+            type: 'WITHDRAWAL_NOTICE', scenarioId, targetDateISO: dueISO,
             leads: [90, 60, 30],
-            channels: ['inapp'],
-            titleOverride: isFrench ? 'Rappel objectif planifié' : 'Planned goal reminder',
-            messageOverride: isFrench ? `Préparez: ${f.name} (échéance ${dueISO})` : `Prepare: ${f.name} (due ${dueISO})`
+            title: isFrench ? 'Rappel objectif planifiÃ©' : 'Planned goal reminder',
+            message: isFrench ? `PrÃ©parez: ${f.name} (Ã©chÃ©ance ${dueISO})` : `Prepare: ${f.name} (due ${dueISO})`
           });
           scheduled++;
         } catch (err) {
@@ -688,12 +688,12 @@ const Budget: React.FC = () => {
         }
       }
       if (scheduled > 0) {
-        alert(isFrench ? `Rappels programmés pour ${scheduled} objectif(s).` : `Scheduled reminders for ${scheduled} goal(s).`);
+        alert(isFrench ? `Rappels programmÃ©s pour ${scheduled} objectif(s).` : `Scheduled reminders for ${scheduled} goal(s).`);
       } else {
         alert(isFrench ? 'Aucun objectif avec date valide.' : 'No goals with valid dates.');
       }
     } catch (e) {
-      console.error('❌ Échec planification rappels objectifs:', e);
+      console.error('âŒ Ã‰chec planification rappels objectifs:', e);
       alert(isFrench ? 'Erreur de planification des rappels' : 'Error scheduling reminders');
     }
   };
@@ -707,13 +707,10 @@ const Budget: React.FC = () => {
       NotificationSchedulerService.scheduleSeries({
         type: 'WITHDRAWAL_NOTICE',
         scenarioId,
-        targetDate: targetISO,
-        options: {
+        targetDateISO: targetISO,
           leads: [7, 1],
-          channels: ['inapp'],
-          titleOverride: isFrench ? 'Rappel fin de mois (Budget)' : 'Month-end reminder (Budget)',
-          messageOverride: isFrench ? 'Révisez vos dépenses et sauvegardez votre budget.' : 'Review expenses and save your budget.'
-        }
+          title: isFrench ? 'Rappel fin de mois (Budget)' : 'Month-end reminder (Budget)',
+          message: isFrench ? 'RÃ©visez vos dÃ©penses et sauvegardez votre budget.' : 'Review expenses and save your budget.'
       });
       alert(isFrench ? 'Rappels fin de mois programmés (J-7 et J-1).' : 'Month-end reminders scheduled (D-7 and D-1).');
     } catch (e) {

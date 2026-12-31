@@ -185,6 +185,7 @@ export const CollaborationTab: React.FC<CollaborationTabProps> = ({
     try {
       const updatedData = { ...data };
       const notification: NotificationSetting = {
+        id: crypto.randomUUID(),
         type: newNotification.type,
         event: newNotification.event,
         enabled: newNotification.enabled,

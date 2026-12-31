@@ -81,6 +81,7 @@ export interface Medication {
 }
 
 export interface Dependent {
+  lienParente?: string;
   nom: string;
   coordonnees: string;
   instructionsSpeciales?: string;
@@ -119,6 +120,7 @@ export interface MedicalContact {
 }
 
 export interface Property {
+  valeurEstimee?: number;
   type: 'principale' | 'secondaire' | 'autre';
   adresse: string;
   titrePropriete?: string;
@@ -159,6 +161,7 @@ export interface CreditCard {
 }
 
 export interface BankAccount {
+  soldeActuel?: number;
   type: string;
   numeroCompte: string;
   banque: string;
@@ -167,6 +170,7 @@ export interface BankAccount {
 }
 
 export interface OnlineBankingService {
+  doubleAuthentification?: boolean;
   institution: string;
   siteWeb: string;
   codeAccesMotDePasse: string;
@@ -174,6 +178,7 @@ export interface OnlineBankingService {
 }
 
 export interface PersonalLoan {
+  soldeRestant?: number;
   crediteur: string;
   montant: number;
   echeance: string;
@@ -186,6 +191,7 @@ export interface OtherDebt {
 }
 
 export interface Investment {
+  valeurActuelle?: number;
   type: 'reer' | 'celi' | 'cri' | 'actionsObligations';
   institution: string;
   typeInvestissement?: string;
@@ -226,7 +232,9 @@ export interface SocialNetwork {
 }
 
 export interface Insurance {
-  type: 'automobile' | 'habitation' | 'vie' | 'autre';
+  montantCouverture?: number;
+  primeMensuelle?: number;
+  type: 'automobile' | 'habitation' | 'vie' | 'santé' | 'invalidité' | 'autre';
   compagnie: string;
   numeroPolice: string;
   agent?: string;

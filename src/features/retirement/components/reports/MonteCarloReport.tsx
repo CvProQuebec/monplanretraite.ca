@@ -16,8 +16,8 @@ const MonteCarloReport: React.FC<MonteCarloReportProps> = ({
   includeLegalWarnings = true,
   language = 'fr'
 }) => {
-  const { isEnglish } = useLanguage();
-  const { data: retirementData } = useRetirementData();
+  const isEnglish = useLanguage().language === 'en';
+  const { userData: retirementData } = useRetirementData();
   
   const tr = {
     title: isEnglish ? 'Monte Carlo Simulation Report' : 'Rapport de simulation Monte Carlo',

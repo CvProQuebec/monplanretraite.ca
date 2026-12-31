@@ -483,7 +483,7 @@ export class CalculationService {
   /**
    * NOUVEAU: Actions recommandées personnalisées
    */
-  private static generateRecommendedActions(userData: UserData): any {
+  static generateRecommendedActions(userData: UserData): any {
     const actions = [];
     const currentAge = this.calculateAge(userData.personal.naissance1);
     
@@ -590,7 +590,7 @@ export class CalculationService {
     return (a || 0) - (b || 0);
   }
 
-  private static calculateAge(birthDate: string): number {
+  static calculateAge(birthDate: string): number {
     if (!birthDate) return 0;
     
     try {

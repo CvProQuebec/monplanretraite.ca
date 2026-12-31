@@ -1,3 +1,4 @@
+jest.mock('@/lib/firebase', () => ({ auth: null }));
 import React, { Suspense } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { renderToString } from 'react-dom/server';
@@ -51,23 +52,14 @@ describe('Routes smoke tests', () => {
       </MemoryRouter>
     );
     expect(typeof html).toBe('string');
-    expect(html.length).toBeGreaterThanOrEqual(0);
+    expect(html).toContain('Dummy');
   });
 
-  test('All extracted route modules render inside <Routes /> without crash', () => {
+  test('All extracted route modules render inside Routes without crash', () => {
     const html = ssrRender(
       <MemoryRouter initialEntries={['/']}>
         <Suspense fallback={null}>
-          <Routes>
-            <MainRoutesHome />
-            <MainRoutesCore />
-            <BlogRoutes />
-            <GovernmentRoutes />
-            <RetirementRoutes />
-            <MarketingRoutes />
-            <MarketingExtrasRoutes />
-            <ReportsRoutes />
-          </Routes>
+          <AllRoutes />
         </Suspense>
       </MemoryRouter>
     );
@@ -79,7 +71,7 @@ describe('Routes smoke tests', () => {
       <MemoryRouter initialEntries={['/pourquoi-nous-choisir']}>
         <Suspense fallback={null}>
           <Routes>
-            <MarketingRoutes />
+            {MarketingRoutes()}
           </Routes>
         </Suspense>
       </MemoryRouter>
@@ -92,7 +84,7 @@ describe('Routes smoke tests', () => {
       <MemoryRouter initialEntries={['/trousse', '/rappels', '/optimisation-fiscale']}>
         <Suspense fallback={null}>
           <Routes>
-            <RetirementRoutes />
+            {RetirementRoutes()}
           </Routes>
         </Suspense>
       </MemoryRouter>
@@ -100,3 +92,18 @@ describe('Routes smoke tests', () => {
     expect(typeof html).toBe('string');
   });
 });
+
+function AllRoutes() {
+  return (
+          <Routes>
+            {MainRoutesHome()}
+            {MainRoutesCore()}
+            {BlogRoutes()}
+            {GovernmentRoutes()}
+            {RetirementRoutes()}
+            {MarketingRoutes()}
+            {MarketingExtrasRoutes()}
+            {ReportsRoutes()}
+          </Routes>
+  );
+}

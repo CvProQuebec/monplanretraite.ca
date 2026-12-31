@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../ui/card';
-import { Button } from '../../ui/button';
-import { Alert, AlertDescription } from '../../ui/alert';
-import { Badge } from '../../ui/badge';
-import { Separator } from '../../ui/separator';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
 import { 
   TestTube, 
   CheckCircle, 
@@ -18,7 +18,7 @@ import {
 
 // Import des services et composants
 import { OnboardingService, OnboardingData } from '../services/OnboardingService';
-import { OnboardingWizard } from './OnboardingWizard';
+import OnboardingWizard from './OnboardingWizard';
 import { UserData } from '../types';
 
 export default function OnboardingIntegrationTest() {
@@ -29,7 +29,7 @@ export default function OnboardingIntegrationTest() {
 
   const runIntegrationTests = async () => {
     setIsRunning(true);
-    const results: any = {};
+    const results: Record<string,{success:boolean; [key:string]:unknown}> = {};
 
     try {
       // Test 1: Service d'onboarding
@@ -137,8 +137,8 @@ export default function OnboardingIntegrationTest() {
       const allTestsPassed = Object.values(results).every(result => result.success);
       results.global = {
         success: allTestsPassed,
-        totalTests: Object.keys(results).length - 1, // Exclure le résumé global
-        passedTests: Object.values(results).filter(result => result.success).length - 1
+        totalTests: Object.keys(results).length, // Exclure le résumé global
+        passedTests: Object.values(results).filter(result => result.success).length
       };
 
       console.log('🎯 Résumé global:', results.global);
@@ -146,6 +146,7 @@ export default function OnboardingIntegrationTest() {
     } catch (error) {
       console.error('❌ Erreur lors des tests:', error);
       results.error = {
+        success: false,
         message: error instanceof Error ? error.message : 'Erreur inconnue',
         stack: error instanceof Error ? error.stack : undefined
       };

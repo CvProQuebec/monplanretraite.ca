@@ -9,12 +9,12 @@ interface IncomeCalculationDebugProps {
 }
 
 const IncomeCalculationDebug: React.FC<IncomeCalculationDebugProps> = ({ userData, isFrench }) => {
-  const personal = userData.personal || {};
-  const retirement = userData.retirement || {};
+  const personal: Partial<UserData["personal"]> = userData.personal || {};
+  const retirement: Partial<UserData["retirement"]> = userData.retirement || {};
   
   // Récupération des données unifiedIncome (utilisées dans la page Revenus)
-  const unifiedIncome1 = (personal as any)?.unifiedIncome1 || [];
-  const unifiedIncome2 = (personal as any)?.unifiedIncome2 || [];
+  const unifiedIncome1 = personal.unifiedIncome1 || [];
+  const unifiedIncome2 = personal.unifiedIncome2 || [];
   
   // Calculs pour Personne 1 - Utilisation de la nouvelle logique basée sur les périodes
   const income1Result = calculateIncomeFromPeriods(unifiedIncome1);

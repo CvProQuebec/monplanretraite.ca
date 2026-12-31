@@ -1,5 +1,5 @@
 // src/features/retirement/services/BackupService.ts
-import { SecurityService, EncryptedData, BackupMetadata } from './SecurityService';
+import { SecurityService, BackupMetadata } from './SecurityService';
 import { UserData } from '../types';
 
 export interface BackupData {
@@ -37,7 +37,7 @@ export class BackupService {
       }
     };
     
-    const encrypted = SecurityService.encrypt(backupData);
+    const encrypted = await SecurityService.createBackupData(backupData.userData, password);
     const backupId = this.generateBackupId();
     
     // Sauvegarder dans localStorage
@@ -76,8 +76,7 @@ export class BackupService {
       throw new Error('Sauvegarde introuvable');
     }
     
-    const encrypted: EncryptedData = JSON.parse(encryptedString);
-    return SecurityService.decrypt(encrypted.data);
+    return this.importBackup(new File([encryptedString], 'backup.json', {type:'application/json'}), password);
   }
   
   /**
@@ -116,7 +115,7 @@ export class BackupService {
       }
     };
     
-    const encrypted = SecurityService.encrypt(backupData);
+    const encrypted = await SecurityService.createBackupData(backupData.userData, password);
     const jsonString = JSON.stringify(encrypted, null, 2);
     
     return new Blob([jsonString], { type: 'application/json' });
@@ -126,23 +125,18 @@ export class BackupService {
    * Importe une sauvegarde depuis un fichier
    */
   static async importBackup(file: File, password: string): Promise<BackupData> {
-    return new Promise((resolve, reject) => {
+    const text = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
-      
-      reader.onload = (e) => {
-        try {
-          const content = e.target?.result as string;
-          const encrypted: EncryptedData = JSON.parse(content);
-          const decrypted = SecurityService.decrypt(encrypted.data);
-          resolve(decrypted);
-        } catch (error) {
-          reject(error);
-        }
-      };
-      
-      reader.onerror = () => reject(new Error('Erreur de lecture du fichier'));
+      reader.onerror = () => reject(reader.error);
+      reader.onload = () => resolve(String(reader.result));
       reader.readAsText(file);
     });
+    const source = JSON.parse(text);
+    if (!source?.encryptedData || !source?.salt || !source?.metadata) throw new Error('Sauvegarde chiffrée attendue');
+    const userData = await SecurityService.loadFromLocalFile(file, password);
+    if (!SecurityService.validateDataIntegrity(userData)) throw new Error('Données de sauvegarde invalides');
+    const {createdAt,updatedAt,version,deviceId} = source.metadata;
+    return { userData, metadata: {createdAt,updatedAt,version,deviceId} };
   }
   
   /**

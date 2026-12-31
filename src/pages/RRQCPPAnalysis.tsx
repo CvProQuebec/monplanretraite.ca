@@ -1,3 +1,4 @@
+import { defaultUserData } from '@/features/retirement/types/defaultUserData';
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -19,14 +20,14 @@ import { RRQSection } from '@/features/retirement/sections/RRQSection';
 import { useLanguage } from '@/features/retirement/hooks/useLanguage';
 
 // Données de démonstration pour RRQSection
-const demoUserData = {
-  personal: {
+const demoUserData: import('@/features/retirement/types').UserData = {
+  personal: { ...defaultUserData.personal,
     prenom1: 'Jean', prenom2: 'Marie', naissance1: '1980-01-01', naissance2: '1982-01-01',
     sexe1: 'M' as const, sexe2: 'F' as const, salaire1: 60000, salaire2: 55000,
     statutProfessionnel1: 'actif', statutProfessionnel2: 'actif',
     ageRetraiteSouhaite1: 65, ageRetraiteSouhaite2: 65, depensesRetraite: 4000
   },
-  retirement: {
+  retirement: { ...defaultUserData.retirement,
     rrqAgeActuel1: 0, // Champ vide par défaut
     rrqMontantActuel1: 0, // Champ vide par défaut
     rrqMontant70_1: 0, // Champ vide par défaut
@@ -36,8 +37,8 @@ const demoUserData = {
     rrqMontant70_2: 0, // Champ vide par défaut
     esperanceVie2: 0 // Champ vide par défaut
   },
-  savings: {},
-  cashflow: {}
+  savings: { ...defaultUserData.savings, },
+  cashflow: { ...defaultUserData.cashflow, }
 };
 
 const RRQCPPAnalysis: React.FC = () => {

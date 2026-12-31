@@ -78,6 +78,8 @@ export const SessionManager: React.FC = () => {
       actions: 'Actions',
       resetSession: 'Reset Session',
       resetDescription: 'Clear all data from the current session',
+      importData: 'Import data',
+      importDescription: 'Open a local backup',
       exportData: 'Export Data',
       exportDescription: 'Download your data in JSON format',
       restoreBackup: 'Restore Backup',

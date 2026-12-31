@@ -2,7 +2,8 @@
 // Export centralisé de toutes les librairies de base de base de base
 
 // Utilitaires de base
-export { cn, type ClassValue } from './utils';
+export type { ClassValue } from 'clsx';
+export { cn } from './utils';
 
 // Stockage sécurisé
 export { secureStorage, type SecureStorageConfig, type EncryptedData } from './secureStorage';
@@ -17,7 +18,7 @@ export { validateInput, commonSchemas, createValidationErrorResponse, createSucc
 export { StorageMigration, initializeSecureStorage, type MigrationConfig } from './storageMigration';
 
 // Firebase
-export { auth, db, googleProvider } from './firebase';
+export { auth } from './firebase';
 
 // Tests
 export { testSecureStorage, testPerformance, testSecurity, runAllTests } from './secureStorage.test';

@@ -43,11 +43,12 @@ export { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, Comma
 // Composants de données
 export { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from './table';
 export { Calendar } from './calendar';
-export { Chart } from './chart';
+export { ChartContainer as Chart } from './chart';
 
 // Composants de notification
-export { Toast, Toaster } from './toast';
-export { Sonner } from './sonner';
+export { Toast } from './toast';
+export { Toaster } from './toaster';
+export { Toaster as Sonner } from './sonner';
 
 // Composants de mise en page avancés
 export { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from './sheet';
@@ -91,14 +92,14 @@ export { PromoCodeInput } from './promo-code-input';
 export { default as UnlockButton } from './UnlockButton';
 
 // Composants de vidéo
-export { VideoPlayer } from './video-player';
+export { default as VideoPlayer } from './video-player/VideoPlayer';
 
 // Composants de métadonnées
-export { Meta } from './Meta';
+export { default as Meta } from './Meta';
 
 // Composants de carte en verre
-export { GlassCard } from './GlassCard';
+export { default as GlassCard } from './GlassCard';
 
 // Composants de modal d'amélioration
-export { UpgradeModal } from './upgrade-modal';
-export { AdvancedUpgradeModal } from './advanced-upgrade-modal';
+export { default as UpgradeModal } from './upgrade-modal';
+export { default as AdvancedUpgradeModal } from './advanced-upgrade-modal';

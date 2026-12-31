@@ -3,7 +3,7 @@
 
 // Utilitaires de base
 export { cn } from '../lib/utils';
-export { formatPhoneForDisplay, formatTextWithLineBreaks, enhanceContentLayout } from './formatters';
+export { formatPhoneForDisplay, formatTextWithLineBreaks, enhanceContentLayout } from './formatters.tsx';
 export { Image, getImageUrl } from './imageHandler';
 export { sanitizeHtml, validateUrl, sanitizeUserInput, validateEmail, validatePhone, generateCSRFToken, validateCSRFToken, hashPassword, verifyPassword, detectSQLInjection, detectXSS, sanitizeData, SECURITY_CONFIG } from './securityUtils';
 

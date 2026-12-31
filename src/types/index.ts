@@ -25,6 +25,8 @@ export interface UserData {
 }
 
 export interface PersonalData {
+  anneesResidenceCanada1?: number;
+  anneesResidenceCanada2?: number;
   prenom1: string;
   prenom2: string;
   naissance1: string;
@@ -409,7 +411,7 @@ export interface SeasonalJob {
 
 export interface IncomeEntry {
   id: string;
-  type: 'salaire' | 'rentes' | 'assurance-emploi' | 'dividendes' | 'revenus-location' | 'travail-autonome' | 'autres';
+  type: 'salaire' | 'emploi-saisonnier' | 'rentes' | 'assurance-emploi' | 'dividendes' | 'revenus-location' | 'travail-autonome' | 'autres';
   description: string;
   
   // Montants selon la fréquence

@@ -20,6 +20,8 @@ export interface UserData {
 }
 
 export interface PersonalData {
+  anneesResidenceCanada1?: number;
+  anneesResidenceCanada2?: number;
   prenom1: string;
   prenom2: string;
   naissance1: string;
@@ -69,10 +71,10 @@ export interface PersonalData {
   experienceFinanciere2?: 'debutant' | 'intermediaire' | 'experimente' | 'expert';
 
   // Santé / style de vie (par personne)
-  etatSante1?: string;
-  etatSante2?: string;
-  modeVieActif1?: string;
-  modeVieActif2?: string;
+  etatSante1?: 'excellent' | 'tresbon' | 'bon' | 'moyen' | 'fragile';
+  etatSante2?: 'excellent' | 'tresbon' | 'bon' | 'moyen' | 'fragile';
+  modeVieActif1?: 'actif' | 'sedentaire' | 'legerementActif' | 'modere' | 'tresActif';
+  modeVieActif2?: 'actif' | 'sedentaire' | 'legerementActif' | 'modere' | 'tresActif';
   smokingStatus1?: string;
   smokingStatus2?: string;
   yearsQuitSmoking1?: number;
@@ -156,6 +158,25 @@ export interface PersonalData {
 }
 
 export interface RetirementData {
+  rregopTypeRegime1?: string;
+  rregopAnneesServiceCalcul1?: number;
+  rregopSalaireActuel1?: number;
+  rregopAgePleineRente1?: number;
+  rregopMontantPleineRente1?: number;
+  rregopCoordinationRRQ1?: number;
+  rregopIndexation1?: number;
+  rregopRenteConjointSurvivant1?: number;
+  rregopMembre2?: string;
+  rregopAnnees2?: number;
+  rregopTypeRegime2?: string;
+  rregopAnneesServiceCalcul2?: number;
+  rregopSalaireActuel2?: number;
+  rregopAgePleineRente2?: number;
+  rregopMontantPleineRente2?: number;
+  rregopCoordinationRRQ2?: number;
+  rregopIndexation2?: number;
+  rregopRenteConjointSurvivant2?: number;
+  srgEligibilite1?: boolean;
   rrqAgeActuel1: number;
   rrqMontantActuel1: number;
   rrqMontant70_1: number;
@@ -512,4 +533,15 @@ export interface IncomeEntry {
   // Métadonnées
   isActive: boolean;
   notes?: string;
+}
+
+export interface SVAdjustment {
+  id: string;
+  dateDebut: string;
+  dateFin: string;
+  montantMensuel: number;
+  montantOriginal: number;
+  raison: string;
+  typeAjustement: 'reduction' | 'augmentation' | 'suspension' | 'retablissement';
+  pourcentageAjustement: number;
 }

@@ -168,7 +168,7 @@ export class SecurityService {
       reader.onload = (event) => {
         try {
           const content = event.target?.result as string;
-          console.log('📁 Contenu du fichier lu:', content.substring(0, 200) + '...');
+
           
           // Essayer de parser le contenu
           let backupFile: any;
@@ -251,7 +251,7 @@ export class SecurityService {
       
       // Déchiffrement avec mot de passe utilisateur
       const encryptionKey = this.generateEncryptionKey(userPassword, backupFile.salt);
-      console.log('🔑 Clé de chiffrement générée avec salt, longueur:', encryptionKey.length);
+
       
       try {
         const bytes = CryptoJS.AES.decrypt(backupFile.encryptedData, encryptionKey);

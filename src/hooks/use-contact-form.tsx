@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
-import { formatPhoneForDisplay } from "@/utils/formatters";
+import { formatPhoneForDisplay } from "@/utils/formatters.tsx";
 import { useLocation } from "react-router-dom";
 
 // Validation schema
@@ -69,7 +69,7 @@ export const useContactForm = () => {
     } catch (error) {
       if (error instanceof z.ZodError) {
         const newErrors: Partial<Record<keyof ContactFormData, string>> = {};
-        error.errors.forEach(err => {
+        error.issues.forEach(err => {
           if (err.path[0]) {
             newErrors[err.path[0] as keyof ContactFormData] = err.message;
           }

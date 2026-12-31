@@ -1,7 +1,7 @@
 // src/features/retirement/services/DataCollectionService.ts
 import { UserData } from '../types';
 
-export interface CompleteBackupData {
+export interface BackupSections {
   // Données principales du profil
   personal: any;
   retirement: any;
@@ -171,6 +171,8 @@ export interface CompleteBackupData {
   };
 }
 
+export type CompleteBackupData = Partial<BackupSections> & Pick<BackupSections, 'metadata'>;
+
 export class DataCollectionService {
   private static readonly APP_VERSION = '1.0.0';
   
@@ -194,7 +196,7 @@ export class DataCollectionService {
         metadata: this.generateMetadata(allData, componentData)
       };
       
-      console.log('✅ Données collectées avec succès:', completeData);
+
       return completeData;
       
     } catch (error) {

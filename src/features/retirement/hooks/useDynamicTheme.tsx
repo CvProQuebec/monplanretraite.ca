@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 
 // Types pour les thèmes dynamiques
 export interface DynamicTheme {
-  id: string;
+  id: 'morning' | 'afternoon' | 'evening' | 'night' | 'premium' | 'creative';
   name: string;
   mood: string;
   intensity: number;

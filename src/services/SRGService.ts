@@ -2,7 +2,7 @@
 // Service pour le Supplément de Revenu Garanti (SRG)
 // 100 % SÉCURISÉ - AUCUNE TRANSMISSION RÉSEAU
 
-import { UserData } from '../types';
+import type { UserData } from '@/features/retirement/types';
 
 // ===== TYPES SPÉCIFIQUES AU SRG =====
 

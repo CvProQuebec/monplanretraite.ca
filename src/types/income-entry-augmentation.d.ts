@@ -1,3 +1,5 @@
+import '@/types';
+
 // Type augmentation for Employment Insurance (Assurance-emploi)
 // Adds weekly tax fields so they are captured and saved.
 

@@ -84,7 +84,9 @@ export const validateInput = (schema: ValidationSchema) => (handler: Handler): H
       }
 
       // Si validation réussie, continuer vers le handler
-      return handler(event, context);
+      const response = await handler(event, context);
+      if (!response) throw new Error('Handler must return an HTTP response');
+      return response;
       
     } catch (error) {
       console.error('Validation middleware error:', error);

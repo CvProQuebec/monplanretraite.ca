@@ -36,7 +36,7 @@ const ApplyNotification: React.FC = () => {
     const run = async () => {
       setStatus('applying');
       setError(null);
-      const type = (params.get('type') as NotificationType | null) || null;
+      const type = params.get('type');
       const date = params.get('date'); // ISO YYYY-MM-DD
       const leads = parseLeads(params.get('leads'));
       const channels = parseChannels(params.get('channels'));
@@ -46,18 +46,23 @@ const ApplyNotification: React.FC = () => {
       try {
         if (!type) throw new Error('Paramètre "type" manquant (RRQ|SV|FERR|WITHDRAWAL_NOTICE)');
 
-        if (type === 'FERR') {
-          NotificationSchedulerService.scheduleFERRConversion(userData, scenarioId, { leads, channels });
-        } else if (type === 'RRQ') {
-          if (!date) throw new Error('Paramètre "date" requis pour RRQ (YYYY-MM-DD)');
-          NotificationSchedulerService.scheduleRRQ(scenarioId, date, { leads, channels });
-        } else if (type === 'SV') {
-          if (!date) throw new Error('Paramètre "date" requis pour SV (YYYY-MM-DD)');
-          NotificationSchedulerService.scheduleSV(scenarioId, date, { leads, channels });
-        } else if (type === 'WITHDRAWAL_NOTICE') {
-          if (!date) throw new Error('Paramètre "date" requis pour WITHDRAWAL_NOTICE (YYYY-MM-DD)');
-          NotificationSchedulerService.scheduleWithdrawalNotice(scenarioId, date, { leads, channels });
+        const aliases: Record<string, NotificationType> = {
+          RRQ:'RRQ_APPLICATION', SV:'OAS_APPLICATION', FERR:'FERR_CONVERSION',
+          WITHDRAWAL_NOTICE:'WITHDRAWAL_NOTICE', RRQ_APPLICATION:'RRQ_APPLICATION',
+          OAS_APPLICATION:'OAS_APPLICATION', FERR_CONVERSION:'FERR_CONVERSION'
+        };
+        if (!Object.prototype.hasOwnProperty.call(aliases,type)) throw new Error('Type de rappel inconnu');
+        let target = date;
+        if (!target && aliases[type] === 'FERR_CONVERSION') {
+          const birth = userData.personal.naissance1;
+          if (!birth || !/^\d{4}-\d{2}-\d{2}$/.test(birth)) throw new Error('Date de naissance requise');
+          const year = Number(birth.slice(0,4))+71;
+          target = year + (birth.endsWith('-02-29') ? '-02-28' : birth.slice(4));
         }
+        if (!target || !/^\d{4}-\d{2}-\d{2}$/.test(target) ||
+          !Number.isFinite(Date.parse(target)) || new Date(target).toISOString().slice(0,10)!==target)
+          throw new Error('Date requise au format AAAA-MM-JJ');
+        NotificationSchedulerService.scheduleSeries({type:aliases[type],scenarioId,targetDateISO:target,leads,meta:{channels}});
 
         setStatus('done');
         setTimeout(() => navigate(redirect), 250);
