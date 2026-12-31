@@ -225,7 +225,7 @@ export const TaxOptimizationSection: React.FC<TaxOptimizationSectionProps> = ({ 
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    🏛️ {t.taxOptimization.contributionRoomContent ? 'RRSP Contribution Room' : 'Droits de cotisation REER'}
+                    🏛️ {language === 'en' ? 'RRSP Contribution Room' : 'Droits de cotisation REER'}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>

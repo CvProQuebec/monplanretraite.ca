@@ -1,3 +1,4 @@
+import { defaultUserData } from '@/features/retirement/types/defaultUserData';
 /**
  * SeniorsGuidedExperience - Composant Principal Navigation Zéro Scroll
  * Interface ultra-simplifiée pour seniors (50-90 ans)
@@ -386,20 +387,20 @@ export const SeniorsGuidedExperience: React.FC<SeniorsGuidedExperienceProps> = (
     const nextStepId = navigationContext.recommendedNextStep;
     if (nextStepId) {
       // Actualiser le contexte avec les nouvelles données
-      const updatedUserData = { ...userData };
+      const updatedUserData = { ...userData, personal:{ ...defaultUserData.personal,...userData.personal }, cashflow:{...defaultUserData.cashflow,...userData.cashflow}, savings:{...defaultUserData.savings,...userData.savings} };
       Object.keys(formData).forEach(key => {
         if (key.startsWith('personal.')) {
-          if (!updatedUserData.personal) updatedUserData.personal = {};
+
           updatedUserData.personal[key.replace('personal.', '')] = formData[key];
         } else if (key.startsWith('cashflow.')) {
-          if (!updatedUserData.cashflow) updatedUserData.cashflow = {};
+
           updatedUserData.cashflow[key.replace('cashflow.', '')] = formData[key];
         } else if (key.startsWith('savings.')) {
-          if (!updatedUserData.savings) updatedUserData.savings = {};
+
           updatedUserData.savings[key.replace('savings.', '')] = formData[key];
         } else {
           // Champ direct dans personal par défaut
-          if (!updatedUserData.personal) updatedUserData.personal = {};
+
           updatedUserData.personal[key] = formData[key];
         }
       });

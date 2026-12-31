@@ -168,8 +168,8 @@ export const RetirementNavigation: React.FC = () => {
       title: language === 'fr' ? 'Informations d\'urgence' : 'Emergency Info',
       description: language === 'fr' ? 'Directives médicales et contacts d\'urgence' : 'Medical directives and emergency contacts',
       icon: AlertTriangle,
-      status: getSectionStatus(calculateSectionProgress('emergency')),
-      progress: calculateSectionProgress('emergency'),
+      status: getSectionStatus(0),
+      progress: 0,
       onClick: () => navigate(language === 'fr' ? '/fr/retraite-module?section=emergency-info' : '/en/retirement-module?section=emergency-info'),
       external: false
     },
@@ -178,8 +178,8 @@ export const RetirementNavigation: React.FC = () => {
       title: language === 'fr' ? 'Gestion des sessions' : 'Session Management',
       description: language === 'fr' ? 'Sauvegardez, chargez et sécurisez vos données' : 'Save, load and secure your data',
       icon: Database,
-      status: getSectionStatus(calculateSectionProgress('session')),
-      progress: calculateSectionProgress('session'),
+      status: getSectionStatus(0),
+      progress: 0,
       onClick: () => navigate(language === 'fr' ? '/fr/retraite-module?section=session' : '/en/retirement-module?section=session'),
       external: false
     },

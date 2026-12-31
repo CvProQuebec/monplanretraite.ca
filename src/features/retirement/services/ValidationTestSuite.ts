@@ -67,7 +67,7 @@ export class ValidationTestSuite {
         console.log(`   ✅ Montant à 70 ans: ${montant70.toLocaleString('fr-CA')} $`);
         console.log(`   🆕 Montant à 72 ans: ${montant72.toLocaleString('fr-CA')} $`);
         console.log(`   🎯 Recommandation: ${analyse.recommandationPersonnalisee.decision}`);
-        console.log(`   💰 Gain optimal: ${analyse.differenceValeurActualisee.toLocaleString('fr-CA')} $`);
+        console.log(`   💰 Valeur actuelle: ${analyse.valeurActuelle.toLocaleString('fr-CA')} $`);
         console.log(`   📊 Confiance: ${analyse.recommandationPersonnalisee.niveauConfiance}%`);
         
         // Vérifications critiques
@@ -191,6 +191,7 @@ export class ValidationTestSuite {
         pensionPrivee2: 0
       },
       savings: {
+        cri1: 0, cri2: 0,
         reer1: 150000,
         reer2: 85000,
         celi1: 75000,

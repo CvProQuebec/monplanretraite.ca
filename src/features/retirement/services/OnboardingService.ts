@@ -79,6 +79,7 @@ export class OnboardingService {
       },
       
       retirement: {
+        pensionPrivee1: 0, pensionPrivee2: 0,
         rrqAgeActuel1: onboardingData.age,
         rrqMontantActuel1: this.estimateRRQAmount(onboardingData.salaire, onboardingData.age),
         rrqMontant70_1: this.estimateRRQAmount(onboardingData.salaire, 70),

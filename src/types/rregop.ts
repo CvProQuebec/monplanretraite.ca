@@ -1,3 +1,5 @@
+import type { SavingsData, CashflowData, AdvancedExpensesData } from './index';
+import type { EmploymentStatusData } from '@/features/retirement/types/employment-status';
 // src/features/retirement/types/rregop-types.ts
 // Types étendus pour RREGOP à intégrer dans UserData existant
 

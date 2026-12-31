@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { AlertTriangle, BriefcaseBusiness, Building2, Info, PiggyBank } from 'lucide-react';
+import { AlertTriangle, Briefcase, Building2, Info, PiggyBank } from 'lucide-react';
 
 const RRSP_2026_LIMIT = 33810;
 const SMALL_BUSINESS_TAX_RATE = 12.2;
@@ -147,7 +147,7 @@ export const TravailleursAutonomeModule: React.FC = () => {
               >
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3 text-[24px]" style={{ color: 'var(--mpr-h3)' }}>
-                    <BriefcaseBusiness className="h-6 w-6" style={{ color: 'var(--mpr-primary)' }} />
+                    <Briefcase className="h-6 w-6" style={{ color: 'var(--mpr-primary)' }} />
                     Onglet 1 — Travailleur autonome
                   </CardTitle>
                   <CardDescription className="text-[18px] leading-[1.6]" style={{ color: 'var(--mpr-text-muted)' }}>

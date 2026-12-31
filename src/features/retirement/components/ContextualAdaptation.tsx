@@ -60,9 +60,9 @@ export const ContextualAdaptation: React.FC<ContextualAdaptationProps> = ({
 
     // Vitesse de connexion (simulation)
     const connectionSpeed: UserContext['connectionSpeed'] = 
-      navigator.connection?.effectiveType === 'slow-2g' || 
-      navigator.connection?.effectiveType === '2g' ? 'slow' :
-      navigator.connection?.effectiveType === '3g' ? 'medium' : 'fast';
+      (navigator as Navigator & { connection?: { effectiveType?: string } }).connection?.effectiveType === 'slow-2g' ||
+      (navigator as Navigator & { connection?: { effectiveType?: string } }).connection?.effectiveType === '2g' ? 'slow' :
+      (navigator as Navigator & { connection?: { effectiveType?: string } }).connection?.effectiveType === '3g' ? 'medium' : 'fast';
 
     // Activité utilisateur (basée sur les interactions)
     const userActivity: UserContext['userActivity'] = 'casual'; // À améliorer

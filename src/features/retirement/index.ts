@@ -59,7 +59,7 @@ export { PDFReportService } from './services/PDFReportService';
 
 // NOUVEAUX SERVICES 2025
 export { EnhancedRRQService } from './services/EnhancedRRQService';
-export type { AdvancedRRQAnalysis } from './services/EnhancedRRQService';
+export type { AdvancedRRQAnalysis as AdvancedRRQAnalysisData } from './services/EnhancedRRQService';
 export { OASGISService } from './services/OASGISService';
 export type { OASGISCalculation } from './services/OASGISService';
 
@@ -71,36 +71,15 @@ export { AdvancedRRQAnalysisComponent as AdvancedRRQAnalysis } from './component
 export { OASGISAnalysisComponent } from './components/OASGISAnalysis';
 
 // Types et interfaces
-export type { EmergencyInfo } from './types/emergency-info';
-export type { ThemeConfig, UserContext } from './hooks/useDynamicTheme';
-export type { AdaptiveLayoutConfig, ScreenContext, UserBehavior } from './hooks/useAdaptiveLayout';
-
-// NOUVEAUX TYPES pour les calculs avancés
+export type { EmergencyInfoData, EmergencyInfoData as EmergencyInfo } from './types/emergency-info';
+export type { DynamicTheme } from './hooks/useDynamicTheme';
+export type { AdaptiveLayout, ScreenContext, FeatureUsage } from './hooks/useAdaptiveLayout';
+export type { UserData, Calculations, RRQOptimizationResult } from './types';
 export type {
-  UserData,
-  Calculations,
-  RRQOptimizationResult,
-  InflationImpactAnalysis,
-  SensitivityAnalysis,
-  AlternativeScenario,
-  PersonalizedRecommendation,
-  RRQRiskAnalysis,
-  CriticalFactor,
-  ActionItem,
-  TimelineStep,
-  RiskMitigationStrategy,
-  CombinedRRQStrategy,
-  HouseholdImpact,
-  OASGISProjection,
-  RetirementRiskAnalysis,
-  LongevityRisk,
-  InflationRisk,
-  SequenceRisk,
-  LiquidityRisk,
-  HealthCareRisk,
-  RecommendedActions,
-  RecommendedAction
-} from './types';
+  InflationImpactAnalysis, SensitivityAnalysis as SensitivityAnalysisData,
+  AlternativeScenario, PersonalizedRecommendation, RRQRiskAnalysis,
+  CriticalFactor, ActionItem, TimelineStep, RiskMitigationStrategy
+} from './services/EnhancedRRQService';
 
 // Hooks et utilitaires
 export { useLanguage } from './hooks/useLanguage';

@@ -1,6 +1,6 @@
 import rateLimit from 'express-rate-limit';
-import csrf from 'csurf';
-import { securityLogger, SecurityEventType, SecuritySeverity } from './securityLogger';
+import csrf from '@dr.pogodin/csurf';
+import { securityLogger as eventLogger, SecurityEventType, SecuritySeverity } from './securityLogger';
 
 // Configuration du rate limiting
 export const createRateLimiter = (options: {
@@ -21,7 +21,7 @@ export const createRateLimiter = (options: {
     }),
     handler: (req, res) => {
       // Logger l'événement de rate limiting
-      securityLogger.log(
+      eventLogger.log(
         SecurityEventType.RATE_LIMIT_EXCEEDED,
         SecuritySeverity.MEDIUM,
         `Rate limit exceeded for IP: ${req.ip || 'unknown'}`,
@@ -76,7 +76,7 @@ export const csrfProtection = csrf({
   },
   ignoreMethods: ['GET', 'HEAD', 'OPTIONS'],
   value: (req) => {
-    return req.headers['x-csrf-token'] || req.body._csrf;
+    return req.headers['x-csrf-token'] || req.body?._csrf;
   }
 });
 
@@ -84,7 +84,7 @@ export const csrfProtection = csrf({
 export const handleCSRFError = (err: any, req: any, res: any, next: any) => {
   if (err.code === 'EBADCSRFTOKEN') {
     // Logger la tentative d'attaque CSRF
-    securityLogger.log(
+    eventLogger.log(
       SecurityEventType.CSRF_ATTEMPT,
       SecuritySeverity.HIGH,
       'CSRF token validation failed',
@@ -93,10 +93,9 @@ export const handleCSRFError = (err: any, req: any, res: any, next: any) => {
         userAgent: req.headers['user-agent'],
         endpoint: req.path,
         method: req.method,
-        providedToken: req.headers['x-csrf-token'] || req.body._csrf
+        tokenPresent: Boolean(req.headers['x-csrf-token'] || req.body?._csrf)
       },
       {
-        expectedToken: req.csrfToken(),
         referrer: req.headers.referer
       }
     );
@@ -136,7 +135,7 @@ export const validateSessionToken = (req: any, res: any, next: any) => {
   
   if (!token) {
     // Logger la tentative d'accès non autorisé
-    securityLogger.log(
+    eventLogger.log(
       SecurityEventType.UNAUTHORIZED_ACCESS,
       SecuritySeverity.MEDIUM,
       'No authentication token provided',
@@ -203,7 +202,7 @@ export const securityLogger = (req: any, res: any, next: any) => {
     }
     
     // Logger la tentative d'attaque
-    securityLogger.log(
+    eventLogger.log(
       attackType,
       severity,
       `Suspicious activity detected: ${suspiciousPatternsFound.length} patterns found`,
@@ -234,7 +233,7 @@ export const validationLogger = (req: any, res: any, next: any) => {
   res.json = function(data: any) {
     // Intercepter les réponses d'erreur de validation
     if (data && data.error === 'Validation failed' && data.details) {
-      securityLogger.log(
+      eventLogger.log(
         SecurityEventType.VALIDATION_FAILED,
         SecuritySeverity.LOW,
         `Input validation failed for endpoint: ${req.path}`,
@@ -265,7 +264,7 @@ export const authSuccessLogger = (req: any, res: any, next: any) => {
   res.json = function(data: any) {
     // Intercepter les succès d'authentification
     if (data && data.success && req.path.includes('auth')) {
-      securityLogger.log(
+      eventLogger.log(
         SecurityEventType.LOGIN_SUCCESS,
         SecuritySeverity.LOW,
         `Successful authentication for user`,
@@ -295,7 +294,7 @@ export const authFailureLogger = (req: any, res: any, next: any) => {
   res.json = function(data: any) {
     // Intercepter les échecs d'authentification
     if (data && (data.error === 'Invalid credentials' || data.error === 'Authentication failed')) {
-      securityLogger.log(
+      eventLogger.log(
         SecurityEventType.LOGIN_FAILED,
         SecuritySeverity.MEDIUM,
         `Failed authentication attempt`,

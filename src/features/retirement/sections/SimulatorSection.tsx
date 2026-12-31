@@ -1,3 +1,5 @@
+import { ScenarioComparison } from '../components/ScenarioComparison';
+import { SensitivityAnalysis } from '../components/SensitivityAnalysis';
 // src/features/retirement/sections/SimulatorSection.tsx
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -126,21 +128,21 @@ export const SimulatorSection: React.FC<SimulatorSectionProps> = ({ data, calcul
       title: t.monteCarlo,
       description: t.monteCarloDesc,
       icon: <Dices className="w-5 h-5" />,
-      component: <MonteCarloSimulator userData={data} calculations={calculations} />
+      component: <MonteCarloSimulator />
     },
     {
       id: 'scenario-comparison',
       title: t.scenarioComparison,
       description: t.scenarioComparisonDesc,
       icon: <LineChart className="w-5 h-5" />,
-      component: <ScenarioComparison userData={data} calculations={calculations} />
+      component: <ScenarioComparison />
     },
     {
       id: 'sensitivity-analysis',
       title: t.sensitivityAnalysis,
       description: t.sensitivityAnalysisDesc,
       icon: <Target className="w-5 h-5" />,
-      component: <SensitivityAnalysis userData={data} calculations={calculations} />
+      component: <SensitivityAnalysis />
     }
   ];
 

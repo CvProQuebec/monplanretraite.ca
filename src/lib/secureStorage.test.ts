@@ -1,8 +1,8 @@
 // Test simple pour vérifier le fonctionnement du SecureStorage
 // À exécuter dans la console du navigateur
 
-import { secureStorage, StorageMigration } from './secureStorage';
-import { StorageMigration as MigrationUtil } from './storageMigration';
+import { secureStorage } from './secureStorage';
+import { StorageMigration, StorageMigration as MigrationUtil } from './storageMigration';
 
 export const testSecureStorage = () => {
   console.log('🧪 Test du SecureStorage...');

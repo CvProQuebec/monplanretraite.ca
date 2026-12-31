@@ -137,6 +137,7 @@ const PrivatePensionManager: React.FC<PrivatePensionManagerProps> = React.memo((
       startDate: formData.startDate || new Date().toISOString().split('T')[0],
       endDate: formData.endDate,
       frequency: formData.frequency || 'monthly',
+      paymentDay: formData.paymentDay ?? 1,
       description: formData.description || '',
       isActive: true
     };

@@ -539,11 +539,3 @@ export class FinancialMasterWizard {
 
 // Export singleton instance
 export const financialMasterWizard = FinancialMasterWizard.getInstance();
-
-// Export types for use in components
-export type {
-  UserGovernmentProfile,
-  GovernmentStrategy,
-  WizardRecommendation,
-  MasterWizardCapabilities
-};

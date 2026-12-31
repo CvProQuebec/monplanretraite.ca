@@ -159,7 +159,7 @@ export const InteractiveCard: React.FC<InteractiveCardProps> = ({
       </div>
       
       {/* Animation CSS personnalisée */}
-      <style jsx>{`
+      <style>{`
         @keyframes slideIn {
           from { transform: translateX(-100%); }
           to { transform: translateX(0); }

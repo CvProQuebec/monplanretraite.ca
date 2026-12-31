@@ -4,7 +4,7 @@ import { Navigate } from 'react-router-dom';
 import type { RouteObject } from 'react-router';
 import { ToolPlaceholder } from './ToolPlaceholder';
 
-const SHOW_PLACEHOLDERS = (typeof importMeta !== "undefined" ? (importMeta as any) : (import.meta as any))?.env?.VITE_SHOW_PLACEHOLDERS === "true" as boolean;
+const SHOW_PLACEHOLDERS = import.meta.env.VITE_SHOW_PLACEHOLDERS === "true";
 
 function placeholder(id: string, title: string) {
   return SHOW_PLACEHOLDERS ? (<ToolPlaceholder id={id} title={title} />) : (<Navigate to="/outils" replace />);

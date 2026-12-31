@@ -317,7 +317,7 @@ const SeniorsTaxManagementModule: React.FC<SeniorsTaxManagementModuleProps> = ({
               </span>
               <SeniorsAmountDisplay 
                 amount={calculateMonthlyEquivalent(municipalData.totalAmount)}
-                className="text-2xl font-bold text-blue-900"
+                label="Équivalent mensuel"
               />
             </div>
           </div>
@@ -428,7 +428,7 @@ const SeniorsTaxManagementModule: React.FC<SeniorsTaxManagementModuleProps> = ({
               </span>
               <SeniorsAmountDisplay 
                 amount={calculateMonthlyEquivalent(schoolData.totalAmount)}
-                className="text-2xl font-bold text-green-900"
+                label="Équivalent mensuel"
               />
             </div>
           </div>
@@ -450,3 +450,9 @@ const SeniorsTaxManagementModule: React.FC<SeniorsTaxManagementModuleProps> = ({
 };
 
 export default SeniorsTaxManagementModule;
+
+function isDatePassed(iso: string) {
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  return new Date(iso.slice(0,10)+'T00:00:00') < today;
+}

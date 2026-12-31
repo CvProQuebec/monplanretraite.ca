@@ -142,7 +142,7 @@ export const PricingSection: React.FC = () => {
       badge: t[language].recommended
     },
     {
-      ...PLAN_CONFIG.ultimate,
+      ...PLAN_CONFIG.expert,
       id: 'ultimate',
       name: language === 'fr' ? 'Expert' : 'Expert',
       icon: <Crown className="w-6 h-6" />,

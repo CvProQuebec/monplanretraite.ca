@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/features/retirement/hooks/useLanguage';
 import { wizardService } from '@/services/WizardService';
 import { RetirementHelpers } from '@/domain/retirement/RetirementDomainAdapter';
-type WithdrawalSource = 'CELI' | 'NON_ENREGISTRE' | 'REER' | 'RRIF' | 'CRI' | 'LIF' | 'PENSION' | string;
+import type { WithdrawalSource } from '@/services/TaxOptimizationService';
 import NotificationSchedulerService from '@/services/NotificationSchedulerService';
 import { PDFExportService } from '@/services/PDFExportService';
 import SeniorsLoadingSpinner from '@/components/SeniorsLoadingSpinner';

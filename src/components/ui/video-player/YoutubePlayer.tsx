@@ -66,7 +66,7 @@ const YoutubePlayer: React.FC<YoutubePlayerProps> = ({
     e.stopPropagation();
     
     setShowInfo(true);
-    setShowEmbed(false);
+    setShowInfo(false);
     setEmbedError(false);
     
     if (onLoadingChange) onLoadingChange(false);
@@ -90,7 +90,7 @@ const YoutubePlayer: React.FC<YoutubePlayerProps> = ({
   };
 
   const handleBackToThumbnail = () => {
-    setShowEmbed(false);
+    setShowInfo(false);
     setEmbedError(false);
     setShowInfo(false);
   };

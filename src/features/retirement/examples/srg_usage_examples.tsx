@@ -1,3 +1,4 @@
+import { defaultUserData } from '@/features/retirement/types/defaultUserData';
 // src/features/retirement/examples/SRGUsageExamples.tsx
 // Exemples d'utilisation du module SRG - Guide d'implémentation
 // 100 % SÉCURISÉ - AUCUNE TRANSMISSION RÉSEAU
@@ -6,16 +7,17 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { UserData, CalculationsWithSRG } from '../types';
-import { CalculationService } from '../services/CalculationService';
-import { SRGService } from '../services/SRGService';
-import SRGAnalysisSection from '../components/SRGAnalysisSection';
+import type { UserData } from '../types';
+import type { CalculationsWithSRG } from '@/types/srg';
+import { CalculationService } from '@/services/SRGCalculationService';
+import { SRGService } from '@/services/SRGService';
+import { SRGAnalysisSection } from '../components/SRGAnalysisSection';
 
 // ===== EXEMPLE 1: UTILISATION DANS UN COMPOSANT EXISTANT =====
 
 export const RetirementAnalysisWithSRG: React.FC = () => {
   const [userData, setUserData] = useState<UserData>({
-    personal: {
+    personal: { ...defaultUserData.personal,
       prenom1: 'Marie',
       prenom2: 'Pierre',
       naissance1: '1960-05-15', // 64 ans
@@ -27,7 +29,7 @@ export const RetirementAnalysisWithSRG: React.FC = () => {
       anneesResidenceCanada1: 40,
       anneesResidenceCanada2: 45
     },
-    retirement: {
+    retirement: { ...defaultUserData.retirement,
       rrqAgeActuel1: 64,
       rrqMontantActuel1: 600,
       rrqMontant70_1: 850,
@@ -41,7 +43,7 @@ export const RetirementAnalysisWithSRG: React.FC = () => {
       svAgeDebut1: 65,
       svAgeDebut2: 65
     },
-    savings: {
+    savings: { ...defaultUserData.savings,
       reer1: 25000,
       reer2: 30000,
       celi1: 15000,
@@ -55,7 +57,7 @@ export const RetirementAnalysisWithSRG: React.FC = () => {
       residenceValeur: 300000,
       residenceHypotheque: 0
     },
-    cashflow: {
+    cashflow: { ...defaultUserData.cashflow,
       logement: 1200,
       servicesPublics: 200,
       assurances: 150,
@@ -148,9 +150,8 @@ export const RetirementAnalysisWithSRG: React.FC = () => {
       </Card>
 
       {/* Intégration du composant SRG complet */}
-      <SRGAnalysisSection 
-        userData={userData} 
-        onDataChange={(updates) => setUserData({...userData, ...updates})}
+      <SRGAnalysisSection data={userData}
+            onUpdate={(key, updates) => setUserData(prev => ({...prev, [key]: {...prev[key], ...updates}}))}
       />
     </div>
   );
@@ -379,9 +380,8 @@ export const MainRetirementPageWithSRG: React.FC = () => {
               Supplément de Revenu Garanti (SRG)
             </h2>
           </div>
-          <SRGAnalysisSection 
-            userData={userData}
-            onDataChange={(updates) => setUserData({...userData, ...updates})}
+          <SRGAnalysisSection data={userData}
+            onUpdate={(key, updates) => setUserData(prev => ({...prev, [key]: {...prev[key], ...updates}}))}
           />
         </>
       )}
@@ -448,6 +448,7 @@ export const SRGValidationTests: React.FC = () => {
     // Test 1: Personne seule éligible
     try {
       const result1 = SRGService.calculateSRGAnalysis({
+        ...defaultUserData,
         personal: {
           prenom1: 'Test', naissance1: '1955-01-01',
           sexe1: 'F', salaire1: 10000,
@@ -472,6 +473,7 @@ export const SRGValidationTests: React.FC = () => {
     // Test 2: Couple avec revenus moyens
     try {
       const result2 = SRGService.calculateSRGAnalysis({
+        ...defaultUserData,
         personal: {
           prenom1: 'Test1', naissance1: '1955-01-01',
           prenom2: 'Test2', naissance2: '1957-01-01',

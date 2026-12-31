@@ -1,7 +1,8 @@
-// Extension à ajouter dans src/features/retirement/services/CalculationService.ts
-// Intégration du module SRG dans le CalculationService existant
-
-import { SRGService, CombinedSRGAnalysis } from './SRGService';
+import type { UserData, Calculations as BaseResult } from '@/features/retirement/types';
+import type { CalculationsWithSRG, SRGCalculations, SRGPersonResult, SRGCombinedResult, SRGOptimizationResult, SRGScenarioResult } from '@/types/srg';
+import { CalculationService as Base } from '@/features/retirement/services/CalculationService';
+type Calculations = BaseResult & { notes?: string[]; rrq?: number; oasAmount?: number };
+import { SRGService, CombinedSRGAnalysis, SRGOptimization, SRGScenario } from './SRGService';
 
 // ===== AJOUTS À LA CLASSE CALCULATIONSERVICE =====
 
@@ -95,7 +96,7 @@ export class CalculationService {
       };
     }
 
-    const age1 = this.calculateAge(userData.personal.naissance1);
+    const age1 = Base.calculateAge(userData.personal.naissance1);
     const income1 = userData.personal?.salaire1 || 0;
     const hasSpouse = !!(userData.personal?.prenom2 && userData.personal?.naissance2);
     
@@ -255,7 +256,7 @@ export class CalculationService {
     return 'CONJOINT_AVEC_SV'; // Simplification pour l'exemple
   }
 
-  private static convertOptimizations(optimizations: any[], personName: string): SRGOptimizationResult[] {
+  private static convertOptimizations(optimizations: SRGOptimization[], personName: string): SRGOptimizationResult[] {
     return optimizations.map(opt => ({
       type: opt.type,
       titre: `${personName}: ${opt.description}`,
@@ -263,17 +264,21 @@ export class CalculationService {
       impactEstime: opt.impactPotentiel,
       difficulte: opt.difficulte,
       delaiImplementation: this.getDifficultyDelay(opt.difficulte),
+      actions: opt.actions,
       etapes: opt.actions,
       risques: []
     }));
   }
 
-  private static convertScenarios(scenarios: any[], personName: string): SRGScenarioResult[] {
+  private static convertScenarios(scenarios: SRGScenario[], personName: string): SRGScenarioResult[] {
     return scenarios.map(scenario => ({
       nom: `${personName}: ${scenario.nom}`,
       description: `Scénario d'optimisation pour ${personName}`,
       revenuCible: scenario.revenuCible,
       srgEstime: scenario.srgEstime,
+      gainPotentiel: scenario.gainPotentiel,
+      actionsRecommandees: [],
+      impactSurAutresPrestations: [],
       gainNet: scenario.gainPotentiel,
       faisabilite: scenario.faisabilite,
       actionsRequises: [`Ajuster revenus à ${scenario.revenuCible}$`],
@@ -302,9 +307,9 @@ export class CalculationService {
   /**
    * NOUVEAU: Intégration dans les actions recommandées existantes
    */
-  private static generateRecommendedActionsWithSRG(userData: UserData): RecommendedActions {
+  private static generateRecommendedActionsWithSRG(userData: UserData) {
     // Récupérer les actions existantes
-    const baseActions = this.generateRecommendedActions(userData);
+    const baseActions = Base.generateRecommendedActions(userData);
     
     // Évaluer priorité SRG
     const srgEvaluation = this.evaluateSRGPriority(userData);
@@ -343,7 +348,7 @@ export class CalculationService {
   static calculateAll(userData: UserData): Calculations {
     try {
       // ... calculs existants conservés ...
-      const existingCalculations = super.calculateAll ? super.calculateAll(userData) : this.calculateAllExisting(userData);
+      const existingCalculations: Calculations = Base.calculateAll(userData);
       
       // Ajouter évaluation SRG rapide dans les actions recommandées
       const srgEvaluation = this.evaluateSRGPriority(userData);
@@ -368,42 +373,11 @@ export class CalculationService {
     } catch (error) {
       console.error('Erreur dans calculateAll avec SRG:', error);
       // Fallback vers calculs de base sans SRG
-      return this.calculateAllExisting(userData);
+      return Base.calculateAll(userData);
     }
   }
 
-  /**
-   * HELPER: Calculs existants (sauvegarde)
-   */
-  private static calculateAllExisting(userData: UserData): Calculations {
-    // Implémentation des calculs de base existants
-    // Cette méthode devrait contenir la logique actuelle de calculateAll
-    return {
-      netWorth: this.calculateNetWorth(userData),
-      monthlyIncome: this.calculateMonthlyIncome(userData),
-      // ... autres calculs existants
-    };
-  }
 }
-
-// ===== TYPES D'EXTENSION POUR L'INTÉGRATION =====
-
-// Extension de l'interface Calculations existante
-declare module '../types' {
-  interface Calculations {
-    // Ajout optionnel des données SRG
-    srgQuickEval?: {
-      priority: string;
-      potentialMonthly: number;
-      reason: string;
-    };
-    
-    // Notes enrichies
-    notes?: string[];
-  }
-}
-
-// ===== EXPORT DES NOUVELLES MÉTHODES =====
 
 export const SRGIntegrationMethods = {
   calculateAllWithSRG: CalculationService.calculateAllWithSRG,

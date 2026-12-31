@@ -229,7 +229,7 @@ export const CPPCalculator: React.FC<CPPCalculatorProps> = ({ className }) => {
       personal: {
         ...prev.personal,
         gainsAnnuels: prev.personal.gainsAnnuels.filter((_, i) => i !== index),
-        anneesCotisation: Math.max(0, prev.personal.anneesCotribution - 1)
+        anneesCotisation: Math.max(0, prev.personal.anneesCotisation - 1)
       }
     }));
   };

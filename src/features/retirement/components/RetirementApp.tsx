@@ -98,7 +98,7 @@ export const RetirementApp: React.FC<{
         return <PersonalDataSection data={userData} onUpdate={updateUserData} />;
       case 'retirement':
         console.log('🔍 Rendu: RetirementSection');
-        return <RetirementSection data={userData} onUpdate={updateUserData} />;
+        return <RetirementSection />;
       case 'savings':
         console.log('🔍 Rendu: SavingsSection');
         return <SavingsSection data={userData} onUpdate={updateUserData} />;

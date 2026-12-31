@@ -312,7 +312,7 @@ export class SRGService {
           'Considérer report de revenus importants'
         ],
         impact: 'Peut créer éligibilité SRG dans le futur',
-        priorité: 'moyenne',
+        priorite: 'moyenne',
         delaiMiseEnOeuvre: 'Révision annuelle'
       });
     }

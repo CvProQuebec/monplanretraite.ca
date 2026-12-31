@@ -1,3 +1,13 @@
+  const targets: PerformanceTargets = {
+    maxChunkSize: 500,
+    totalBundleSize: 2000,
+    initialLoad: 3000,
+    pageTransition: 1000,
+    calculationTime: 2000,
+    timeToInteractive: 4000,
+    firstContentfulPaint: 2000,
+    cumulativeLayoutShift: 0.1
+  };
 import { describe, test, expect, beforeAll, afterAll } from '@jest/globals';
 
 // Mock des services pour les tests
@@ -22,16 +32,7 @@ interface PerformanceTargets {
 }
 
 describe('Performance Optimization Seniors', () => {
-  const targets: PerformanceTargets = {
-    maxChunkSize: 500,
-    totalBundleSize: 2000,
-    initialLoad: 3000,
-    pageTransition: 1000,
-    calculationTime: 2000,
-    timeToInteractive: 4000,
-    firstContentfulPaint: 2000,
-    cumulativeLayoutShift: 0.1
-  };
+
 
   beforeAll(() => {
     // Setup performance monitoring

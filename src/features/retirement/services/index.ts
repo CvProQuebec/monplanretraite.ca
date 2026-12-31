@@ -32,7 +32,9 @@ export type {
   WithdrawalStrategy,
   WithdrawalPhase,
   FondsSolidariteAnalysis,
-  FondsProjection,
+  FondsProjection
+} from './TaxParametersService2025';
+export type {
   ExpenseCategory,
   MonthlyExpenses,
   AccountSeparationStrategy,
@@ -41,7 +43,7 @@ export type {
   EstateStrategy,
   EstateAnalysis,
   RetirementBudgetAnalysis
-} from './TaxParametersService2025';
+} from './RetirementBudgetService';
 
 // Types des nouveaux services
 export type {

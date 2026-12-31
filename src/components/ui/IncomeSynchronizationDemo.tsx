@@ -1,3 +1,4 @@
+import { defaultUserData } from '@/features/retirement/types/defaultUserData';
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -26,9 +27,9 @@ const IncomeSynchronizationDemo: React.FC<IncomeSynchronizationDemoProps> = ({ i
       secteurActivite1: 'technologie',
       secteurActivite2: 'sante'
     },
-    retirement: {},
-    savings: {},
-    cashflow: {}
+    retirement: {...defaultUserData.retirement},
+    savings: {...defaultUserData.savings},
+    cashflow: {...defaultUserData.cashflow}
   });
 
   const [synchronizedData, setSynchronizedData] = useState<any>(null);

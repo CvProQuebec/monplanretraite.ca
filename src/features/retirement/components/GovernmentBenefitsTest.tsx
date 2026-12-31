@@ -1,3 +1,4 @@
+import { defaultUserData } from '@/features/retirement/types/defaultUserData';
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -32,7 +33,7 @@ export default function GovernmentBenefitsTest() {
       console.log('🧪 Test 1: SRG Service');
       try {
         const testData = {
-          personal: {
+          personal: { ...defaultUserData.personal,
             naissance1: '1955-01-01',
             naissance2: '1957-01-01',
             salaire1: 20000,
@@ -90,13 +91,15 @@ export default function GovernmentBenefitsTest() {
       console.log('🧪 Test 3: Calculation Service intégré');
       try {
         const testUserData = {
+          ...defaultUserData,
           personal: {
+            ...defaultUserData.personal,
             naissance1: '1955-01-01',
             naissance2: '1957-01-01',
             salaire1: 20000,
             salaire2: 15000
           },
-          retirement: {
+          retirement: { ...defaultUserData.retirement,
             rrqAgeActuel1: 65,
             rrqMontantActuel1: 1200,
             rrqMontant70_1: 1200,

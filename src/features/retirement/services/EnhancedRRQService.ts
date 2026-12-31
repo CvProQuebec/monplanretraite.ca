@@ -1,7 +1,12 @@
 // ===== ENHANCED RRQ SERVICE 2025 =====
 // Service RRQ amélioré avec paramètres 2025 et analyses avancées
 
-import { RRQAnalysis } from '../types/cpp';
+interface RRQAnalysis {
+  montantMensuel: number;
+  montantAnnuel: number;
+  ageDebut: number;
+  valeurActuelle: number;
+}
 
 export interface RRQParameters2025 {
   // Paramètres officiels 2025
@@ -72,27 +77,27 @@ export interface RRQRiskAnalysis {
 }
 
 // Types utilitaires
-interface CriticalFactor {
+export interface CriticalFactor {
   nom: string;
   impactParAnnee?: number;
   impactParPourcent?: number;
   sensibilite: 'FAIBLE' | 'MOYENNE' | 'HAUTE';
 }
 
-interface ActionItem {
+export interface ActionItem {
   priorite: 'HAUTE' | 'MOYENNE' | 'FAIBLE';
   action: string;
   delai: string;
   impact: string;
 }
 
-interface TimelineStep {
+export interface TimelineStep {
   age: number;
   action: string;
   rationale: string;
 }
 
-interface RiskMitigationStrategy {
+export interface RiskMitigationStrategy {
   risque: string;
   strategie: string;
   impact: string;

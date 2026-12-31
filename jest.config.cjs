@@ -5,7 +5,7 @@ module.exports = {
   roots: ['<rootDir>/src'],
   testMatch: ['**/?(*.)+(test).[tj]s?(x)'],
   testPathIgnorePatterns: [
-    '/node_modules/',
+    '/node_modules/(?!@noble/ciphers/)',
     '<rootDir>/src/tests/seniors-comparison.test.ts',
     '<rootDir>/src/tests/performance-seniors.test.ts',
     '<rootDir>/src/lib/secureStorage.test.ts',
@@ -13,19 +13,21 @@ module.exports = {
   ],
   extensionsToTreatAsEsm: ['.ts', '.tsx'],
   moduleNameMapper: {
+    '\\.css$': '<rootDir>/scripts/jest-style.cjs',
     // Support absolute imports like "@/utils/..."
     '^@/(.*)$': '<rootDir>/src/$1',
     // Fix ESM path resolution in Jest when TS emits ".js" extensions
     '^(\\.{1,2}/.*)\\.js$': '$1'
   },
   transform: {
+    '^.+\\.js$': '<rootDir>/scripts/jest-esm.cjs',
     '^.+\\.(ts|tsx)$': [
       'ts-jest',
       {
         useESM: true,
         // Use a TS config compatible with TSX + React for tests
         tsconfig: {
-          jsx: 'react-jsx',
+          jsx: 'react-jsx', resolveJsonModule: true,
           esModuleInterop: true,
           allowSyntheticDefaultImports: true,
           module: 'ESNext',
@@ -37,7 +39,7 @@ module.exports = {
   },
   transformIgnorePatterns: [
     // Allow transforming ESM in node_modules if needed; keep minimal for now
-    '/node_modules/'
+    '/node_modules/(?!@noble/ciphers/)'
   ],
   clearMocks: true,
   verbose: false

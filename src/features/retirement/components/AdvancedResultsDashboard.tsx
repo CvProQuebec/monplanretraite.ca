@@ -426,7 +426,7 @@ const ProjectionsTab: React.FC<any> = ({ chartData, monteCarloResults }) => {
               />
               <Tooltip 
                 labelFormatter={(age) => `Âge: ${age} ans`}
-                formatter={(value, name) => [formatCurrency(value), name]}
+                formatter={(value, name) => [formatCurrency(Number(value)), name]}
               />
               <Line 
                 type="monotone" 
@@ -469,7 +469,7 @@ const ProjectionsTab: React.FC<any> = ({ chartData, monteCarloResults }) => {
               <YAxis tickFormatter={(value) => formatCurrency(value, true)} />
               <Tooltip 
                 labelFormatter={(age) => `Âge: ${age} ans`}
-                formatter={(value) => [formatCurrency(value), 'Retrait annuel']}
+                formatter={(value) => [formatCurrency(Number(value)), 'Retrait annuel']}
               />
               <Bar dataKey="withdrawal" fill="#8884d8" />
             </BarChart>

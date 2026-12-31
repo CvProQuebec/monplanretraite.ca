@@ -16,8 +16,8 @@ const ExecutiveSummaryReport: React.FC<ExecutiveSummaryReportProps> = ({
   includeLegalWarnings = true,
   language = 'fr'
 }) => {
-  const { isEnglish } = useLanguage();
-  const { data: retirementData } = useRetirementData();
+  const isEnglish = useLanguage().language === 'en';
+  const { userData: retirementData } = useRetirementData();
   
   const tr = {
     title: isEnglish ? 'Executive Summary Report' : 'Rapport de résumé exécutif',

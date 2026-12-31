@@ -174,13 +174,13 @@ export interface SRGCombinedResult {
 }
 
 export interface SRGOptimizationResult {
-  type: 'REDUCTION_REVENU' | 'FRACTIONNEMENT' | 'TIMING' | 'INVESTISSEMENT';
+  type: 'REDUCTION_REVENU' | 'FRACTIONNEMENT' | 'TIMING' | 'INVESTISSEMENT' | 'CHANGEMENT_STATUT' | 'TIMING_DEMANDE' | 'FRACTIONNEMENT_REVENU';
   titre: string;
   description: string;
   impactEstime: number;
   difficulte: 'FACILE' | 'MOYENNE' | 'DIFFICILE';
   actions: string[];
-  priorite: 'HAUTE' | 'MOYENNE' | 'FAIBLE';
+  priorite?: 'HAUTE' | 'MOYENNE' | 'FAIBLE';
 }
 
 export interface SRGScenarioResult {
