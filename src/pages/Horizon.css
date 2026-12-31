@@ -1,0 +1,116 @@
+
+.lac *{box-sizing:border-box}
+.lac{margin:0;background:#f7f7f2;color:#112f54;font:18px/1.5 "Segoe UI",Arial,sans-serif}
+.lac a,.lac button{font:inherit;cursor:pointer;text-decoration:none;color:inherit}
+.lac a:hover{text-decoration:underline;text-underline-offset:5px}
+.lac button{border:0;background:none}
+.lac a:focus-visible,.lac button:focus-visible,.lac input:focus-visible{outline:4px solid #d99110;outline-offset:4px}
+.lac nav,.lac nav div,.lac .actions,.lac .bar,.lac .label{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.lac nav{padding:15px 6%;background:#fff;justify-content:space-between;font-size:17px;font-weight:600}
+.lac nav img{width:164px;display:block}
+.lac nav button{font-weight:700}
+.lac nav .menu{display:none}
+.lac .pill,.lac .go{display:inline-flex;align-items:center;gap:14px;border-radius:40px;padding:13px 22px;background:#12365e;color:#fff;font-weight:650;line-height:1.3;justify-content:center;text-align:center}
+.lac .go{background:#f6c66a;color:#102a4d}
+.lac .pill:hover,.lac .go:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 6px 16px #0002}
+.lac svg{width:24px;height:24px;flex:none;vertical-align:middle}
+.lac .hero{position:relative;isolation:isolate;overflow:hidden;color:white;background:#092143;display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:4%;padding:clamp(54px,6vw,102px) 7% clamp(80px,8vw,130px)}
+.lac .hero img,.lac .hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.lac .hero img{object-position:60% 54%}
+.lac .hero:after{content:"";z-index:-1;background:linear-gradient(90deg,#071d3b 1%,#092449f2 28%,#0b2547ac 49%,#112b4712 76%)}
+.lac.move .hero img{animation:lakeZoom 16s ease-out both}
+.lac.move .intro{animation:lakeEnter .7s ease-out both}
+@keyframes lakeZoom{from{transform:scale(1.045)}
+}
+@keyframes lakeEnter{from{opacity:.15;transform:translateY(12px)}
+}
+.lac h1,.lac h2,.lac h3,.lac p{margin:0;text-wrap:balance}
+.lac h1,.lac h2{font:normal clamp(44px,4.1vw,80px)/1.06 Georgia,serif;letter-spacing:-.035em}
+.lac h1 i{color:#ffda8b}
+.lac h2{font-size:clamp(34px,3.2vw,56px)}
+.lac .label{font-size:16px;line-height:1.3;letter-spacing:.09em;text-transform:uppercase;font-weight:650;color:#ffda8b;margin-bottom:21px;gap:12px}
+.lac .label:before{content:'';height:2px;width:37px;background:currentColor}
+.lac .intro p{font-size:clamp(18px,1.45vw,22px);margin:22px 0 30px;max-width:550px}
+.lac .actions{gap:18px}
+.lac .actions>a+a{text-decoration:underline;text-underline-offset:6px;font-weight:600}
+.lac .paths{display:grid;grid-template-columns:repeat(3,1fr);background:white;border-radius:20px;position:relative;margin:-46px 6% 0;box-shadow:0 15px 42px #102f5112;padding:24px 0}
+.lac .path{display:flex;gap:16px;align-items:center;padding:10px 7%;font-size:17px}
+.lac .path+.path{border-left:1px solid #dae2e6}
+.lac .path:hover{background:#f5f9f8;text-decoration:none}
+.lac .path strong{font-size:21px;display:block;line-height:1.2;margin-bottom:6px}
+.lac .icon{background:#e1f2ed;color:#19675d;border-radius:50%;padding:14px;display:flex}
+.lac .path:nth-child(2) .icon{background:#fff0cd;color:#845b16}
+.lac .path:nth-child(3) .icon{background:#e6effb;color:#214f85}
+.lac .path>svg{margin-left:auto}
+.lac .area{margin:70px 7%;display:grid;grid-template-columns:1fr 1.05fr;gap:7%;align-items:center}
+.lac .area .label{color:#226c63}
+.lac .area p,.lac .kit p{margin:18px 0 24px}
+.lac .calc{background:white;color:#102f53;border-radius:22px;box-shadow:0 12px 42px #0e365515;padding:clamp(20px,3vw,42px);min-width:0}
+.lac .calc h3{font-size:23px}
+.lac .bar{margin-top:20px;justify-content:space-between;gap:6px}
+.lac .bar b{font-variant-numeric:tabular-nums}
+.lac input{width:100%;margin:5px 0;accent-color:#176b65;height:28px;cursor:pointer}
+.lac .result{background:#e4f4ee;color:#14594d;padding:15px 20px;border-radius:14px;margin:16px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.lac .result b{font:600 31px Georgia;white-space:nowrap}
+.lac .negative{color:#853620;background:#fff0e5}
+.lac small{font-size:16px;display:block;line-height:1.4}
+.lac .kit{margin:50px 6%;background:#132f54;color:white;border-radius:22px;padding:5%;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.lac .kit div{max-width:680px}
+.lac .kit p{margin-bottom:0}
+
+@media(max-width:1050px){.lac nav div{gap:14px}
+.lac .path{padding:12px;gap:9px}
+.lac .path>svg{display:none}
+.lac .icon{padding:10px}
+.lac .paths{margin-inline:3%}
+.lac .hero{padding-inline:5%}
+.lac .area{gap:4%;margin-inline:5%}
+}
+
+@media(max-width:900px){.lac nav .menu{display:block}
+.lac nav div{display:none}
+.lac nav.open div{display:flex;width:100%;justify-content:center}
+.lac nav img{width:142px}
+.lac .hero,.lac .area{grid-template-columns:1fr;gap:28px}
+.lac .hero{padding:45px 6% 75px}
+.lac .intro{max-width:580px}
+.lac .hero:after{background:linear-gradient(90deg,#091d39f7,#0b284acc 65%,#0b284a77)}
+.lac .paths{grid-template-columns:1fr;padding:6px 12px;margin-inline:5%}
+.lac .path+.path{border-left:none;border-top:1px solid #dae2e6}
+.lac .path>svg{display:block}
+.lac .path{gap:16px;padding:17px 8px}
+.lac .path strong{font-size:19px}
+.lac .area{margin:44px 6%}
+.lac.a .hero img{position:relative;inset:auto;width:114%;height:clamp(200px,53vw,325px);margin:-45px -7% 0;grid-row:1;border-radius:0;object-position:80% 47%}
+.lac.a .hero:after{display:none}
+.lac .hero h1{font-size:clamp(36px,7vw,52px)}
+.lac .actions{gap:20px}
+.lac .label{font-size:16px;letter-spacing:.05em}
+.lac .kit{padding:28px 22px}
+.lac .result b{font-size:26px}
+.lac nav{gap:8px}
+.lac nav button{padding:9px 4px}
+.lac .calc{padding:18px}
+.lac .bar{font-size:17px}
+}
+
+@media(prefers-reduced-motion:reduce){.lac *{animation:none!important;scroll-behavior:auto!important}
+}
+
+
+.lac h1, .lac h2, .lac h3, .lac p {color:inherit}
+.lac h3,.lac strong,.lac b{font-weight:700}
+.lac .bar{color:inherit;font-size:18px}
+.lac .kit h2{font-size:clamp(24px,6.4vw,42px)}
+.lac #budget{scroll-margin-top:30px}
+.lac .calc input{padding:0; background:transparent; border:none; appearance:auto}
+.lac .extras{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;padding:0 6% 40px;text-decoration:underline;text-underline-offset:4px}
+.lac .hero img{height:100%;max-width:none}
+.lac .kit .go{color:#102a4d}
+.lac .result{gap:5px}
+.lac .label{width:auto}
+.lac .path{min-width:0}
+.lac .path span{overflow-wrap:anywhere}
+.lac nav .menu{width:auto}
+@media(max-width:900px){.lac.a .hero img{height:clamp(200px,53vw,325px)}.lac nav div{order:3}}
+@media(max-width:370px){.lac nav img{width:110px}.lac .hero h1{font-size:33px}}

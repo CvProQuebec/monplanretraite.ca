@@ -20,7 +20,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
   const isEnglish = toolRoute(path)?.english ?? (
     ['/kit', '/expenses', '/my-income', '/my-retirement', '/start-here', '/tools', '/my-dossier', '/my-budget', '/home', '/en'].includes(path) || path.startsWith('/en/') ||
-    (!['/', '/tarifs', '/trousse', '/depenses', '/mes-revenus', '/ma-retraite', '/commencer', '/accueil', '/blog', '/fr', '/outils', '/mon-dossier', '/budget', '/mon-budget'].includes(path) &&
+    (!['/', '/accueil', '/fr', '/tarifs', '/trousse', '/depenses', '/mes-revenus', '/ma-retraite', '/commencer', '/accueil', '/blog', '/fr', '/outils', '/mon-dossier', '/budget', '/mon-budget'].includes(path) &&
       !path.startsWith('/fr/') && language === 'en')
   );
 
@@ -30,12 +30,13 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   }, []);
   
 
+  const lakeHome = ['/', '/en', '/fr', '/accueil', '/home'].includes(path);
   const compactForm = ['/expenses','/depenses','/mes-revenus','/my-income','/my-retirement','/ma-retraite'].includes(path);
   useEffect(() => {
     document.documentElement.lang = isEnglish ? 'en' : 'fr';
   }, [isEnglish, path]);
   return (
-    <div className="seniors-mode high-contrast min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 font-sans">
+    <div className={lakeHome ? "min-h-screen" : "seniors-mode high-contrast min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 font-sans"}>
       <style>{`
         @media screen {
           .mpr-form-page :is(div, section, form, fieldset, label, h1, input, select, button) {
@@ -69,7 +70,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         }
       `}</style>
       {/* Header adaptatif - ancienne navigation + 4 blocs seniors uniquement sur accueil */}
-      <AdaptiveHeader isEnglish={isEnglish} />
+      {!lakeHome && <AdaptiveHeader isEnglish={isEnglish} />}
       
       <main className={compactForm ? "mpr-form-page" : undefined}>{children}</main>
       <Footer isEnglish={isEnglish} />
