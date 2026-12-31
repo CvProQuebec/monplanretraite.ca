@@ -58,7 +58,7 @@ export function ToolCard({ tool, english }: { tool: ToolItem; english?: boolean 
         {locked ? (
           <a
             className="senior-btn senior-btn-primary"
-            href={isEnglish ? '/my-budget#plans' : '/mon-budget#plans'}
+            href={isEnglish ? '/en/pricing' : '/tarifs'}
             aria-label={actionLabel}
           >
             {isEnglish ? 'View plans' : 'Voir les forfaits'}
