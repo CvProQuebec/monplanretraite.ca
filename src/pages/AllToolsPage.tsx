@@ -129,6 +129,7 @@ const situations = [
 
 export default function AllToolsPage() {
   const location = useLocation();
+  const [group, setGroup] = React.useState("");
   const isEnglish = location.pathname.startsWith('/en') || location.pathname.replace(/\/+$/, '') === '/tools';
 
   const uniqueTools = useMemo(
@@ -147,10 +148,12 @@ export default function AllToolsPage() {
       return;
     }
 
-    const target = document.getElementById(location.hash.replace('#', ''));
-    if (target) {
-      setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-    }
+    const id = location.hash.slice(1);
+    if (sections.some(section => section.id === id)) setGroup("");
+    const timer = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    }, 50);
+    return () => window.clearTimeout(timer);
   }, [location.hash]);
 
   return (
@@ -173,41 +176,6 @@ export default function AllToolsPage() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-14">
-        <section
-          className="rounded-3xl p-6 md:p-10"
-          style={{
-            background:
-              'radial-gradient(circle at top left, rgba(76,110,245,0.12), transparent 36%), linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
-            border: '1px solid var(--mpr-border)',
-            boxShadow: '0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.05)',
-          }}
-        >
-          <div className="max-w-3xl">
-            <div
-              className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-base font-semibold"
-              style={{ background: '#e3f2fd', color: 'var(--mpr-h2)' }}
-            >
-              <Calculator className="h-5 w-5" />
-              <span>{isEnglish ? 'Retirement tools by need' : 'Outils retraite par besoin'}</span>
-            </div>
-            <h1 className="mt-5 mb-4">
-              {isEnglish
-                ? 'Find the right retirement calculator without getting lost'
-                : 'Trouvez le bon calculateur retraite sans vous perdre'}
-            </h1>
-            <p className="text-[18px] leading-8 text-[color:var(--mpr-text)]">
-              {isEnglish
-                ? 'We grouped the tools by real questions: where to start, retirement income, taxes, withdrawals and special situations.'
-                : 'Nous avons regroupé les outils selon de vraies questions: par où commencer, revenus de retraite, impôts, retraits et situations particulières.'}
-            </p>
-            <p className="mt-4 text-[16px] leading-7 text-[color:var(--mpr-text-muted)]">
-              {isEnglish
-                ? 'Each section points you to the next useful step, so you can move from question to action.'
-                : 'Chaque section vous montre aussi la prochaine étape utile, pour passer de votre question à une action concrète.'}
-            </p>
-          </div>
-        </section>
-
         <section className="mt-8 grid gap-4 md:grid-cols-3">
           {quickActions.map((action) => {
             const Icon = action.icon;
@@ -286,7 +254,11 @@ export default function AllToolsPage() {
         </section>
 
         <div className="mt-12 space-y-10">
-          {sections.map((section) => {
+          <div className="lake-filters" id="catalog">
+            <button aria-pressed={!group} onClick={()=>setGroup("")}>{isEnglish?'All tools':'Tous les outils'}</button>
+            {sections.map(s=><button key={s.id} aria-pressed={group===s.id} onClick={()=>setGroup(s.id)}>{isEnglish?s.titleEn:s.titleFr}</button>)}
+          </div>
+          {sections.filter(s=>!group || group===s.id).map((section) => {
             const tools = section.toolIds
               .map((toolId) => toolsById.get(toolId))
               .filter(Boolean);

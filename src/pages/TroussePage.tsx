@@ -235,68 +235,6 @@ export default function TroussePage() {
     <div className="mpr-editorial mpr-kit" style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", color: '#1a365d' }}>
 
       {/* ════════════════════════════════════════════════════
-          SECTION 1 — HERO (impact émotionnel)
-      ════════════════════════════════════════════════════ */}
-      <section
-        style={{
-          background: 'linear-gradient(135deg, #0f172a 0%, #1a2f5a 50%, #1e3a8a 100%)',
-          padding: '96px 24px 80px',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        {/* Background radial glows */}
-        <div style={{
-          position: 'absolute', top: '20%', right: '10%',
-          width: '480px', height: '480px', borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(76,110,245,0.12) 0%, transparent 70%)',
-          pointerEvents: 'none',
-        }} />
-        <div style={{
-          position: 'absolute', bottom: '10%', left: '5%',
-          width: '360px', height: '360px', borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(217,119,6,0.08) 0%, transparent 70%)',
-          pointerEvents: 'none',
-        }} />
-
-        <div style={{ ...containerStyle, textAlign: 'center', position: 'relative' }}>
-          <motion.p initial="hidden" animate="visible" variants={fadeUp} style={sectionLabelStyle}>
-            {isFr ? 'Protection familiale et successorale' : 'Family & estate protection'}
-          </motion.p>
-
-          <motion.h1
-            initial="hidden" animate="visible" custom={1} variants={fadeUp}
-            style={{
-              fontSize: 'clamp(28px, 4.5vw, 48px)', fontWeight: 800,
-              color: '#ffffff', lineHeight: 1.2, letterSpacing: '0.3px',
-              margin: '0 auto 24px', maxWidth: '800px',
-            }}
-          >
-            {isFr
-              ? <><span className="mpr-phrase">Si quelque chose</span>{' '}<span className="mpr-phrase">vous arrivait demain…</span><span className="mpr-phrase" style={{ color: '#fbbf24' }}>votre famille saurait quoi&nbsp;faire&nbsp;?</span></>
-              : <>If something happened to you tomorrow…<br /><span style={{ color: '#fbbf24' }}>would your family know what to do?</span></>
-            }
-          </motion.h1>
-
-          <motion.p
-            initial="hidden" animate="visible" custom={2} variants={fadeUp}
-            style={{
-              fontSize: '19px', color: 'rgba(255,255,255,0.72)',
-              lineHeight: 1.7, maxWidth: '640px', margin: '0 auto',
-            }}
-          >
-            {isFr
-              ? <>Rassemblez vos documents importants et indiquez à vos proches où les trouver.</>
-              : <>Organize your important documents and let your family know where to find them.</>
-            }
-          </motion.p>
-          <a href="#guide" style={{display:'inline-block',marginTop:24,background:'#fbbf24',color:'#142d50',fontWeight:700,fontSize:18,padding:'14px 20px',borderRadius:10}}>
-            {isFr ? 'J’ai reçu la trousse · Par où commencer ?' : 'I have the kit · Where do I start?'}
-          </a>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════════════════
           SECTION 2 — Guide
       ════════════════════════════════════════════════════ */}
       <section id="guide" tabIndex={-1} style={{ scrollMarginTop:120, backgroundColor: '#1a365d', padding: '80px 24px' }}>

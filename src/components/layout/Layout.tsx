@@ -1,3 +1,4 @@
+import { LakeNav, LakeHero, horizonPaths } from '../../pages/LakePages';
 import { toolRoute } from '@/config/planAccess';
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -30,13 +31,14 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   }, []);
   
 
+  const v7 = horizonPaths.indexOf(path);
   const lakeHome = ['/', '/en', '/fr', '/accueil', '/home'].includes(path);
   const compactForm = ['/expenses','/depenses','/mes-revenus','/my-income','/my-retirement','/ma-retraite'].includes(path);
   useEffect(() => {
     document.documentElement.lang = isEnglish ? 'en' : 'fr';
   }, [isEnglish, path]);
   return (
-    <div className={lakeHome ? "min-h-screen" : "seniors-mode high-contrast min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 font-sans"}>
+    <div className={lakeHome || v7 >= 0 ? "min-h-screen" : "seniors-mode high-contrast min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 font-sans"}>
       <style>{`
         @media screen {
           .mpr-form-page :is(div, section, form, fieldset, label, h1, input, select, button) {
@@ -70,9 +72,10 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         }
       `}</style>
       {/* Header adaptatif - ancienne navigation + 4 blocs seniors uniquement sur accueil */}
-      {!lakeHome && <AdaptiveHeader isEnglish={isEnglish} />}
+      {!lakeHome && v7 < 0 && <AdaptiveHeader isEnglish={isEnglish} />}
       
-      <main className={compactForm ? "mpr-form-page" : undefined}>{children}</main>
+      {v7 >= 0 && <LakeNav key={path} index={v7} />}
+      <main className={v7 >= 0 ? "horizon-pages" : compactForm ? "mpr-form-page" : undefined}>{v7 >= 0 && <LakeHero index={v7} />}{children}</main>
       <Footer isEnglish={isEnglish} />
     </div>
   );

@@ -121,44 +121,9 @@ const StartHerePage: React.FC = () => {
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-14">
-        <section
-          className="rounded-3xl p-6 md:p-10"
-          style={{
-            background:
-              'radial-gradient(circle at top left, rgba(76,110,245,0.12), transparent 36%), linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
-            border: '1px solid var(--mpr-border)',
-            boxShadow: '0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.05)',
-          }}
-        >
-          <div className="max-w-3xl">
-            <div
-              className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-base font-semibold"
-              style={{ background: '#e3f2fd', color: 'var(--mpr-h2)' }}
-            >
-              <Compass className="h-5 w-5" />
-              <span>{isEnglish ? 'Start here' : 'Commencer ici'}</span>
-            </div>
-            <h1 className="mt-5 mb-4">
-              {isEnglish
-                ? 'Where to start if retirement planning feels overwhelming'
-                : 'Par où commencer si la planification de la retraite vous semble compliquée'}
-            </h1>
-            <p className="text-[18px] leading-8 text-[color:var(--mpr-text)] max-w-2xl">
-              {isEnglish
-                ? 'We guide you step by step so you can understand your situation, choose the right retirement tools, and build a clear dossier for your planner.'
-                : 'Nous vous guidons étape par étape pour comprendre votre situation, choisir les bons outils retraite et bâtir un dossier clair pour votre planificateur.'}
-            </p>
-            <p className="mt-4 text-[16px] leading-7 text-[color:var(--mpr-text-muted)] max-w-2xl">
-              {isEnglish
-                ? 'Start with one small step. You do not need to understand everything before beginning.'
-                : 'Commencez par une petite étape. Vous n’avez pas besoin de tout comprendre avant de commencer.'}
-            </p>
-          </div>
-        </section>
-
         <section className="mt-10">
           <h2 className="mb-4">{isEnglish ? 'Your 3-step retirement path' : 'Votre parcours retraite en 3 étapes'}</h2>
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="lake-steps grid gap-5 md:grid-cols-3">
             {steps.map((step) => {
               const Icon = step.icon;
               return (
