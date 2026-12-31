@@ -3,7 +3,7 @@
 
 import { UserData, Calculations, RRQOptimizationResult } from '../types';
 import { EnhancedRRQService } from './EnhancedRRQService';
-import { OASGISService } from './OASGISService';
+import { householdOAS } from './OASMonthly';
 import { EmploymentStatusService } from './EmploymentStatusService';
 import { EmploymentStatusData, EmploymentImpactAnalysis } from '../types/employment-status';
 import { AdvancedMonteCarloService, MonteCarloResult } from './AdvancedMonteCarloService';
@@ -355,57 +355,12 @@ export class CalculationService {
    * NOUVEAU: Projection SV/SRG intégrée
    */
   private static calculateOASGISProjection(userData: UserData): any {
-    const person1OAS = this.calculatePersonOASGIS(userData, 1);
-    const person2OAS = this.calculatePersonOASGIS(userData, 2);
-
+    const sv = householdOAS(userData);
     return {
-      person1: person1OAS,
-      person2: person2OAS,
-      householdTotal: {
-        monthlyOAS: (person1OAS?.securiteVieillesse.montantMensuel || 0) + 
-                   (person2OAS?.securiteVieillesse.montantMensuel || 0),
-        monthlyGIS: (person1OAS?.supplementRevenuGaranti.montantMensuel || 0) + 
-                   (person2OAS?.supplementRevenuGaranti.montantMensuel || 0),
-        optimizationOpportunities: this.identifyOASGISOptimizations(person1OAS, person2OAS)
-      }
+      person1: sv.members[0], person2: sv.members[1],
+      householdTotal: { monthlyOAS: sv.monthly, annualOAS: sv.annual,
+        monthlyGIS: null, optimizationOpportunities: [] }
     };
-  }
-
-  private static calculatePersonOASGIS(userData: UserData, personId: 1 | 2): any {
-    const isFirstPerson = personId === 1;
-    
-    const age = isFirstPerson 
-      ? this.calculateAge(userData.personal.naissance1)
-      : this.calculateAge(userData.personal.naissance2);
-    
-    if (age < 60) return null; // Pas encore pertinent
-
-    const salaire = isFirstPerson 
-      ? userData.personal.salaire1 
-      : userData.personal.salaire2;
-    
-    const rrqMontant = isFirstPerson 
-      ? userData.retirement.rrqMontantActuel1 
-      : userData.retirement.rrqMontantActuel2;
-
-    const pensionPrivee = isFirstPerson 
-      ? userData.retirement.pensionPrivee1 
-      : userData.retirement.pensionPrivee2;
-
-    // Estimation du revenu de retraite
-    const revenuRetraiteAnnuel = (rrqMontant * 12) + (pensionPrivee * 12);
-    
-    const conjointSalaire = isFirstPerson 
-      ? userData.personal.salaire2 
-      : userData.personal.salaire1;
-
-    return OASGISService.calculateOASGIS({
-      age,
-      revenuAnnuel: revenuRetraiteAnnuel,
-      statutConjoint: conjointSalaire > 0 ? 'MARIE' : 'SEUL',
-      revenuConjoint: conjointSalaire,
-      anneesResidence: Math.min(age - 18, 40) // Estimation conservatrice
-    });
   }
 
   /**
@@ -1108,7 +1063,7 @@ export class CalculationService {
       const results = {
         rrq: this.calculateRRQOptimizationEnhanced(userData),
         sv: this.calculateOASGISProjection(userData),
-        srg: this.calculateSRG(userData),
+        srg: null, // Le dossier ne confirme pas les conditions du SRG.
         rregop: {
           personne1: this.calculateRREGOP(userData, 1),
           personne2: this.calculateRREGOP(userData, 2)
@@ -1145,15 +1100,8 @@ export class CalculationService {
     }
     
     // Sécurité de la vieillesse
-    if (governmentResults.sv?.securiteVieillesse?.montantMensuel) {
-      total += governmentResults.sv.securiteVieillesse.montantMensuel * 12 * 2; // Estimation couple
-    }
-    
-    // SRG
-    if (governmentResults.srg?.montantTotal) {
-      total += governmentResults.srg.montantTotal;
-    }
-    
+    total += governmentResults.sv?.householdTotal?.annualOAS ?? 0;
+
     // RREGOP
     if (governmentResults.rregop.personne1?.montantFinal) {
       total += governmentResults.rregop.personne1.montantFinal;

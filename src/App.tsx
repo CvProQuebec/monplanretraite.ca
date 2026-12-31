@@ -38,7 +38,7 @@ import { MainRoutesCore } from './routes/mainRoutesCore';
 import { GovernmentRoutes } from './routes/governmentRoutes';
 import ReportsRoutes from './routes/reportsRoutes';
 import { LabsRoutes } from './routes/labsRoutes';
-import { RetirementRoutes } from './routes/retirementRoutes';
+import { calculatorPaths, RetirementRoutes } from './routes/retirementRoutes';
 import { MarketingRoutes } from './routes/marketingRoutes';
 import MarketingExtrasRoutes from './routes/marketingExtrasRoutes';
 import { GENERATED_TOOL_ROUTES } from '../generated/fix-tools/ROUTES.react-router';
@@ -138,7 +138,7 @@ function App() {
               {MarketingExtrasRoutes()}
 
               {/* Generated tool stubs (catalog paths) — flag-gated placeholders */}
-              {GENERATED_TOOL_ROUTES.map((r) => (
+              {GENERATED_TOOL_ROUTES.filter(r => !calculatorPaths.has(r.path ?? "")).map((r) => (
                 <Route key={String(r.path)} path={r.path as any} element={r.element as any} />
               ))}
               

@@ -2,19 +2,16 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
-import { fixCorruptedBirthDates, checkForCorruptedDates } from './utils/dateFixUtility';
+import { auth } from './lib/firebase';
 
-// Vérifier et corriger les dates corrompues au démarrage
-if (checkForCorruptedDates()) {
-  console.log('🔧 Dates corrompues détectées, correction en cours...');
-  fixCorruptedBirthDates();
-} else {
-  console.log('✅ Aucune date corrompue détectée');
-}
-
-// Politique « nouvelle session »: démarrer vide à chaque chargement
+// Never rewrite a persistent legacy dossier on startup. Only a reload of
+// the same offline tab may resume its temporary working copy.
 try {
-  sessionStorage.removeItem('retirement-session-data');
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (auth || navigation?.type !== 'reload') {
+    sessionStorage.removeItem('retirement-session-data');
+    sessionStorage.removeItem('retirement-backups');
+  }
 } catch {}
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

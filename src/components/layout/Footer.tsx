@@ -70,6 +70,11 @@ const Footer: React.FC<{ isEnglish: boolean }> = ({ isEnglish }) => {
           </span>
         </a>
       </div>
+      <div style={{textAlign:'center', marginTop:16}}>
+        <a style={{color:'#f6c66a', fontSize:18, textDecoration:'underline', padding:12}} href={isFr ? '/tarifs' : '/en/pricing'}>
+          {isFr ? 'Tarifs' : 'Pricing'}
+        </a>
+      </div>
     </footer>
   );
 };

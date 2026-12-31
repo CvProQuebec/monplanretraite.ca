@@ -1,3 +1,4 @@
+import { completedMonths, pensionFactor } from './PensionTiming';
 // src/features/retirement/services/CPPService.ts
 
 import { 
@@ -28,6 +29,9 @@ export class CPPService {
   static calculateCPPPension(cppData: CPPData): CPPCalculationResult {
     try {
       // 1. Calculer les gains moyens cotisables
+      if (cppData.personal.gainsAnnuels.some(value=>!Number.isFinite(value) || value<0)) {
+        throw new RangeError('Invalid earnings');
+      }
       const gainsMoyens = this.calculateAverageContributableEarnings(cppData);
       
       // 2. Calculer la pension de base à 65 ans
@@ -84,7 +88,7 @@ export class CPPService {
     
     // Exclure les 8 années les plus faibles (ou moins si moins de 39 ans de cotisation)
     const anneesExclues = Math.min(8, Math.max(0, gains.length - 39));
-    const gainsCotisables = gains.slice(anneesExclues);
+    const gainsCotisables = gains.slice(0, gains.length - anneesExclues);
     
     if (gainsCotisables.length === 0) return 0;
     
@@ -97,7 +101,7 @@ export class CPPService {
    */
   private static calculateBasePension(gainsMoyens: number, cppData: CPPData): number {
     // Formule officielle CPP : 25% des gains moyens cotisables
-    const pensionBase = gainsMoyens * 0.25;
+    const pensionBase = gainsMoyens * 0.25 / 12;
     
     // Limiter au maximum CPP 2025
     return Math.min(pensionBase, this.CPP_PARAMS.montantMaximum2025);
@@ -111,7 +115,6 @@ export class CPPService {
     dateRetraite: Date, 
     dateNaissance: Date
   ): number {
-    const ageRetraite = this.calculateAge(dateNaissance, dateRetraite);
     const facteurAjustement = this.calculateAdjustmentFactor(dateRetraite, dateNaissance);
     
     return pensionBase * facteurAjustement;
@@ -121,21 +124,7 @@ export class CPPService {
    * Calcule le facteur d'ajustement selon l'âge de retraite
    */
   private static calculateAdjustmentFactor(dateRetraite: Date, dateNaissance: Date): number {
-    const ageRetraite = this.calculateAge(dateNaissance, dateRetraite);
-    
-    if (ageRetraite === 65) return 1.0;
-    
-    if (ageRetraite < 65) {
-      // Retraite anticipée : réduction de 0.6% par mois
-      const moisAvant65 = (65 - ageRetraite) * 12;
-      const reduction = moisAvant65 * this.CPP_PARAMS.facteurReduction;
-      return Math.max(0.36, 1.0 - reduction); // Minimum 36% à 60 ans
-    } else {
-      // Retraite reportée : augmentation de 0.7% par mois
-      const moisApres65 = (ageRetraite - 65) * 12;
-      const augmentation = moisApres65 * this.CPP_PARAMS.facteurAugmentation;
-      return Math.min(1.42, 1.0 + augmentation); // Maximum 142% à 70 ans
-    }
+    return pensionFactor('cpp', completedMonths(dateNaissance,dateRetraite));
   }
 
   /**
@@ -156,28 +145,14 @@ export class CPPService {
    * Calcule la pension à un âge spécifique
    */
   private static calculatePensionAtAge(pensionBase: number, age: number): number {
-    if (age === 65) return pensionBase;
-    
-    if (age < 65) {
-      const moisAvant65 = (65 - age) * 12;
-      const reduction = moisAvant65 * this.CPP_PARAMS.facteurReduction;
-      const facteur = Math.max(0.36, 1.0 - reduction);
-      return Math.round(pensionBase * facteur * 100) / 100;
-    } else {
-      const moisApres65 = (age - 65) * 12;
-      const augmentation = moisApres65 * this.CPP_PARAMS.facteurAugmentation;
-      const facteur = Math.min(1.42, 1.0 + augmentation);
-      return Math.round(pensionBase * facteur * 100) / 100;
-    }
+    return Math.round(pensionBase * pensionFactor('cpp',Math.round(age*12)) * 100)/100;
   }
 
   /**
    * Calcule l'âge entre deux dates
    */
   private static calculateAge(dateNaissance: Date, dateReference: Date): number {
-    const diffTime = dateReference.getTime() - dateNaissance.getTime();
-    const diffYears = diffTime / (1000 * 60 * 60 * 24 * 365.25);
-    return Math.floor(diffYears);
+    return Math.floor(completedMonths(dateNaissance,dateReference)/12);
   }
 
   /**
@@ -202,15 +177,14 @@ export class CPPService {
       errors.push('Années de cotisation invalides');
     }
     
-    const ageRetraite = this.calculateAge(
-      cppData.personal.dateNaissance, 
-      cppData.personal.dateRetraite
-    );
-    
-    if (ageRetraite < this.CPP_PARAMS.ageRetraiteMin || ageRetraite > this.CPP_PARAMS.ageRetraiteMax) {
-      errors.push(`Âge de retraite doit être entre ${this.CPP_PARAMS.ageRetraiteMin} et ${this.CPP_PARAMS.ageRetraiteMax} ans`);
+    if (cppData.personal.dateNaissance && cppData.personal.dateRetraite) {
+      try {
+        if (this.calculateAge(cppData.personal.dateNaissance, cppData.personal.dateRetraite) < 60) {
+          errors.push('La simulation du RPC commence à 60 ans.');
+        }
+      } catch { errors.push('Vérifiez les dates de naissance et de retraite.'); }
     }
-    
+
     return {
       isValid: errors.length === 0,
       errors

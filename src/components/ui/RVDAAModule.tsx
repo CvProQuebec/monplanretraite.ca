@@ -1,3 +1,4 @@
+import { useCalculatorCopy } from '@/features/retirement/translations/calculatorCopy';
 // src/components/ui/RVDAAModule.tsx
 /**
  * MODULE RVDAA - Rente Viagère Différée à un Âge Avancé
@@ -62,6 +63,7 @@ interface RVDAAModuleProps {
 }
 
 export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade }) => {
+  const copy = useCalculatorCopy();
   const [regimes, setRegimes] = useState<RVDAARegime[]>([]);
   const [calculations, setCalculations] = useState<RVDAACalculation[]>([]);
   const [optimization, setOptimization] = useState<RVDAAOptimization | null>(null);
@@ -168,23 +170,23 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calculator className="h-5 w-5" />
-            RVDAA - Rente Viagère Différée à un Âge Avancé
-            <Badge variant="secondary">NOUVEAU 2020+</Badge>
+            {copy("RVDAA - Rente Viagère Différée à un Âge Avancé")}
+            <Badge variant="secondary">{copy("NOUVEAU 2020+")}</Badge>
           </CardTitle>
           <CardDescription>
-            Module gouvernemental avancé pour optimiser vos transferts RVDAA
+            {copy("Module gouvernemental avancé pour optimiser vos transferts RVDAA")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Alert>
             <Info className="h-4 w-4" />
             <AlertDescription>
-              Ce module avancé nécessite un plan Professionnel ou Expert pour accéder aux calculs RVDAA complets et aux stratégies d'optimisation fiscale.
+              {copy("Ce module avancé nécessite un plan Professionnel ou Expert pour accéder aux calculs RVDAA complets et aux stratégies d'optimisation fiscale.")}
             </AlertDescription>
           </Alert>
           <div className="mt-4">
             <Button onClick={onUpgrade} className="w-full">
-              Mettre à niveau pour accéder au module RVDAA
+              {copy("Mettre à niveau pour accéder au module RVDAA")}
             </Button>
           </div>
         </CardContent>
@@ -198,57 +200,57 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calculator className="h-5 w-5" />
-            RVDAA - Rente Viagère Différée à un Âge Avancé
-            <Badge variant="secondary">GOUVERNEMENT DU CANADA</Badge>
+            {copy("RVDAA - Rente Viagère Différée à un Âge Avancé")}
+            <Badge variant="secondary">{copy("GOUVERNEMENT DU CANADA")}</Badge>
           </CardTitle>
           <CardDescription>
-            Optimisez vos transferts RVDAA selon les règles officielles. Limite annuelle {currentYear}: {annualLimit.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
+            {copy("Optimisez vos transferts RVDAA selon les règles officielles. Limite annuelle")} {copy(currentYear)}: {annualLimit.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
           </CardDescription>
         </CardHeader>
       </Card>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="calculator">Calculateur</TabsTrigger>
-          <TabsTrigger value="optimization">Optimisation</TabsTrigger>
-          <TabsTrigger value="education">Éducation</TabsTrigger>
-          <TabsTrigger value="compliance">Conformité</TabsTrigger>
+          <TabsTrigger value="calculator">{copy("Calculateur")}</TabsTrigger>
+          <TabsTrigger value="optimization">{copy("Optimisation")}</TabsTrigger>
+          <TabsTrigger value="education">{copy("Éducation")}</TabsTrigger>
+          <TabsTrigger value="compliance">{copy("Conformité")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="calculator" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Vos Régimes Admissibles</CardTitle>
+              <CardTitle>{copy("Vos Régimes Admissibles")}</CardTitle>
               <CardDescription>
-                Ajoutez vos REER, FERR, RPAC, RPA et RPDB pour calculer les transferts optimaux
+                {copy("Ajoutez vos REER, FERR, RPAC, RPA et RPDB pour calculer les transferts optimaux")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {regimes.map((regime) => (
                 <div key={regime.id} className="grid grid-cols-1 md:grid-cols-5 gap-4 p-4 border rounded-lg">
                   <div>
-                    <Label>Type de régime</Label>
+                    <Label>{copy("Type de régime")}</Label>
                     <select
                       value={regime.type}
                       onChange={(e) => updateRegime(regime.id, 'type', e.target.value)}
                       className="w-full p-2 border rounded"
                     >
-                      <option value="REER">REER</option>
-                      <option value="FERR">FERR</option>
-                      <option value="RPAC">RPAC</option>
-                      <option value="RPA">RPA</option>
-                      <option value="RPDB">RPDB</option>
+                      <option value="REER">{copy("REER")}</option>
+                      <option value="FERR">{copy("FERR")}</option>
+                      <option value="RPAC">{copy("RPAC")}</option>
+                      <option value="RPA">{copy("RPA")}</option>
+                      <option value="RPDB">{copy("RPDB")}</option>
                     </select>
                   </div>
                   <div>
-                    <Label>Nom du régime</Label>
+                    <Label>{copy("Nom du régime")}</Label>
                     <Input
                       value={regime.name}
                       onChange={(e) => updateRegime(regime.id, 'name', e.target.value)}
                     />
                   </div>
                   <div>
-                    <Label>Valeur actuelle</Label>
+                    <Label>{copy("Valeur actuelle")}</Label>
                     <Input
                       type="number"
                       value={regime.currentValue}
@@ -256,7 +258,7 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
                     />
                   </div>
                   <div>
-                    <Label>Transferts antérieurs</Label>
+                    <Label>{copy("Transferts antérieurs")}</Label>
                     <Input
                       type="number"
                       value={regime.previousTransfers}
@@ -269,7 +271,7 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
                       size="sm"
                       onClick={() => removeRegime(regime.id)}
                     >
-                      Supprimer
+                      {copy("Supprimer")}
                     </Button>
                   </div>
                 </div>
@@ -277,11 +279,11 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
               
               <div className="flex gap-2">
                 <Button onClick={addRegime} variant="outline">
-                  Ajouter un régime
+                  {copy("Ajouter un régime")}
                 </Button>
                 <Button onClick={calculateRVDAA} className="flex items-center gap-2">
                   <Calculator className="h-4 w-4" />
-                  Calculer RVDAA
+                  {copy("Calculer RVDAA")}
                 </Button>
               </div>
             </CardContent>
@@ -290,26 +292,26 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
           {calculations.length > 0 && (
             <Card>
               <CardHeader>
-                <CardTitle>Résultats des Calculs</CardTitle>
+                <CardTitle>{copy("Résultats des Calculs")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {calculations.map((calc) => (
                     <div key={calc.regimeId} className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 border rounded-lg">
                       <div>
-                        <Label className="font-semibold">{calc.regimeName}</Label>
+                        <Label className="font-semibold">{copy(calc.regimeName)}</Label>
                         <p className="text-sm text-gray-600">
-                          Valeur: {calc.currentValue.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
+                          {copy("Valeur:")} {calc.currentValue.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                         </p>
                       </div>
                       <div>
-                        <Label>Transfert maximum (25%)</Label>
+                        <Label>{copy("Transfert maximum (25%)")}</Label>
                         <p className="font-semibold text-green-600">
                           {calc.maxTransferAmount.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                         </p>
                       </div>
                       <div>
-                        <Label>Transfert proposé</Label>
+                        <Label>{copy("Transfert proposé")}</Label>
                         <p className={`font-semibold ${calc.isExcess ? 'text-red-600' : 'text-blue-600'}`}>
                           {calc.proposedTransfer.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                         </p>
@@ -318,13 +320,13 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
                         {calc.isExcess && (
                           <div className="flex items-center gap-1 text-red-600">
                             <AlertTriangle className="h-4 w-4" />
-                            <span className="text-sm">Excédent: {calc.excessAmount.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}</span>
+                            <span className="text-sm">{copy("Excédent:")} {calc.excessAmount.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}</span>
                           </div>
                         )}
                         {!calc.isExcess && (
                           <div className="flex items-center gap-1 text-green-600">
                             <CheckCircle className="h-4 w-4" />
-                            <span className="text-sm">Conforme</span>
+                            <span className="text-sm">{copy("Conforme")}</span>
                           </div>
                         )}
                       </div>
@@ -343,25 +345,25 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <TrendingUp className="h-5 w-5" />
-                    Analyse d'Optimisation RVDAA
+                    {copy("Analyse d'Optimisation RVDAA")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="p-4 border rounded-lg">
-                      <Label>Total des transferts proposés</Label>
+                      <Label>{copy("Total des transferts proposés")}</Label>
                       <p className="text-2xl font-bold text-blue-600">
                         {optimization.totalProposedTransfers.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                       </p>
                     </div>
                     <div className="p-4 border rounded-lg">
-                      <Label>Limite annuelle {currentYear}</Label>
+                      <Label>{copy("Limite annuelle")} {copy(currentYear)}</Label>
                       <p className="text-2xl font-bold text-gray-600">
                         {optimization.annualLimit.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                       </p>
                     </div>
                     <div className="p-4 border rounded-lg">
-                      <Label>Excédent cumulatif</Label>
+                      <Label>{copy("Excédent cumulatif")}</Label>
                       <p className={`text-2xl font-bold ${optimization.cumulativeExcess > 0 ? 'text-red-600' : 'text-green-600'}`}>
                         {optimization.cumulativeExcess.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                       </p>
@@ -369,20 +371,20 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
                   </div>
 
                   <div className="space-y-2">
-                    <Label>Utilisation de la limite annuelle</Label>
+                    <Label>{copy("Utilisation de la limite annuelle")}</Label>
                     <Progress 
                       value={(optimization.totalProposedTransfers / optimization.annualLimit) * 100} 
                       className="w-full"
                     />
                     <p className="text-sm text-gray-600">
-                      {((optimization.totalProposedTransfers / optimization.annualLimit) * 100).toFixed(1)}% utilisé
+                      {((optimization.totalProposedTransfers / optimization.annualLimit) * 100).toFixed(1)}{copy("% utilisé")}
                     </p>
                   </div>
 
                   <Alert className={optimization.cumulativeExcess > 0 ? "border-red-200 bg-red-50" : "border-green-200 bg-green-50"}>
                     <AlertTriangle className="h-4 w-4" />
                     <AlertDescription>
-                      <strong>Stratégie recommandée:</strong> {optimization.recommendedStrategy}
+                      <strong>{copy("Stratégie recommandée:")}</strong> {copy(optimization.recommendedStrategy)}
                     </AlertDescription>
                   </Alert>
 
@@ -390,18 +392,18 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
                     <Alert className="border-red-200 bg-red-50">
                       <AlertTriangle className="h-4 w-4" />
                       <AlertDescription>
-                        <strong>Pénalité mensuelle:</strong> {optimization.monthlyPenalty.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })} par mois (1% de l'excédent)
+                        <strong>{copy("Pénalité mensuelle:")}</strong> {optimization.monthlyPenalty.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })} {copy("par mois (1% de l'excédent)")}
                       </AlertDescription>
                     </Alert>
                   )}
 
                   <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                    <Label className="font-semibold">Bénéfice du report d'impôt estimé</Label>
+                    <Label className="font-semibold">{copy("Bénéfice du report d'impôt estimé")}</Label>
                     <p className="text-lg font-bold text-blue-600">
-                      {optimization.taxDeferralBenefit.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })} annuellement
+                      {optimization.taxDeferralBenefit.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })} {copy("annuellement")}
                     </p>
                     <p className="text-sm text-gray-600">
-                      Basé sur un taux marginal de 35% et un rendement de 5%
+                      {copy("Basé sur un taux marginal de 35% et un rendement de 5%")}
                     </p>
                   </div>
                 </CardContent>
@@ -410,9 +412,9 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
               {hasAdvancedFeatures && (
                 <Card>
                   <CardHeader>
-                    <CardTitle>Plan de Transfert Optimal</CardTitle>
+                    <CardTitle>{copy("Plan de Transfert Optimal")}</CardTitle>
                     <CardDescription>
-                      Stratégie optimisée pour maximiser les bénéfices tout en respectant les limites
+                      {copy("Stratégie optimisée pour maximiser les bénéfices tout en respectant les limites")}
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -420,16 +422,16 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
                       {optimization.optimalTransferPlan.map((plan) => (
                         <div key={plan.regimeId} className="flex justify-between items-center p-3 border rounded-lg">
                           <div>
-                            <p className="font-semibold">{plan.regimeName}</p>
+                            <p className="font-semibold">{copy(plan.regimeName)}</p>
                             <p className="text-sm text-gray-600">
-                              Valeur: {plan.currentValue.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
+                              {copy("Valeur:")} {plan.currentValue.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                             </p>
                           </div>
                           <div className="text-right">
                             <p className="font-semibold text-green-600">
                               {plan.proposedTransfer.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                             </p>
-                            <p className="text-sm text-gray-600">Transfert optimal</p>
+                            <p className="text-sm text-gray-600">{copy("Transfert optimal")}</p>
                           </div>
                         </div>
                       ))}
@@ -444,46 +446,44 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
         <TabsContent value="education" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Guide RVDAA - Gouvernement du Canada</CardTitle>
+              <CardTitle>{copy("Guide RVDAA - Gouvernement du Canada")}</CardTitle>
               <CardDescription>
-                Informations officielles sur la Rente Viagère Différée à un Âge Avancé
+                {copy("Informations officielles sur la Rente Viagère Différée à un Âge Avancé")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-4">
                 <div>
-                  <h3 className="font-semibold text-lg">Qu'est-ce qu'une RVDAA?</h3>
+                  <h3 className="font-semibold text-lg">{copy("Qu'est-ce qu'une RVDAA?")}</h3>
                   <p className="text-gray-700">
-                    Une RVDAA est une rente viagère où le paiement doit commencer avant la fin de l'année 
-                    au cours de laquelle vous atteignez l'âge de 85 ans. Elle permet de reporter l'impôt 
-                    sur une partie de vos régimes enregistrés.
+                    {copy("Une RVDAA est une rente viagère où le paiement doit commencer avant la fin de l'année au cours de laquelle vous atteignez l'âge de 85 ans. Elle permet de reporter l'impôt sur une partie de vos régimes enregistrés.")}
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-lg">Régimes admissibles</h3>
+                  <h3 className="font-semibold text-lg">{copy("Régimes admissibles")}</h3>
                   <ul className="list-disc list-inside space-y-1 text-gray-700">
-                    <li>Régime enregistré d'épargne-retraite (REER)</li>
-                    <li>Fonds enregistré de revenu de retraite (FERR)</li>
-                    <li>Régime de pension agréé collectif (RPAC)</li>
-                    <li>Régime de pension agréé (RPA) avec cotisations déterminées</li>
-                    <li>Régime de participation différée aux bénéfices (RPDB)</li>
+                    <li>{copy("Régime enregistré d'épargne-retraite (REER)")}</li>
+                    <li>{copy("Fonds enregistré de revenu de retraite (FERR)")}</li>
+                    <li>{copy("Régime de pension agréé collectif (RPAC)")}</li>
+                    <li>{copy("Régime de pension agréé (RPA) avec cotisations déterminées")}</li>
+                    <li>{copy("Régime de participation différée aux bénéfices (RPDB)")}</li>
                   </ul>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-lg">Limites importantes</h3>
+                  <h3 className="font-semibold text-lg">{copy("Limites importantes")}</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-3 border rounded-lg">
-                      <h4 className="font-semibold">Limite par régime</h4>
+                      <h4 className="font-semibold">{copy("Limite par régime")}</h4>
                       <p className="text-sm text-gray-600">
-                        Maximum 25% de la valeur de chaque régime (incluant les transferts antérieurs)
+                        {copy("Maximum 25% de la valeur de chaque régime (incluant les transferts antérieurs)")}
                       </p>
                     </div>
                     <div className="p-3 border rounded-lg">
-                      <h4 className="font-semibold">Limite annuelle</h4>
+                      <h4 className="font-semibold">{copy("Limite annuelle")}</h4>
                       <p className="text-sm text-gray-600">
-                        {annualLimit.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })} pour {currentYear}
+                        {annualLimit.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })} {copy("pour")} {copy(currentYear)}
                       </p>
                     </div>
                   </div>
@@ -492,8 +492,7 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
                 <Alert>
                   <Info className="h-4 w-4" />
                   <AlertDescription>
-                    <strong>Important:</strong> Les montants excédentaires sont assujettis à un impôt de 1% par mois. 
-                    Une planification soigneuse est essentielle pour éviter les pénalités.
+                    <strong>{copy("Important:")}</strong> {copy("Les montants excédentaires sont assujettis à un impôt de 1% par mois. Une planification soigneuse est essentielle pour éviter les pénalités.")}
                   </AlertDescription>
                 </Alert>
               </div>
@@ -504,9 +503,9 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
         <TabsContent value="compliance" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Vérification de Conformité</CardTitle>
+              <CardTitle>{copy("Vérification de Conformité")}</CardTitle>
               <CardDescription>
-                Validation selon les règles officielles de l'Agence du revenu du Canada
+                {copy("Validation selon les règles officielles de l'Agence du revenu du Canada")}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -515,25 +514,25 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
                   <div className="p-4 border rounded-lg">
                     <h4 className="font-semibold flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      Règles respectées
+                      {copy("Règles respectées")}
                     </h4>
                     <ul className="text-sm text-gray-600 space-y-1 mt-2">
-                      <li>✓ Transferts directs uniquement</li>
-                      <li>✓ Régimes admissibles validés</li>
-                      <li>✓ Limites de 25% respectées</li>
-                      <li>✓ Plafond annuel vérifié</li>
+                      <li>{copy("✓ Transferts directs uniquement")}</li>
+                      <li>{copy("✓ Régimes admissibles validés")}</li>
+                      <li>{copy("✓ Limites de 25% respectées")}</li>
+                      <li>{copy("✓ Plafond annuel vérifié")}</li>
                     </ul>
                   </div>
                   <div className="p-4 border rounded-lg">
                     <h4 className="font-semibold flex items-center gap-2">
                       <AlertTriangle className="h-4 w-4 text-yellow-600" />
-                      Points d'attention
+                      {copy("Points d'attention")}
                     </h4>
                     <ul className="text-sm text-gray-600 space-y-1 mt-2">
-                      <li>⚠ Paiements obligatoires avant 85 ans</li>
-                      <li>⚠ Aucun retrait avant échéance</li>
-                      <li>⚠ Fournisseur autorisé requis</li>
-                      <li>⚠ Déclaration T1-OVP-ALDA si excédent</li>
+                      <li>{copy("⚠ Paiements obligatoires avant 85 ans")}</li>
+                      <li>{copy("⚠ Aucun retrait avant échéance")}</li>
+                      <li>{copy("⚠ Fournisseur autorisé requis")}</li>
+                      <li>{copy("⚠ Déclaration T1-OVP-ALDA si excédent")}</li>
                     </ul>
                   </div>
                 </div>
@@ -541,8 +540,7 @@ export const RVDAAModule: React.FC<RVDAAModuleProps> = ({ userPlan, onUpgrade })
                 <Alert>
                   <Info className="h-4 w-4" />
                   <AlertDescription>
-                    Ce module utilise les formules et règles officielles du Gouvernement du Canada. 
-                    Consultez toujours un professionnel pour votre situation spécifique.
+                    {copy("Ce module utilise les formules et règles officielles du Gouvernement du Canada. Consultez toujours un professionnel pour votre situation spécifique.")}
                   </AlertDescription>
                 </Alert>
               </div>

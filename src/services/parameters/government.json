@@ -1,0 +1,128 @@
+{
+  "reviewed": "2026-12-24",
+  "rrq": [
+    {
+      "year": 2025,
+      "exemption": 3500,
+      "mga": 71300,
+      "msga": 81200,
+      "baseBps": 540,
+      "firstAdditionalBps": 100,
+      "secondAdditionalBps": 400,
+      "indexationBps": 260,
+      "baseMaximum65": 1387.08,
+      "januaryMaximum": {
+        "60": 917.12,
+        "65": 1433,
+        "72": 2275.6
+      }
+    },
+    {
+      "year": 2026,
+      "exemption": 3500,
+      "mga": 74600,
+      "msga": 85000,
+      "baseBps": 530,
+      "firstAdditionalBps": 100,
+      "secondAdditionalBps": 400,
+      "indexationBps": 200,
+      "baseMaximum65": 1441.25,
+      "januaryMaximum": {
+        "60": 964.9,
+        "65": 1507.65,
+        "72": 2394.15
+      }
+    },
+    {
+      "year": 2027,
+      "exemption": 3500,
+      "mga": 76700,
+      "msga": 87400,
+      "baseBps": 530,
+      "firstAdditionalBps": 100,
+      "secondAdditionalBps": 400,
+      "indexationBps": 270,
+      "baseMaximum65": 1490.42,
+      "januaryMaximum": {
+        "60": 1010.19,
+        "65": 1578.42,
+        "72": 2506.53
+      }
+    }
+  ],
+  "sources": {
+    "2025": "https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations/montants-prestations-et-donnees-base-2025",
+    "2026": "https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base-2026",
+    "2027": "https://www.retraitequebec.gouv.qc.ca/fr/montants-prestations-et-donnees-base"
+  },
+  "sv": {
+    "2025-1": [
+      72767,
+      80044
+    ],
+    "2025-2": [
+      72767,
+      80044
+    ],
+    "2025-3": [
+      73495,
+      80845
+    ],
+    "2025-4": [
+      74009,
+      81410
+    ],
+    "2026-1": [
+      74231,
+      81654
+    ],
+    "2026-2": [
+      74305,
+      81736
+    ],
+    "2026-3": [
+      75197,
+      82717
+    ],
+    "2026-4": [
+      76250,
+      83875
+    ]
+  },
+  "recovery": {
+    "2023": 86912,
+    "2024": 90997,
+    "2025": 93454,
+    "2026": 95323
+  },
+  "svSource": "https://www.canada.ca/fr/services/prestations/pensionspubliques/securite-vieillesse/paiements.html",
+  "gisSource": "https://open.canada.ca/data/fr/dataset/dfa4daf1-669e-4514-82cd-982f27707ed0",
+  "active": "2026-Q4",
+  "gis": {
+    "2026-Q4": {
+      "incomeYear": 2025,
+      "files": [
+        {
+          "url": "https://open.canada.ca/data/dataset/dfa4daf1-669e-4514-82cd-982f27707ed0/resource/0a7918f0-6e8a-433b-9ea2-60e2b8674cb5/download/table1_gis_for_single_who_receives_oas_pension_october2026.csv",
+          "sha256": "2dfe0d750a2222382aefbbad433b7c13d136f1a9a0a69d57b41449d0a6ada12c"
+        },
+        {
+          "url": "https://open.canada.ca/data/dataset/dfa4daf1-669e-4514-82cd-982f27707ed0/resource/5efa3920-83f6-4108-bb51-db2456e7b37c/download/table2_gis_for_spouse_of_someone_receiving_oas_pension_october2026.csv",
+          "sha256": "ec49f87aab8a3d46df67b997353d51d235309706034155c9027695fe4cbb449d"
+        },
+        {
+          "url": "https://open.canada.ca/data/dataset/dfa4daf1-669e-4514-82cd-982f27707ed0/resource/b4e1258c-2a72-4c64-b202-d0ab6aa2d21a/download/table3_gis_for_spouse_of_someone_who_does_not_receive_oas_pension_october2026.csv",
+          "sha256": "2b936c99a2dae136df570d6a0d82fe61022e32cf2e68ba2cfa6088e50bc2e7df"
+        },
+        {
+          "url": "https://open.canada.ca/data/dataset/dfa4daf1-669e-4514-82cd-982f27707ed0/resource/89b0fa2c-af49-4fb5-a74c-1cf2268fb521/download/table4_gis_and_allowance_for_couple_october2026.csv",
+          "sha256": "fae0dc2636b25ac20a5f806cfc42de3a82b16b4fd211c84fc13ab21dc4ca6bc1"
+        }
+      ]
+    }
+  },
+  "cppEmployeeBps": {
+    "2026": 595
+  },
+  "cppSource": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html"
+}

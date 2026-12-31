@@ -44,7 +44,7 @@ type YearResult = any;
 
 function toNum(v: any): number {
   const n = Number(v);
-  return Number.isFinite(n) ? n : 0;
+  return Number.isFinite(n) ? Math.max(0,n) : 0;
 }
 
 function fmtCAD(v: number, isFr: boolean) {
@@ -62,7 +62,7 @@ function deriveAge(birthISO?: string): number | undefined {
   if (!birthISO) return;
   const d = new Date(birthISO);
   if (Number.isNaN(d.getTime())) return;
-  return new Date().getFullYear() - d.getFullYear();
+  return new Date().getFullYear() - d.getUTCFullYear() - (d.getUTCMonth() === 0 && d.getUTCDate() === 1 ? 0 : 1);
 }
 
 function heatColorMTR(mtr: number): string {
@@ -84,74 +84,9 @@ function buildRRSPOnlyDecisions(
   horizonYears: number,
   targetNetAnnual: number
 ): YearDecision[] {
-  const province = assumptions.province ?? 'QC';
-  const decisions: YearDecision[] = [];
-  // For benefits timing, we align with defaults: start at 70
-  const startCPPAt = 70;
-  const startOASAt = 70;
-  let balances = { ...opening };
-
-  for (let y = 0; y < horizonYears; y++) {
-    const age = assumptions.startAge + y;
-    const startCPP = (assumptions.includeCPP ?? true) && age >= startCPPAt && !balances.cppAnnual;
-    const startOAS = (assumptions.includeOAS ?? true) && age >= startOASAt && !balances.oasAnnual;
-
-    const baseNet = RetirementHelpers.computeTaxYear({
-      ordinaryIncome: 0,
-      eligiblePensionIncome: 0,
-      cpp: balances.cppAnnual || 0,
-      oas: balances.oasAnnual || 0,
-      eligibleDividends: 0,
-      nonEligibleDividends: 0,
-      capitalGains: 0,
-      age,
-      province
-    }).netIncome;
-
-    const need = Math.max(0, targetNetAnnual - baseNet);
-
-    // Bisection on RRSP gross (0..available)
-    let lo = 0;
-    let hi = Math.max(1000, balances.rrsp);
-    let best = 0;
-    for (let i = 0; i < 24; i++) {
-      const mid = (lo + hi) / 2;
-      const net = RetirementHelpers.computeTaxYear({
-        ordinaryIncome: mid,
-        eligiblePensionIncome: 0,
-        cpp: balances.cppAnnual || 0,
-        oas: balances.oasAnnual || 0,
-        eligibleDividends: 0,
-        nonEligibleDividends: 0,
-        capitalGains: 0,
-        age,
-        province
-      }).netIncome;
-      const delta = net - baseNet;
-      if (Math.abs(delta - need) <= 1) { best = mid; break; }
-      if (delta < need) { best = mid; lo = mid; } else { hi = mid; }
-    }
-    const withdrawRRSP = Math.min(best, balances.rrsp);
-    decisions.push({
-      yearIndex: y,
-      withdrawTFSA: 0,
-      withdrawNonReg: 0,
-      withdrawRRSP,
-      withdrawRRIF: 0,
-      startCPP,
-      startOAS
-    });
-    // Update balances snapshot for next iteration (approx only)
-    balances = {
-      tfsa: balances.tfsa,
-      nonRegistered: balances.nonRegistered,
-      rrsp: Math.max(0, balances.rrsp - withdrawRRSP),
-      rrif: balances.rrif,
-      cppAnnual: startCPP ? (balances.cppAnnual || 9600) : balances.cppAnnual,
-      oasAnnual: startOAS ? (balances.oasAnnual || 8400) : balances.oasAnnual
-    };
-  }
-  return decisions;
+  return RetirementHelpers.greedyOptimize({
+    opening, assumptions, horizonYears, targetNetAnnual, registeredOnly: true
+  });
 }
 
 export const TaxOptimizationLab: React.FC = () => {
@@ -161,10 +96,10 @@ export const TaxOptimizationLab: React.FC = () => {
   const t = {
     title: isFr ? 'Laboratoire d’optimisation fiscale (v1)' : 'Tax Optimization Lab (v1)',
     desc: isFr
-      ? 'Optimiseur baseline (Greedy): Non-enregistré → REER → CELI, avec démarrage CPP/SV configurable. Comparez au plan RRSP-seulement.'
-      : 'Baseline optimizer (Greedy): Non-registered → RRSP → TFSA, with configurable CPP/OAS start. Compare against RRSP-only plan.',
+      ? 'Le minimum du FERR déjà ouvert est retiré en premier. Le calcul utilise votre âge, puis les comptes non enregistrés, le REER, le FERR et le CELI. Barèmes de 2025 maintenus constants.'
+      : 'The minimum on an existing RRIF is withdrawn first using your age, then non-registered funds, RRSP, RRIF and TFSA. The 2025 tax brackets remain fixed.',
     inputs: {
-      startAge: isFr ? 'Âge de départ' : 'Start age',
+      startAge: isFr ? 'Âge au 1ᵉʳ janvier' : 'Age on January 1',
       horizon: isFr ? 'Horizon (années)' : 'Horizon (years)',
       targetNet: isFr ? 'Revenu net cible (annuel, CAD)' : 'Target net income (annual, CAD)',
       balances: isFr ? 'Soldes initiaux' : 'Opening balances',
@@ -187,11 +122,11 @@ export const TaxOptimizationLab: React.FC = () => {
       year: isFr ? 'Année' : 'Year',
       age: isFr ? 'Âge' : 'Age',
       tax: isFr ? 'Impôt' : 'Tax',
-      net: isFr ? 'Net' : 'Net',
+      net: isFr ? 'Liquidités nettes' : 'Net cash',
       wTFSA: 'TFSA',
       wNon: isFr ? 'Non-ENR' : 'Non-Reg',
-      wRRSP: 'RRSP',
-      wRRIF: 'RRIF',
+      wRRSP: isFr ? 'REER' : 'RRSP',
+      wRRIF: isFr ? 'FERR' : 'RRIF',
     }
   };
 
@@ -446,7 +381,7 @@ export const TaxOptimizationLab: React.FC = () => {
   };
 
   const totalTax = (list: YearResult[] | null) => list ? Math.round(list.reduce((s, r) => s + (r.tax.totalTax || 0), 0)) : 0;
-  const targetMetCount = (list: YearResult[] | null) => list ? list.filter(r => r.tax.netIncome >= targetNetAnnual - 50).length : 0;
+  const targetMetCount = (list: YearResult[] | null) => list ? list.filter(r => r.netCash >= targetNetAnnual - 50).length : 0;
 
   return (
     <Card>
@@ -459,7 +394,7 @@ export const TaxOptimizationLab: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div>
             <Label>{t.inputs.startAge}</Label>
-            <Input type="number" value={startAge} onChange={(e) => setStartAge(toNum(e.target.value))} min={50} max={100} />
+            <Input type="number" value={startAge} onChange={(e) => setStartAge(Math.floor(toNum(e.target.value)))} min={50} max={100} />
           </div>
           <div>
             <Label>{t.inputs.horizon}</Label>
@@ -532,7 +467,7 @@ export const TaxOptimizationLab: React.FC = () => {
               </div>
               <div>
                 <Label>{isFr ? 'Ratio gains en capital (Non-enr.)' : 'Capital gains ratio (Non-reg)'}</Label>
-                <Input type="number" value={nonRegCGRatio} onChange={(e) => setNonRegCGRatio(Number(e.target.value) || 0)} min={0} max={1} step={0.05} />
+                <Input type="number" value={nonRegCGRatio} onChange={(e) => setNonRegCGRatio(Math.min(1,toNum(e.target.value)))} min={0} max={1} step={0.05} />
               </div>
               <div className="col-span-2 flex items-end gap-2">
                 <div>
@@ -595,7 +530,7 @@ export const TaxOptimizationLab: React.FC = () => {
                 </CardContent>
               </Card>
               <Card className="border">
-                <CardHeader><CardTitle className="text-base">{isFr ? 'RRSP seulement' : 'RRSP only'}</CardTitle></CardHeader>
+                <CardHeader><CardTitle className="text-base">{isFr ? 'REER et FERR seulement' : 'RRSP and RRIF only'}</CardTitle></CardHeader>
                 <CardContent className="text-sm">
                   {robustBase ? (
                     <>
@@ -630,7 +565,7 @@ export const TaxOptimizationLab: React.FC = () => {
               <CardHeader><CardTitle className="text-base">DP/Beam (v2)</CardTitle></CardHeader>
               <CardContent className="text-sm">
                 <div>{t.results.totalTax}: <strong>{fmtCAD(totalTax(dpResults), isFr)}</strong></div>
-                <div>{t.results.metTarget}: <strong>{dpResults ? `${dpResults.filter(r => r.tax.netIncome >= targetNetAnnual - 50).length}/${dpResults.length}` : '-'}</strong></div>
+                <div>{t.results.metTarget}: <strong>{dpResults ? `${dpResults.filter(r => r.netCash >= targetNetAnnual - 50).length}/${dpResults.length}` : '-'}</strong></div>
                 {dpScore != null && (
                   <div>Score: <strong>{Math.round(dpScore)}</strong></div>
                 )}
@@ -760,7 +695,7 @@ export const TaxOptimizationLab: React.FC = () => {
                   <div>{fmtCAD(r.incomeBreakdown.cpp, isFr)}</div>
                   <div>{fmtCAD(r.incomeBreakdown.oas, isFr)}</div>
                   <div>{fmtCAD(r.tax.totalTax, isFr)}</div>
-                  <div>{fmtCAD(r.tax.netIncome, isFr)}</div>
+                  <div>{fmtCAD(r.netCash, isFr)}</div>
                   <div>{((r.mtrApprox || 0) * 100).toFixed(0)}%</div>
                   <div>{r.tax.oasClawback > 0 ? 'Claw' : '—'}</div>
                 </div>

@@ -1,0 +1,32 @@
+.mpr-calculator-page {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.mpr-calculator-page :is(.text-xs, .text-sm, button, input, select, label) {
+  font-size: max(1rem, 16px);
+}
+
+@media (max-width: 767px) {
+  .mpr-calculator-page [role="tablist"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    height: auto;
+  }
+
+  .mpr-calculator-page button {
+    white-space: normal;
+    max-width: 100%;
+    height: auto;
+    min-height: 48px;
+  }
+
+  .mpr-calculator-page .flex {
+    flex-wrap: wrap;
+  }
+
+  .mpr-calculator-page :is(.flex, .grid) > * {
+    min-width: 0;
+  }
+}

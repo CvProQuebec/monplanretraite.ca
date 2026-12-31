@@ -39,7 +39,7 @@ const sections: ToolSection[] = [
     textFr:
       'Utilisez ces outils pour vos rentes, vos retraits et la durée de votre argent.',
     textEn: 'Use these tools for pensions, withdrawals and how long your money may last.',
-    toolIds: ['rrq-quick-compare', 'rrq-delay-simulator', 'ferr-optimization', 'withdrawal-sequence', 'longevity-planning'],
+    toolIds: ['rrq-quick-compare', 'rrq-delay-simulator', 'cpp-timing', 'ferr-optimization', 'withdrawal-sequence', 'dynamic-withdrawal', 'rvdaa', 'longevity-planning'],
   },
   {
     id: 'impots',

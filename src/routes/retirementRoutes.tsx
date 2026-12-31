@@ -1,6 +1,14 @@
+import './calculatorPages.css';
 import React from 'react';
 import { Route, Navigate } from 'react-router-dom';
 import { LocalizedRoute } from './LocalizedRoute';
+
+import { TOOLS_CATALOG } from '@/config/tools-catalog';
+import { CalculatorLanguage } from '../features/retirement/translations/calculatorCopy';
+import { PlanModule } from './ToolAccess';
+
+const FerrOptimization = React.lazy(() => import('../components/ui/FERROptimizationModule'));
+const MultiSourceTax = React.lazy(() => import('../components/ui/MultiSourceTaxOptimizationModule'));
 
 // Pages / Components (lazy to preserve chunking as in App.tsx)
 const PlanificationSuccessorale = React.lazy(() => import('../pages/PlanificationSuccessorale'));
@@ -15,6 +23,47 @@ const SimpleAssumptionsPage = React.lazy(() => import('../pages/SimpleAssumption
 const DynamicWithdrawalPlanningModule = React.lazy(
   () => import('../components/ui/DynamicWithdrawalPlanningModule')
 );
+const WithdrawalSequence = React.lazy(() => import('../components/ui/WithdrawalSequenceModule'));
+const ReturnCalculator = React.lazy(() => import('../components/ui/ReturnCalculator'));
+const CELIAPP = React.lazy(() => import('../components/ui/CELIAPPModule').then(m => ({ default: m.CELIAPPModule })));
+const RVDAA = React.lazy(() => import('../components/ui/RVDAAModule'));
+const Consolidation = React.lazy(() => import('../components/ui/FinancialConsolidationModule'));
+const Healthcare = React.lazy(() => import('../components/ui/HealthcareCostPlanningModule'));
+const Timing = React.lazy(() => import('../components/ui/CPPTimingOptimizationModule'));
+const Longevity = React.lazy(() => import('../components/ui/FinancialLongevityPlanningModule'));
+const Meltdown = React.lazy(() => import('../components/ui/RRSPMeltdownStrategiesModule'));
+
+const calculators: Record<string, (fr: boolean) => React.ReactElement> = {
+  'withdrawal-sequence': () => <WithdrawalSequence />,
+  'ferr-optimization': () => <PlanModule component={FerrOptimization} />,
+  'multi-source-tax-optimization': () => <MultiSourceTax />,
+  'advanced-performance-calculator': fr => <ReturnCalculator isFrench={fr} />,
+  celiapp: () => <PlanModule component={CELIAPP} />,
+  rvdaa: () => <PlanModule component={RVDAA} />,
+  'financial-consolidation': () => <Consolidation />,
+  'healthcare-costs': () => <Healthcare />,
+  'cpp-timing': () => <Timing />,
+  'longevity-planning': () => <Longevity />,
+  'dynamic-withdrawal': () => <DynamicWithdrawalPlanningModule />,
+  'rrsp-meltdown': () => <Meltdown />,
+};
+
+const toolRoutes = TOOLS_CATALOG.flatMap(({ id, routeFr, routeEn }) => {
+  const render = calculators[id];
+  if (!render) return [];
+  return Array.from(new Set([routeFr, routeEn]), path => ({
+    path,
+    element: (
+      <CalculatorLanguage.Provider value={path === routeEn ? 'en' : 'fr'}>
+        <div lang={path === routeEn ? 'en' : 'fr'} className="mpr-calculator-page">
+          {render(path === routeFr)}
+        </div>
+      </CalculatorLanguage.Provider>
+    ),
+  }));
+});
+export const calculatorPaths = new Set(toolRoutes.map(r => r.path));
+
 const ApplyWithdrawalOrder = React.lazy(() => import('../pages/ApplyWithdrawalOrder'));
 const RetirementWithdrawalComparison = React.lazy(() =>
   import('../features/retirement/components/RetirementWithdrawalComparison').then((m) => ({
@@ -79,6 +128,7 @@ const ExpensesPage = React.lazy(() => import('../pages/ExpensesPage'));
 export function RetirementRoutes() {
   return (
     <>
+      {toolRoutes.map(({ path, element }) => <Route key={path} path={path} element={element} />)}
       {/* Urgence — redirige vers la trousse PDF */}
       <Route path="/planification-urgence" element={<Navigate to="/trousse" replace />} />
       <Route path="/emergency-planning" element={<Navigate to="/kit" replace />} />
@@ -103,7 +153,6 @@ export function RetirementRoutes() {
       {LocalizedRoute({ fr: "/hypotheses-calcul", en: "/calculation-assumptions", component: SimpleAssumptionsPage })}
 
       {/* Retraits */}
-      {LocalizedRoute({ fr: "/sequence-retrait", en: "/withdrawal-sequence", component: DynamicWithdrawalPlanningModule })}
       {LocalizedRoute({ fr: "/retraits/apply", en: "/withdrawals/apply", component: ApplyWithdrawalOrder })}
       {LocalizedRoute({ fr: "/comparateur-retraits", en: "/withdrawal-comparison", component: RetirementWithdrawalComparison })}
 

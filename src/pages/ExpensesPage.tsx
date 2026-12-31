@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { CashflowSection } from '@/features/retirement/sections/CashflowSection';
 import SeasonalExpensesPlannerModule from '@/components/ui/SeasonalExpensesPlannerModule';
 import MonthlyBudgetPlanningModule from '@/components/ui/MonthlyBudgetPlanningModule';
+import { useLocation } from 'react-router-dom';
 import { useLanguage } from '@/features/retirement/hooks/useLanguage';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { DataMigrationService } from '@/services/DataMigrationService';
@@ -87,7 +88,9 @@ const demoUserData: any = {
 
 export const ExpensesPage: React.FC = () => {
   const { userData, updateUserData } = useRetirementData();
-  const { language } = useLanguage();
+  const { language: preferred } = useLanguage();
+  const path = useLocation().pathname.toLowerCase().replace(/\/$/, '');
+  const language = path === '/expenses' ? 'en' : path === '/depenses' ? 'fr' : preferred;
   const isFrench = language === 'fr';
 
   // Analyse de prévention des découverts (local, heuristiques simples)

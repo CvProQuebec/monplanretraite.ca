@@ -19,8 +19,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   
   const path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
   const isEnglish = toolRoute(path)?.english ?? (
-    ['/tools', '/my-dossier', '/my-budget', '/home', '/en'].includes(path) || path.startsWith('/en/') ||
-    (!['/', '/fr', '/outils', '/mon-dossier', '/budget', '/mon-budget'].includes(path) &&
+    ['/kit', '/expenses', '/my-income', '/my-retirement', '/start-here', '/tools', '/my-dossier', '/my-budget', '/home', '/en'].includes(path) || path.startsWith('/en/') ||
+    (!['/', '/tarifs', '/trousse', '/depenses', '/mes-revenus', '/ma-retraite', '/commencer', '/accueil', '/blog', '/fr', '/outils', '/mon-dossier', '/budget', '/mon-budget'].includes(path) &&
       !path.startsWith('/fr/') && language === 'en')
   );
 
@@ -30,9 +30,33 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   }, []);
   
 
+  const compactForm = ['/expenses','/depenses','/mes-revenus','/my-income','/my-retirement','/ma-retraite'].includes(path);
+  useEffect(() => {
+    document.documentElement.lang = isEnglish ? 'en' : 'fr';
+  }, [isEnglish, path]);
   return (
     <div className="seniors-mode high-contrast min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 font-sans">
       <style>{`
+        @media screen {
+          .mpr-form-page :is(div, section, form, fieldset, label, h1, input, select, button) {
+            min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+          }
+          .mpr-form-page button.whitespace-nowrap {
+            white-space: normal; height: auto; min-height: 48px; padding-block: 10px;
+          }
+          .mpr-form-page :is(.flex.items-center, .flex.justify-between) { flex-wrap: wrap; }
+        }
+        @media (max-width: 1023px) {
+          .mpr-form-page :is(.grid-cols-2,.grid-cols-3,.grid-cols-4) {grid-template-columns: minmax(0,1fr);}
+        }
+        .mpr-editorial :is(h1, h2, h3, p, a, button) { text-wrap: balance; }
+        .mpr-editorial .mpr-phrase { display: block; max-width: 100%; }
+        @media (max-width: 480px) {
+          .mpr-kit > section > div:last-child { padding-inline: 0 !important; }
+          .mpr-kit h1 { font-size: clamp(1.375rem, 7.45vw, 1.75rem) !important; }
+          .mpr-kit a[href*="dpdcart.com"] { padding-inline: 12px !important; }
+        }
+        .mpr-editorial .mpr-price { white-space: nowrap; font-size: 1.15em; line-height: 1.2; }
         /* Global policy: permanently disable quick navigation popups site-wide */
         .seniors-fixed-nav,
         .floating-controls,
@@ -47,7 +71,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Header adaptatif - ancienne navigation + 4 blocs seniors uniquement sur accueil */}
       <AdaptiveHeader isEnglish={isEnglish} />
       
-      <main>{children}</main>
+      <main className={compactForm ? "mpr-form-page" : undefined}>{children}</main>
       <Footer isEnglish={isEnglish} />
     </div>
   );

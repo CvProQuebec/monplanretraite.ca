@@ -1,152 +1,46 @@
-// ===== OAS/GIS SERVICE 2025 =====
-// Service pour Sécurité de la vieillesse et Supplément de revenu garanti
+import { estimateOAS } from './OASMonthly';
+import { simulate, quarter, emptyIncome, type Group } from './GISQuarter';
 
-export interface OASGISCalculation {
-  securiteVieillesse: {
-    montantMensuel: number;
-    ageDebut: number;
-    seuil_recuperation: number;
-    recuperationPartielle: number;
-    recuperationComplete: number;
-  };
-  supplementRevenuGaranti: {
-    montantMensuel: number;
-    seuilRevenu: number;
-    eligible: boolean;
-    combinaisonOptimale: boolean;
-  };
-  optimisationCombinaison: {
-    strategieRecommandee: string;
-    impactFiscal: number;
-    revenuNetProjecte: number;
-  };
+export type BenefitRequest = {
+  age:number; revenuAnnuel:number; statutConjoint:'SEUL'|'MARIE'|'CONJOINT_FAIT'|'INCONNU';
+  anneesResidence:number; revenuConjoint?:number; annee?:number; mois?:number;
+  moisDepuisAnniversaire?:number; reportMois?:number; horsCanada?:boolean;
+  revenuSRG?:number; revenuTravail?:number; revenuTravailConjoint?:number;
+  situationConjoint?:Exclude<Group,'single'>; examenRequis?:boolean;
+};
+
+function income(total:number,work=0){
+  if(![total,work].every(Number.isFinite)||work<0||work>total) throw new RangeError('Income');
+  return {work:Math.round(work*100),other:Math.round(total*100)-Math.round(work*100),registered:0};
 }
 
 export class OASGISService {
-  // Paramètres SV 2025
-  private static readonly SV_MONTANT_MAX_2025 = 717.15; // mensuel
-  private static readonly SV_SEUIL_RECUPERATION_2026 = 95323; // annuel
-  private static readonly SV_SEUIL_RECUPERATION_COMPLETE_2025 = 148451;
-  
-  // Paramètres SRG 2025
-  private static readonly SRG_MONTANT_MAX_2025 = 1065.47; // mensuel pour personne seule
-  private static readonly SRG_SEUIL_REVENUE_MAX_2025 = 21456; // annuel
-  
-  /**
-   * Calcule SV + SRG optimisé selon la situation
-   */
-  static calculateOASGIS(params: {
-    age: number;
-    revenuAnnuel: number;
-    statutConjoint: 'SEUL' | 'MARIE' | 'CONJOINT_FAIT';
-    revenuConjoint?: number;
-    anneesResidence: number;
-  }): OASGISCalculation {
-    
-    // Calcul Sécurité de la vieillesse
-    const montantSVBase = this.calculateOASAmount(params.anneesResidence);
-    const recuperationSV = this.calculateOASClawback(params.revenuAnnuel, params.age);
-    const montantSVNet = Math.max(0, montantSVBase - recuperationSV);
-    
-    // Calcul Supplément de revenu garanti
-    const srgCalculation = this.calculateGISAmount(
-      params.revenuAnnuel,
-      params.statutConjoint,
-      params.revenuConjoint
-    );
-    
-    return {
-      securiteVieillesse: {
-        montantMensuel: montantSVNet,
-        ageDebut: params.age >= 65 ? params.age : 65,
-        seuil_recuperation: this.SV_SEUIL_RECUPERATION_2026,
-        recuperationPartielle: recuperationSV,
-        recuperationComplete: this.SV_SEUIL_RECUPERATION_COMPLETE_2025
-      },
-      supplementRevenuGaranti: srgCalculation,
-      optimisationCombinaison: this.optimizeOASGISCombination(
-        montantSVNet,
-        srgCalculation,
-        params.revenuAnnuel
-      )
-    };
-  }
-  
-  private static calculateOASAmount(anneesResidence: number): number {
-    // Pension complète après 40 ans de résidence
-    const proportionResidence = Math.min(anneesResidence / 40, 1);
-    return this.SV_MONTANT_MAX_2025 * proportionResidence;
-  }
-  
-  private static calculateOASClawback(revenuAnnuel: number, age: number): number {
-    const seuil = age >= 75 
-      ? 153771  // Seuil plus élevé pour 75+
-      : this.SV_SEUIL_RECUPERATION_2026;
-      
-    if (revenuAnnuel <= seuil) return 0;
-    
-    const tauxRecuperation = 0.15; // 15%
-    const revenuDepasse = revenuAnnuel - seuil;
-    return Math.min(
-      revenuDepasse * tauxRecuperation / 12, // mensuel
-      this.SV_MONTANT_MAX_2025
-    );
-  }
-  
-  private static calculateGISAmount(
-    revenuAnnuel: number,
-    statutConjoint: string,
-    revenuConjoint?: number
-  ): any {
-    const revenuTotal = revenuAnnuel + (revenuConjoint || 0);
-    const seuilSRG = statutConjoint === 'SEUL' 
-      ? this.SRG_SEUIL_REVENUE_MAX_2025 
-      : this.SRG_SEUIL_REVENUE_MAX_2025 * 1.32; // Ajustement couples
-    
-    const eligible = revenuTotal <= seuilSRG;
-    
-    if (!eligible) {
-      return {
-        montantMensuel: 0,
-        seuilRevenu: seuilSRG,
-        eligible: false,
-        combinaisonOptimale: false
-      };
-    }
-    
-    // Calcul du montant SRG selon le revenu
-    const montantMax = statutConjoint === 'SEUL' 
-      ? this.SRG_MONTANT_MAX_2025 
-      : this.SRG_MONTANT_MAX_2025 * 0.6;
-      
-    const tauxReduction = 0.5; // 50 cents par dollar de revenu
-    const reduction = revenuTotal * tauxReduction / 12;
-    const montantMensuel = Math.max(0, montantMax - reduction);
-    
-    return {
-      montantMensuel,
-      seuilRevenu: seuilSRG,
-      eligible: true,
-      combinaisonOptimale: montantMensuel > 0
-    };
-  }
-  
-  private static optimizeOASGISCombination(
-    montantSV: number,
-    srgCalculation: any,
-    revenuAnnuel: number
-  ): any {
-    const revenuNetMensuel = montantSV + srgCalculation.montantMensuel;
-    
-    // Si éligible au SRG, ne pas reporter la SV
-    const strategieRecommandee = srgCalculation.eligible 
-      ? 'Commencer SV immédiatement à 65 ans - pas de bonification avec SRG'
-      : 'Considérer reporter SV pour bonification si revenus élevés';
-      
-    return {
-      strategieRecommandee,
-      impactFiscal: montantSV * 12 * 0.15, // SV imposable, SRG non-imposable
-      revenuNetProjecte: revenuNetMensuel
+  static calculateOASGIS(p:BenefitRequest){
+    const now=new Date();
+    const year=p.annee??now.getFullYear(), month=p.mois??now.getMonth()+1;
+    const months=p.moisDepuisAnniversaire??1,delay=p.reportMois??0;
+    if(!Number.isInteger(p.age)||!Number.isInteger(months)||months<0||months>11||
+      !Number.isFinite(p.revenuAnnuel)||(p.annee===undefined)!==(p.mois===undefined))
+      throw new RangeError('Date or income');
+    const sv=estimateOAS({year,month,ageMonths:p.age*12+months,residence:p.anneesResidence,
+      delay,abroad:p.horsCanada,income:p.revenuAnnuel});
+    const period=year+'-Q'+Math.ceil(month/3);
+    const single=p.statutConjoint==='SEUL';
+    const group=single?'single':p.situationConjoint;
+    const gis=sv.gisPossible && p.anneesResidence>=40 && !p.examenRequis &&
+      period===quarter && p.statutConjoint!=='INCONNU' && group && p.revenuSRG!==undefined &&
+      (single||p.revenuConjoint!==undefined) ? simulate({period,group,status:'full',
+        first:income(p.revenuSRG,p.revenuTravail),
+        second:single?emptyIncome():income(p.revenuConjoint!,p.revenuTravailConjoint)}) : null;
+    const amount=(gis?.base.amount??0)/100;
+    return {period,anneeRevenu:sv.taxYear,
+      securiteVieillesse:{montantMensuel:sv.gross,montantApresRecuperation:sv.net!,
+        ageDebut:65+delay/12,seuil_recuperation:sv.limit,recuperationPartielle:sv.recovery!,
+        recuperationComplete:sv.limit+sv.gross*80},
+      supplementRevenuGaranti:{montantMensuel:amount,seuilRevenu:(gis?.base.limit??0)/100,
+        disponible:!!gis||!sv.started,eligible:amount>0,combinaisonOptimale:false},
+      optimisationCombinaison:{strategieRecommandee:'',impactFiscal:0,revenuNetProjecte:null}
     };
   }
 }
+export type OASGISCalculation=ReturnType<typeof OASGISService.calculateOASGIS>;

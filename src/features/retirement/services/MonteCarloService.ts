@@ -1,3 +1,4 @@
+import { householdOAS } from './OASMonthly';
 // src/features/retirement/services/MonteCarloService.ts
 import { UserData, Calculations } from '../types';
 
@@ -140,7 +141,7 @@ export class MonteCarloService {
     
     // Générer la séquence de rendements pour cette simulation
     const returns = this.generateReturnSequence(
-      lifeExpectancy - currentAge,
+      lifeExpectancy - currentAge + 1,
       params
     );
     
@@ -156,7 +157,7 @@ export class MonteCarloService {
       // Revenus
       let income = 0;
       if (isRetired) {
-        income = this.calculateRetirementIncome(userData, age, cumulativeInflation);
+        income = this.calculateRetirementIncome(userData, age, cumulativeInflation, year);
       } else {
         income = (userData.personal.salaire1 + userData.personal.salaire2) * cumulativeInflation;
       }
@@ -257,7 +258,8 @@ export class MonteCarloService {
   private static calculateRetirementIncome(
     userData: UserData,
     age: number,
-    inflationFactor: number
+    inflationFactor: number,
+    year: number
   ): number {
     let income = 0;
     
@@ -271,47 +273,19 @@ export class MonteCarloService {
       income += userData.retirement.rrqMontantActuel2 * 12 * inflationFactor;
     }
     
-    // PSV (à 65 ans) - indexé à l'inflation
-    if (age >= 65) {
-      income += 8000 * inflationFactor;
-      if (userData.personal.prenom2) {
-        income += 8000 * inflationFactor;
-      }
-    }
-    
+    // Pension réellement inscrite, sans montant forfaitaire par défaut.
+    income += householdOAS(userData, new Date(year, 0, 1)).annual;
+
     // Pensions privées (partiellement indexées)
     const pensionIndexation = 0.5; // 50% d'indexation
     income += (userData.retirement.pensionPrivee1 + userData.retirement.pensionPrivee2) * 
               (1 + (inflationFactor - 1) * pensionIndexation);
     
-    // Retrait REER/FERR (4% ajusté)
-    const reerTotal = userData.savings.reer1 + userData.savings.reer2;
-    const withdrawalRate = age < 71 ? 0.04 : this.getMandatoryWithdrawalRate(age);
-    income += reerTotal * withdrawalRate;
-    
+    // Les comptes enregistrés sont déjà inclus dans la valeur nette.
+    // Un retrait interne ne crée aucun revenu externe dans ce modèle agrégé.
     return income;
   }
 
-  /**
-   * Taux de retrait obligatoire FERR
-   */
-  private static getMandatoryWithdrawalRate(age: number): number {
-    if (age < 71) return 0.04;
-    if (age >= 95) return 0.2;
-    
-    // Taux approximatifs selon l'âge
-    const rates: Record<number, number> = {
-      71: 0.0528, 72: 0.0540, 73: 0.0553, 74: 0.0567,
-      75: 0.0582, 76: 0.0598, 77: 0.0617, 78: 0.0636,
-      79: 0.0658, 80: 0.0682, 85: 0.0853, 90: 0.1196
-    };
-    
-    return rates[age] || 0.1;
-  }
-
-  /**
-   * Calcule les statistiques globales
-   */
   private static calculateStatistics(simulations: SimulationResult[]): MonteCarloStatistics {
     const finalCapitals = simulations.map(s => s.finalCapital);
     const successfulRuns = simulations.filter(s => s.success).length;

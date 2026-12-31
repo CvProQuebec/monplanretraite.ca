@@ -444,3 +444,6 @@ const AssetConsolidationModule: React.FC = () => {
                   <CheckCircle className="h-5 w-5 text-blue-600 mt-0.5" />
                   <div>
                     <div className="font-medium">Gestion centralisée</div>
+</div></div></CardContent></Card></div></TabsContent></Tabs></div>);
+};
+export default AssetConsolidationModule;

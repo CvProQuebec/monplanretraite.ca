@@ -53,7 +53,7 @@ export const SimpleNavigation: React.FC = () => {
   return (
     <nav className="retirement-navigation bg-gradient-to-r from-blue-800 to-blue-900 border-b-0 shadow-xl">
       <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between py-4">
+        <div className="flex flex-wrap items-center justify-between gap-y-2 py-4">
           {/* Logo et titre - FORCÉ avec timestamp */}
           <div className="flex items-center space-x-3">
             <img 
@@ -72,7 +72,7 @@ export const SimpleNavigation: React.FC = () => {
           </div>
 
           {/* Navigation horizontale - MODERNE et DYNAMIQUE */}
-          <div className="hidden md:flex items-center space-x-2">
+          <div className="hidden md:flex min-w-0 flex-1 flex-wrap items-center justify-center gap-2">
             {navigationItems.map((item) => (
               <button
                 key={item.id}

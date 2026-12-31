@@ -10,233 +10,149 @@ export interface PayrollPeriod {
   year: number;
 }
 
+export type PayFrequency = 'weekly' | 'biweekly' | 'every15days' | 'semimonthly' | 'monthly' | 'bimonthly';
+
 export interface PayrollCalendarConfig {
-  firstPayDateOfYear: string; // Date du premier versement de l'année (ex: "2025-01-02")
-  frequency: 'weekly' | 'biweekly' | 'bimonthly' | 'monthly';
-  workDaysPerPeriod?: number; // Jours de travail par période (optionnel)
+  firstPayDateOfYear: string;
+  frequency: PayFrequency;
+  workDaysPerPeriod?: number;
+}
+
+export interface SalarySchedule {
+  salaryFrequency?: PayFrequency;
+  salaryFirstPaymentDate?: string;
+  salaryFirstPayDateOfYear?: string;
+  salaryStartDate?: string;
+  salaryEndDate?: string;
+  salaryNetAmount?: number;
+  salaryRevisionDate?: string;
+  salaryRevisionAmount?: number;
+  salaryRevisionFrequency?: PayFrequency;
+  projectedAnnual?: number;
+  annualAmount?: number;
+}
+
+function civil(text: string): Date {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) throw new RangeError('Date invalide');
+  const [y,m,d] = text.split('-').map(Number);
+  const date = new Date(y,m-1,d);
+  if (date.getFullYear() !== y || date.getMonth() !== m-1 || date.getDate() !== d) {
+    throw new RangeError('Date invalide');
+  }
+  return date;
+}
+
+function shift(date: Date, days: number) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate()+days);
+}
+
+// Use the original monthly anchor even after a shorter month.
+function step(date: Date, frequency: PayFrequency, anchor: number, direction: 1 | -1) {
+  const y = date.getFullYear(), m = date.getMonth(), d = date.getDate();
+  switch (frequency) {
+    case 'weekly': return shift(date,7*direction);
+    case 'biweekly': return shift(date,14*direction);
+    case 'every15days': return shift(date,15*direction);
+    case 'monthly': return new Date(y,m+direction,Math.min(anchor,new Date(y,m+direction+1,0).getDate()));
+    case 'semimonthly':
+      if (direction === 1) return d === 1 ? new Date(y,m,15) : new Date(y,m+1,1);
+      return d === 15 ? new Date(y,m,1) : new Date(y,m-1,15);
+    default: throw new RangeError('Confirmez la fréquence de paie.');
+  }
 }
 
 export class PayrollCalendarService {
-  /**
-   * Génère le calendrier de paie pour une année donnée
-   */
+  static validateConfig(config: PayrollCalendarConfig) {
+    const errors: string[] = [];
+    try {
+      const first = civil(config.firstPayDateOfYear);
+      if (config.frequency === 'semimonthly' && ![1,15].includes(first.getDate())) {
+        errors.push('Choisissez le 1er ou le 15 du mois.');
+      }
+    } catch { errors.push('Date du premier versement invalide'); }
+    if (!['weekly','biweekly','every15days','semimonthly','monthly'].includes(config.frequency)) {
+      errors.push('Confirmez la fréquence de paie.');
+    }
+    return {isValid: !errors.length, errors};
+  }
+
   static generatePayrollCalendar(config: PayrollCalendarConfig, year: number): PayrollPeriod[] {
+    const validation = this.validateConfig(config);
+    if (!validation.isValid || !Number.isInteger(year) || year < 1000 || year > 9999) {
+      throw new RangeError(validation.errors[0] || 'Année invalide');
+    }
+    let payDate = civil(config.firstPayDateOfYear);
+    const anchor = payDate.getDate();
     const periods: PayrollPeriod[] = [];
-    const firstPayDate = new Date(config.firstPayDateOfYear);
-    
-    // S'assurer que la date est dans l'année courante
-    if (firstPayDate.getFullYear() !== year) {
-      firstPayDate.setFullYear(year);
+    while (payDate.getFullYear() <= year) {
+      if (payDate.getFullYear() === year) {
+        periods.push({periodNumber: periods.length+1, year, payDate,
+          startDate: step(payDate,config.frequency,anchor,-1),
+          endDate: shift(payDate,-1), isFullPeriod: true});
+      }
+      payDate = step(payDate,config.frequency,anchor,1);
     }
-    
-    let currentPayDate = new Date(firstPayDate);
-    let periodNumber = 1;
-    
-    // Générer les périodes pour toute l'année
-    while (currentPayDate.getFullYear() === year) {
-      const period = this.calculatePeriod(currentPayDate, config.frequency, periodNumber);
-      periods.push(period);
-      
-      // Passer à la période suivante
-      currentPayDate = this.getNextPayDate(currentPayDate, config.frequency);
-      periodNumber++;
-    }
-    
     return periods;
   }
 
-  /**
-   * Calcule une période de paie spécifique
-   */
-  private static calculatePeriod(payDate: Date, frequency: string, periodNumber: number): PayrollPeriod {
-    const startDate = new Date(payDate);
-    const endDate = new Date(payDate);
-    
-    // Calculer les dates de début et fin de la période de travail
-    switch (frequency) {
-      case 'weekly':
-        startDate.setDate(payDate.getDate() - 6); // 7 jours avant le versement
-        endDate.setDate(payDate.getDate() - 1);   // 1 jour avant le versement
-        break;
-        
-      case 'biweekly':
-        startDate.setDate(payDate.getDate() - 13); // 14 jours avant le versement
-        endDate.setDate(payDate.getDate() - 1);    // 1 jour avant le versement
-        break;
-        
-      case 'bimonthly':
-        startDate.setDate(payDate.getDate() - 14); // 15 jours avant le versement
-        endDate.setDate(payDate.getDate() - 1);    // 1 jour avant le versement
-        break;
-        
-      case 'monthly':
-        startDate.setMonth(payDate.getMonth() - 1); // 1 mois avant le versement
-        startDate.setDate(1); // Premier jour du mois précédent
-        endDate.setDate(payDate.getDate() - 1); // 1 jour avant le versement
-        break;
-    }
-    
-    // Déterminer si c'est une période complète
-    const isFullPeriod = this.isFullPeriod(startDate, endDate, frequency);
-    
-    return {
-      periodNumber,
-      startDate,
-      endDate,
-      payDate: new Date(payDate),
-      isFullPeriod,
-      year: payDate.getFullYear()
-    };
+  static calculateCompletedPeriods(config: PayrollCalendarConfig, targetDate = new Date()) {
+    return this.generatePayrollCalendar(config,targetDate.getFullYear()).filter(p=>p.payDate <= targetDate);
   }
 
-  /**
-   * Détermine si une période est complète
-   */
-  private static isFullPeriod(startDate: Date, endDate: Date, frequency: string): boolean {
-    const daysDiff = Math.floor((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
-    
-    switch (frequency) {
-      case 'weekly':
-        return daysDiff >= 7;
-      case 'biweekly':
-        return daysDiff >= 14;
-      case 'bimonthly':
-        return daysDiff >= 15;
-      case 'monthly':
-        return daysDiff >= 28; // Au moins 4 semaines
-      default:
-        return true;
-    }
+  static calculateTotalEarnings(config: PayrollCalendarConfig, salaryAmount: number, targetDate = new Date()) {
+    return cents(salaryAmount)*this.calculateCompletedPeriods(config,targetDate).length/100;
   }
 
-  /**
-   * Calcule la date du prochain versement
-   */
-  private static getNextPayDate(currentPayDate: Date, frequency: string): Date {
-    const nextDate = new Date(currentPayDate);
-    
-    switch (frequency) {
-      case 'weekly':
-        nextDate.setDate(currentPayDate.getDate() + 7);
-        break;
-      case 'biweekly':
-        nextDate.setDate(currentPayDate.getDate() + 14);
-        break;
-      case 'bimonthly':
-        nextDate.setDate(currentPayDate.getDate() + 15);
-        break;
-      case 'monthly':
-        nextDate.setMonth(currentPayDate.getMonth() + 1);
-        break;
-    }
-    
-    return nextDate;
-  }
-
-  /**
-   * Calcule le nombre de périodes de paie complètes jusqu'à une date donnée
-   */
-  static calculateCompletedPeriods(
-    config: PayrollCalendarConfig, 
-    targetDate: Date = new Date()
-  ): PayrollPeriod[] {
-    const year = targetDate.getFullYear();
+  static generatePayrollSummary(config: PayrollCalendarConfig, year: number) {
     const calendar = this.generatePayrollCalendar(config, year);
-    
-    // Filtrer les périodes complétées (date de versement <= date cible)
-    return calendar.filter(period => period.payDate <= targetDate);
+    const completedPeriods = calendar.filter(p=>p.payDate <= new Date()).length;
+    return {totalPeriods:calendar.length, completedPeriods, remainingPeriods:calendar.length-completedPeriods,
+      firstPayDate:calendar[0]?.payDate, lastPayDate:calendar[calendar.length-1]?.payDate};
   }
+}
 
-  /**
-   * Calcule le montant total gagné jusqu'à une date donnée
-   */
-  static calculateTotalEarnings(
-    config: PayrollCalendarConfig,
-    salaryAmount: number,
-    targetDate: Date = new Date()
-  ): number {
-    const completedPeriods = this.calculateCompletedPeriods(config, targetDate);
-    
-    // Calculer le total basé sur les périodes complètes
-    let totalEarnings = 0;
-    
-    completedPeriods.forEach(period => {
-      if (period.isFullPeriod) {
-        totalEarnings += salaryAmount;
-      } else {
-        // Pour les périodes partielles, calculer proportionnellement
-        const daysInPeriod = Math.floor((period.endDate.getTime() - period.startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
-        const expectedDays = this.getExpectedDaysForFrequency(config.frequency);
-        const ratio = Math.min(daysInPeriod / expectedDays, 1);
-        totalEarnings += salaryAmount * ratio;
-      }
-    });
-    
-    return totalEarnings;
+function cents(amount: number) {
+  if (!Number.isFinite(amount) || amount < 0 || !Number.isSafeInteger(Math.round(amount*100))) {
+    throw new RangeError('Montant de paie invalide');
   }
+  return Math.round(amount*100);
+}
 
-  /**
-   * Obtient le nombre de jours attendus pour une fréquence donnée
-   */
-  private static getExpectedDaysForFrequency(frequency: string): number {
-    switch (frequency) {
-      case 'weekly':
-        return 7;
-      case 'biweekly':
-        return 14;
-      case 'bimonthly':
-        return 15;
-      case 'monthly':
-        return 30;
-      default:
-        return 14;
-    }
+export function paymentCount(first: string, last: string, frequency: PayFrequency) {
+  const start = civil(first), end = civil(last);
+  let count = 0;
+  for (let year=start.getFullYear(); year<=end.getFullYear(); year++) {
+    count += PayrollCalendarService.generatePayrollCalendar({firstPayDateOfYear:first,frequency},year)
+      .filter(p=>p.payDate<=end).length;
   }
+  return count;
+}
 
-  /**
-   * Génère un résumé du calendrier de paie
-   */
-  static generatePayrollSummary(config: PayrollCalendarConfig, year: number): {
-    totalPeriods: number;
-    completedPeriods: number;
-    remainingPeriods: number;
-    firstPayDate: Date;
-    lastPayDate: Date;
-  } {
-    const calendar = this.generatePayrollCalendar(config, year);
-    const currentDate = new Date();
-    const completedPeriods = calendar.filter(period => period.payDate <= currentDate).length;
-    
-    return {
-      totalPeriods: calendar.length,
-      completedPeriods,
-      remainingPeriods: calendar.length - completedPeriods,
-      firstPayDate: calendar[0]?.payDate || new Date(),
-      lastPayDate: calendar[calendar.length - 1]?.payDate || new Date()
-    };
+export function salaryForYear(entry: SalarySchedule, year: number, through = new Date(year,11,31)) {
+  const frequency = entry.salaryFrequency;
+  const revised = entry.salaryRevisionFrequency;
+  if (frequency === 'bimonthly' || revised === 'bimonthly') throw new RangeError('Confirmez la fréquence de paie.');
+  if (entry.salaryNetAmount === undefined) return entry.projectedAnnual ?? entry.annualAmount ?? 0;
+  if (!frequency) throw new RangeError('Fréquence manquante');
+  const first = entry.salaryFirstPayDateOfYear || entry.salaryFirstPaymentDate || entry.salaryStartDate;
+  if (!first) {
+    if (entry.salaryNetAmount === 0) return 0;
+    throw new RangeError('Date de paie manquante');
   }
-
-  /**
-   * Valide une configuration de calendrier de paie
-   */
-  static validateConfig(config: PayrollCalendarConfig): { isValid: boolean; errors: string[] } {
-    const errors: string[] = [];
-    
-    // Valider la date du premier versement
-    const firstPayDate = new Date(config.firstPayDateOfYear);
-    if (isNaN(firstPayDate.getTime())) {
-      errors.push('Date du premier versement invalide');
-    }
-    
-    // Valider la fréquence
-    const validFrequencies = ['weekly', 'biweekly', 'bimonthly', 'monthly'];
-    if (!validFrequencies.includes(config.frequency)) {
-      errors.push('Fréquence de paie invalide');
-    }
-    
-    return {
-      isValid: errors.length === 0,
-      errors
-    };
+  const start = civil(entry.salaryStartDate || first);
+  const end = entry.salaryEndDate ? civil(entry.salaryEndDate) : through;
+  if (entry.salaryEndDate && end < start) throw new RangeError('Dates inversées');
+  const change = entry.salaryRevisionDate ? civil(entry.salaryRevisionDate) : undefined;
+  const newCycle = revised && revised !== frequency;
+  if (!change && (newCycle || entry.salaryRevisionAmount != null)) throw new RangeError('Date de révision manquante');
+  const dates = (date: string, freq: PayFrequency) =>
+    PayrollCalendarService.generatePayrollCalendar({firstPayDateOfYear:date,frequency:freq},year)
+      .map(p=>p.payDate).filter(d=>d>=start && d<=end && d<=through);
+  let payments = dates(first,frequency);
+  if (newCycle && change && entry.salaryRevisionDate) {
+    payments = payments.filter(d=>d<change).concat(dates(entry.salaryRevisionDate,revised));
   }
+  const before = cents(entry.salaryNetAmount);
+  const after = cents(entry.salaryRevisionAmount ?? entry.salaryNetAmount);
+  return payments.reduce((sum,d)=>sum+(change && d>=change ? after : before),0)/100;
 }

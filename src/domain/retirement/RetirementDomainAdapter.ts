@@ -39,19 +39,9 @@ try {
  */
 const taxEngine: ITaxEngine = {
   computeAnnualTax(input: any) {
-    // ProjectionEngine/Optimizers utilisent computeTaxYear()
-    try {
-      const out: any = (TaxEngineMod as any).computeTaxYear?.(input);
-      if (out && typeof out === 'object') {
-        return {
-          totalTax: out.totalTax ?? out.total ?? 0,
-          breakdown: out.breakdown ?? {}
-        };
-      }
-      return { totalTax: Number(out) || 0, breakdown: {} };
-    } catch {
-      return { totalTax: 0, breakdown: {} };
-    }
+    // An unavailable result must not be interpreted as zero tax.
+    const { totalTax, breakdown } = TaxEngineMod.computeTaxYear(input);
+    return { totalTax, breakdown: { ...breakdown } };
   },
   projectMultiYear(input: any) {
     // Façade minimale: délègue à ProjectionEngine.simulateYears si disponible

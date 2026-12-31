@@ -162,8 +162,8 @@ export const SRGQuickEvaluation: React.FC<{ userData: UserData }> = ({ userData 
   const [evaluation, setEvaluation] = useState<any>(null);
 
   useEffect(() => {
-    const eval = CalculationService.evaluateSRGPriority(userData);
-    setEvaluation(eval);
+    const priorityResult = CalculationService.evaluateSRGPriority(userData);
+    setEvaluation(priorityResult);
   }, [userData]);
 
   if (!evaluation) return <div>Chargement...</div>;
@@ -484,7 +484,7 @@ export const SRGValidationTests: React.FC = () => {
       testResults.push({
         test: 'Couple revenus moyens',
         passed: result2.person1.eligible || result2.person2?.eligible,
-        result: `P1: ${result2.person1.montantMensuel}$, P2: ${result2.person2?.montantMensuel || 0}
+        result: `P1: ${result2.person1.montantMensuel}$, P2: ${result2.person2?.montantMensuel || 0}$`
       });
     } catch (error) {
       testResults.push({

@@ -1,3 +1,4 @@
+import { useCalculatorCopy } from '@/features/retirement/translations/calculatorCopy';
 import React, { useState, useCallback } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -47,6 +48,7 @@ interface ConsolidationAnalysis {
 }
 
 const FinancialConsolidationModule: React.FC = () => {
+  const copy = useCalculatorCopy();
   const [data, setData] = useState<ConsolidationData>({
     accounts: [
       {
@@ -275,19 +277,17 @@ const FinancialConsolidationModule: React.FC = () => {
         <div className="flex items-center justify-center gap-2">
           <Layers className="h-8 w-8 text-purple-600" />
           <h1 className="text-3xl font-bold text-gray-900">
-            Consolidation Financière
+            {copy("Consolidation Financière")}
           </h1>
         </div>
         <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-          Analysez vos comptes dispersés et optimisez votre gestion financière 
-          en consolidant vos actifs selon les meilleures pratiques.
+          {copy("Analysez vos comptes dispersés et optimisez votre gestion financière en consolidant vos actifs selon les meilleures pratiques.")}
         </p>
         
         <Alert className="max-w-2xl mx-auto">
           <Info className="h-4 w-4" />
           <AlertDescription>
-            <strong>Conseil d'Expert :</strong> La consolidation peut réduire vos frais de 
-            gestion de 0,5% à 1,5% annuellement et simplifier grandement votre gestion.
+            <strong>{copy("Conseil d'Expert :")}</strong> {copy("La consolidation peut réduire vos frais de gestion de 0,5% à 1,5% annuellement et simplifier grandement votre gestion.")}
           </AlertDescription>
         </Alert>
       </div>
@@ -296,19 +296,19 @@ const FinancialConsolidationModule: React.FC = () => {
         <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="accounts" className="flex items-center gap-2">
             <Building className="h-4 w-4" />
-            Mes Comptes
+            {copy("Mes Comptes")}
           </TabsTrigger>
           <TabsTrigger value="analysis" className="flex items-center gap-2">
             <Target className="h-4 w-4" />
-            Analyse
+            {copy("Analyse")}
           </TabsTrigger>
           <TabsTrigger value="benefits" className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4" />
-            Avantages
+            {copy("Avantages")}
           </TabsTrigger>
           <TabsTrigger value="education" className="flex items-center gap-2">
             <Info className="h-4 w-4" />
-            Éducation
+            {copy("Éducation")}
           </TabsTrigger>
         </TabsList>
 
@@ -317,10 +317,10 @@ const FinancialConsolidationModule: React.FC = () => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Building className="h-5 w-5" />
-                Vos Comptes Actuels
+                {copy("Vos Comptes Actuels")}
               </CardTitle>
               <CardDescription>
-                Ajoutez tous vos comptes d'épargne et de retraite pour l'analyse
+                {copy("Ajoutez tous vos comptes d'épargne et de retraite pour l'analyse")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -328,74 +328,74 @@ const FinancialConsolidationModule: React.FC = () => {
                 {data.accounts.map((account, index) => (
                   <div key={account.id} className="p-4 border rounded-lg space-y-4">
                     <div className="flex items-center justify-between">
-                      <h4 className="font-semibold">Compte {index + 1}</h4>
+                      <h4 className="font-semibold">{copy("Compte")} {index + 1}</h4>
                       <Button
                         variant="outline"
                         size="sm"
                         onClick={() => removeAccount(account.id)}
                         className="text-red-600 hover:text-red-700"
                       >
-                        Supprimer
+                        {copy("Supprimer")}
                       </Button>
                     </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       <div>
-                        <Label>Institution</Label>
+                        <Label>{copy("Institution")}</Label>
                         <Input
                           value={account.institution}
                           onChange={(e) => updateAccount(account.id, 'institution', e.target.value)}
-                          placeholder="Ex: Institution financière, Caisse populaire"
+                          placeholder={copy("Ex: Institution financière, Caisse populaire")}
                         />
                       </div>
                       
                       <div>
-                        <Label>Type de Compte</Label>
+                        <Label>{copy("Type de Compte")}</Label>
                         <select
                           value={account.accountType}
                           onChange={(e) => updateAccount(account.id, 'accountType', e.target.value)}
                           className="w-full p-2 border border-gray-300 rounded-md"
                         >
-                          <option value="REER">REER</option>
-                          <option value="FERR">FERR</option>
-                          <option value="CELI">CELI</option>
-                          <option value="Non-enregistré">Non-enregistré</option>
-                          <option value="Pension">Fonds de Pension</option>
+                          <option value="REER">{copy("REER")}</option>
+                          <option value="FERR">{copy("FERR")}</option>
+                          <option value="CELI">{copy("CELI")}</option>
+                          <option value="Non-enregistré">{copy("Non-enregistré")}</option>
+                          <option value="Pension">{copy("Fonds de Pension")}</option>
                         </select>
                       </div>
                       
                       <div>
-                        <Label>Solde ($)</Label>
+                        <Label>{copy("Solde ($)")}</Label>
                         <Input
                           type="number"
                           value={account.balance || ''}
                           onChange={(e) => updateAccount(account.id, 'balance', parseFloat(e.target.value) || 0)}
-                          placeholder="Ex: 200 000"
+                          placeholder={copy("Ex: 200 000")}
                         />
                       </div>
                       
                       <div>
-                        <Label>Frais de Gestion (%)</Label>
+                        <Label>{copy("Frais de Gestion (%)")}</Label>
                         <Input
                           type="number"
                           step="0.1"
                           value={account.managementFees || ''}
                           onChange={(e) => updateAccount(account.id, 'managementFees', parseFloat(e.target.value) || 0)}
-                          placeholder="Ex: 2.5"
+                          placeholder={copy("Ex: 2.5")}
                         />
                       </div>
                       
                       <div>
-                        <Label>Performance</Label>
+                        <Label>{copy("Performance")}</Label>
                         <select
                           value={account.performanceRating}
                           onChange={(e) => updateAccount(account.id, 'performanceRating', e.target.value)}
                           className="w-full p-2 border border-gray-300 rounded-md"
                         >
-                          <option value="excellent">Excellente</option>
-                          <option value="good">Bonne</option>
-                          <option value="fair">Moyenne</option>
-                          <option value="poor">Pauvre</option>
+                          <option value="excellent">{copy("Excellente")}</option>
+                          <option value="good">{copy("Bonne")}</option>
+                          <option value="fair">{copy("Moyenne")}</option>
+                          <option value="poor">{copy("Pauvre")}</option>
                         </select>
                       </div>
                       
@@ -409,29 +409,29 @@ const FinancialConsolidationModule: React.FC = () => {
                 ))}
                 
                 <Button onClick={addAccount} variant="outline" className="w-full">
-                  Ajouter un Compte
+                  {copy("Ajouter un Compte")}
                 </Button>
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <Label htmlFor="targetInstitution">Institution Cible (optionnel)</Label>
+                  <Label htmlFor="targetInstitution">{copy("Institution Cible (optionnel)")}</Label>
                   <Input
                     id="targetInstitution"
                     value={data.targetInstitution}
                     onChange={(e) => setData(prev => ({ ...prev, targetInstitution: e.target.value }))}
-                    placeholder="Ex: Institution financière, Caisse populaire"
+                    placeholder={copy("Ex: Institution financière, Caisse populaire")}
                   />
                 </div>
                 
                 <div>
-                  <Label htmlFor="timeHorizon">Horizon de Placement (années)</Label>
+                  <Label htmlFor="timeHorizon">{copy("Horizon de Placement (années)")}</Label>
                   <Input
                     id="timeHorizon"
                     type="number"
                     value={data.timeHorizon || ''}
                     onChange={(e) => setData(prev => ({ ...prev, timeHorizon: parseFloat(e.target.value) || 0 }))}
-                    placeholder="Ex: 10"
+                    placeholder={copy("Ex: 10")}
                   />
                 </div>
               </div>
@@ -442,7 +442,7 @@ const FinancialConsolidationModule: React.FC = () => {
                 className="w-full"
                 size="lg"
               >
-                {isCalculating ? 'Analyse en cours...' : 'Analyser la Consolidation'}
+                {isCalculating ? copy("Analyse en cours...") : copy("Analyser la Consolidation")}
               </Button>
             </CardContent>
           </Card>
@@ -455,7 +455,7 @@ const FinancialConsolidationModule: React.FC = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <DollarSign className="h-5 w-5 text-green-600" />
-                    Analyse Financière
+                    {copy("Analyse Financière")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
@@ -464,45 +464,45 @@ const FinancialConsolidationModule: React.FC = () => {
                       <div className="text-2xl font-bold text-blue-600">
                         {formatCurrency(analysis.totalAssets)}
                       </div>
-                      <div className="text-sm text-gray-600">Total des Actifs</div>
+                      <div className="text-sm text-gray-600">{copy("Total des Actifs")}</div>
                     </div>
                     
                     <div className="text-center p-4 bg-red-50 rounded-lg">
                       <div className="text-2xl font-bold text-red-600">
                         {formatCurrency(analysis.currentFees)}
                       </div>
-                      <div className="text-sm text-gray-600">Frais Actuels/An</div>
+                      <div className="text-sm text-gray-600">{copy("Frais Actuels/An")}</div>
                     </div>
                     
                     <div className="text-center p-4 bg-green-50 rounded-lg">
                       <div className="text-2xl font-bold text-green-600">
                         {formatCurrency(analysis.projectedFees)}
                       </div>
-                      <div className="text-sm text-gray-600">Frais Projetés/An</div>
+                      <div className="text-sm text-gray-600">{copy("Frais Projetés/An")}</div>
                     </div>
                     
                     <div className="text-center p-4 bg-purple-50 rounded-lg">
                       <div className="text-2xl font-bold text-purple-600">
                         {formatCurrency(analysis.feeSavings)}
                       </div>
-                      <div className="text-sm text-gray-600">Économies/An</div>
+                      <div className="text-sm text-gray-600">{copy("Économies/An")}</div>
                     </div>
                   </div>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="text-center p-4 bg-yellow-50 rounded-lg">
                       <div className="text-2xl font-bold text-yellow-600">
-                        {analysis.diversificationScore}/100
+                        {copy(analysis.diversificationScore)}/100
                       </div>
-                      <div className="text-sm text-gray-600">Score de Simplicité</div>
+                      <div className="text-sm text-gray-600">{copy("Score de Simplicité")}</div>
                     </div>
                     
                     <div className="text-center p-4 bg-orange-50 rounded-lg">
                       <div className="text-2xl font-bold text-orange-600">
-                        {analysis.managementComplexity === 'low' ? 'Faible' :
-                         analysis.managementComplexity === 'medium' ? 'Moyenne' : 'Élevée'}
+                        {analysis.managementComplexity === 'low' ? copy("Faible") :
+                         analysis.managementComplexity === 'medium' ? copy("Moyenne") : copy("Élevée")}
                       </div>
-                      <div className="text-sm text-gray-600">Complexité de Gestion</div>
+                      <div className="text-sm text-gray-600">{copy("Complexité de Gestion")}</div>
                     </div>
                   </div>
                   
@@ -510,21 +510,21 @@ const FinancialConsolidationModule: React.FC = () => {
                     <div className="text-3xl font-bold text-green-600">
                       {formatCurrency(analysis.feeSavings * 10)}
                     </div>
-                    <div className="text-sm text-gray-600">Économies sur 10 ans</div>
+                    <div className="text-sm text-gray-600">{copy("Économies sur 10 ans")}</div>
                   </div>
                 </CardContent>
               </Card>
               
               <Card>
                 <CardHeader>
-                  <CardTitle>Recommandations Personnalisées</CardTitle>
+                  <CardTitle>{copy("Recommandations Personnalisées")}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
                     {analysis.recommendations.map((rec, index) => (
                       <div key={index} className="flex items-start gap-2 p-3 bg-blue-50 rounded-lg">
                         <Target className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                        <span className="text-sm">{rec}</span>
+                        <span className="text-sm">{copy(rec)}</span>
                       </div>
                     ))}
                   </div>
@@ -539,9 +539,9 @@ const FinancialConsolidationModule: React.FC = () => {
             <>
               <Card>
                 <CardHeader>
-                  <CardTitle>Avantages de la Consolidation</CardTitle>
+                  <CardTitle>{copy("Avantages de la Consolidation")}</CardTitle>
                   <CardDescription>
-                    Bénéfices potentiels de regrouper vos comptes
+                    {copy("Bénéfices potentiels de regrouper vos comptes")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -549,20 +549,20 @@ const FinancialConsolidationModule: React.FC = () => {
                     {analysis.consolidationBenefits.map((benefit, index) => (
                       <div key={index} className="p-4 border rounded-lg">
                         <div className="flex items-start justify-between mb-2">
-                          <h4 className="font-semibold">{benefit.benefit}</h4>
+                          <h4 className="font-semibold">{copy(benefit.benefit)}</h4>
                           <div className="flex gap-2">
                             <Badge className={getImpactColor(benefit.impact)}>
-                              Impact {benefit.impact === 'high' ? 'Élevé' : 
-                                     benefit.impact === 'medium' ? 'Moyen' : 'Faible'}
+                              {copy("Impact")} {benefit.impact === 'high' ? copy("Élevé") :
+                                     benefit.impact === 'medium' ? copy("Moyen") : copy("Faible")}
                             </Badge>
                             {benefit.savings && (
                               <Badge variant="outline">
-                                {formatCurrency(benefit.savings)}/an
+                                {formatCurrency(benefit.savings)}{copy("/an")}
                               </Badge>
                             )}
                           </div>
                         </div>
-                        <p className="text-sm text-gray-600">{benefit.description}</p>
+                        <p className="text-sm text-gray-600">{copy(benefit.description)}</p>
                       </div>
                     ))}
                   </div>
@@ -571,20 +571,20 @@ const FinancialConsolidationModule: React.FC = () => {
               
               <Card>
                 <CardHeader>
-                  <CardTitle>Risques et Mitigations</CardTitle>
+                  <CardTitle>{copy("Risques et Mitigations")}</CardTitle>
                   <CardDescription>
-                    Risques potentiels et comment les gérer
+                    {copy("Risques potentiels et comment les gérer")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     {analysis.consolidationRisks.map((risk, index) => (
                       <div key={index} className="p-4 border-l-4 border-red-500 bg-red-50">
-                        <h4 className="font-semibold text-red-800">{risk.risk}</h4>
-                        <p className="text-sm text-gray-600 mt-1">{risk.description}</p>
+                        <h4 className="font-semibold text-red-800">{copy(risk.risk)}</h4>
+                        <p className="text-sm text-gray-600 mt-1">{copy(risk.description)}</p>
                         <div className="mt-2 p-2 bg-green-50 rounded">
                           <p className="text-sm text-green-800">
-                            <strong>Mitigation :</strong> {risk.mitigation}
+                            <strong>{copy("Mitigation :")}</strong> {copy(risk.mitigation)}
                           </p>
                         </div>
                       </div>
@@ -599,73 +599,66 @@ const FinancialConsolidationModule: React.FC = () => {
         <TabsContent value="education" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Éducation : Consolidation Financière</CardTitle>
+              <CardTitle>{copy("Éducation : Consolidation Financière")}</CardTitle>
               <CardDescription>
-                Comprendre les enjeux de la consolidation de vos actifs
+                {copy("Comprendre les enjeux de la consolidation de vos actifs")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-4">
-                <h4 className="font-semibold text-lg">Avantages de la Consolidation</h4>
+                <h4 className="font-semibold text-lg">{copy("Avantages de la Consolidation")}</h4>
                 
                 <div className="p-4 bg-green-50 rounded-lg">
-                  <h5 className="font-medium">Réduction des Frais</h5>
+                  <h5 className="font-medium">{copy("Réduction des Frais")}</h5>
                   <p className="text-sm text-gray-600 mt-2">
-                    Les institutions offrent souvent de meilleurs taux pour des montants plus élevés. 
-                    Une réduction de 0,5% des frais sur 500 000$ représente 2 500$ d'économies annuelles.
+                    {copy("Les institutions offrent souvent de meilleurs taux pour des montants plus élevés. Une réduction de 0,5% des frais sur 500 000$ représente 2 500$ d'économies annuelles.")}
                   </p>
                 </div>
                 
                 <div className="p-4 bg-blue-50 rounded-lg">
-                  <h5 className="font-medium">Gestion Simplifiée</h5>
+                  <h5 className="font-medium">{copy("Gestion Simplifiée")}</h5>
                   <p className="text-sm text-gray-600 mt-2">
-                    Un seul relevé, une seule institution à contacter, une vue d'ensemble claire 
-                    de votre situation financière.
+                    {copy("Un seul relevé, une seule institution à contacter, une vue d'ensemble claire de votre situation financière.")}
                   </p>
                 </div>
                 
                 <div className="p-4 bg-purple-50 rounded-lg">
-                  <h5 className="font-medium">Optimisation FERR</h5>
+                  <h5 className="font-medium">{copy("Optimisation FERR")}</h5>
                   <p className="text-sm text-gray-600 mt-2">
-                    Avoir un seul FERR simplifie grandement la gestion des retraits minimums 
-                    obligatoires à partir de 72 ans.
+                    {copy("Avoir un seul FERR simplifie grandement la gestion des retraits minimums obligatoires à partir de 72 ans.")}
                   </p>
                 </div>
               </div>
               
               <div className="space-y-4">
-                <h4 className="font-semibold text-lg">Considérations Importantes</h4>
+                <h4 className="font-semibold text-lg">{copy("Considérations Importantes")}</h4>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 border rounded-lg">
-                    <h5 className="font-medium text-orange-600">Assurance-Dépôts</h5>
+                    <h5 className="font-medium text-orange-600">{copy("Assurance-Dépôts")}</h5>
                     <p className="text-sm text-gray-600 mt-2">
-                      SADC : 100 000$ par institution. AMF (Québec) : 100 000$ par institution. 
-                      Vérifiez la couverture après consolidation.
+                      {copy("SADC : 100 000$ par institution. AMF (Québec) : 100 000$ par institution. Vérifiez la couverture après consolidation.")}
                     </p>
                   </div>
                   
                   <div className="p-4 border rounded-lg">
-                    <h5 className="font-medium text-orange-600">Frais de Transfert</h5>
+                    <h5 className="font-medium text-orange-600">{copy("Frais de Transfert")}</h5>
                     <p className="text-sm text-gray-600 mt-2">
-                      Les transferts peuvent coûter 100-300$ par compte. Négociez la prise 
-                      en charge par la nouvelle institution.
+                      {copy("Les transferts peuvent coûter 100-300$ par compte. Négociez la prise en charge par la nouvelle institution.")}
                     </p>
                   </div>
                   
                   <div className="p-4 border rounded-lg">
-                    <h5 className="font-medium text-orange-600">Gamme de Produits</h5>
+                    <h5 className="font-medium text-orange-600">{copy("Gamme de Produits")}</h5>
                     <p className="text-sm text-gray-600 mt-2">
-                      Assurez-vous que l'institution cible offre tous les produits 
-                      nécessaires à votre stratégie de placement.
+                      {copy("Assurez-vous que l'institution cible offre tous les produits nécessaires à votre stratégie de placement.")}
                     </p>
                   </div>
                   
                   <div className="p-4 border rounded-lg">
-                    <h5 className="font-medium text-orange-600">Service Client</h5>
+                    <h5 className="font-medium text-orange-600">{copy("Service Client")}</h5>
                     <p className="text-sm text-gray-600 mt-2">
-                      Évaluez la qualité du service client et l'accessibilité 
-                      des conseillers de l'institution cible.
+                      {copy("Évaluez la qualité du service client et l'accessibilité des conseillers de l'institution cible.")}
                     </p>
                   </div>
                 </div>
@@ -674,9 +667,7 @@ const FinancialConsolidationModule: React.FC = () => {
               <Alert>
                 <Info className="h-4 w-4" />
                 <AlertDescription>
-                  <strong>Conseil Important :</strong> La consolidation n'est pas toujours 
-                  la meilleure solution. Évaluez vos besoins spécifiques et consultez un 
-                  planificateur financier avant de prendre une décision.
+                  <strong>{copy("Conseil Important :")}</strong> {copy("La consolidation n'est pas toujours la meilleure solution. Évaluez vos besoins spécifiques et consultez un planificateur financier avant de prendre une décision.")}
                 </AlertDescription>
               </Alert>
             </CardContent>

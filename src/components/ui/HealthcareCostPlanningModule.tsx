@@ -1,3 +1,4 @@
+import { useCalculatorCopy } from '@/features/retirement/translations/calculatorCopy';
 import React, { useState, useCallback } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -41,6 +42,7 @@ interface HealthcareProjection {
 }
 
 const HealthcareCostPlanningModule: React.FC = () => {
+  const copy = useCalculatorCopy();
   const [data, setData] = useState<HealthcarePlanningData>({
     currentAge: 55,
     retirementAge: 65,
@@ -244,19 +246,17 @@ const HealthcareCostPlanningModule: React.FC = () => {
         <div className="flex items-center justify-center gap-2">
           <Heart className="h-8 w-8 text-red-600" />
           <h1 className="text-3xl font-bold text-gray-900">
-            Planification des Coûts de Santé
+            {copy("Planification des Coûts de Santé")}
           </h1>
         </div>
         <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-          Planifiez et budgétez les coûts de santé pour votre retraite selon les données 
-          du système de santé canadien et les recommandations gouvernementales.
+          {copy("Planifiez et budgétez les coûts de santé pour votre retraite selon les données du système de santé canadien et les recommandations gouvernementales.")}
         </p>
         
         <Alert className="max-w-2xl mx-auto">
           <Info className="h-4 w-4" />
           <AlertDescription>
-            <strong>Statistique Canada :</strong> Les coûts de santé augmentent de 4-6% annuellement, 
-            soit le double de l'inflation générale. Une planification adéquate est essentielle.
+            <strong>{copy("Statistique Canada :")}</strong> {copy("Les coûts de santé augmentent de 4-6% annuellement, soit le double de l'inflation générale. Une planification adéquate est essentielle.")}
           </AlertDescription>
         </Alert>
       </div>
@@ -265,19 +265,19 @@ const HealthcareCostPlanningModule: React.FC = () => {
         <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="calculator" className="flex items-center gap-2">
             <Calculator className="h-4 w-4" />
-            Calculateur
+            {copy("Calculateur")}
           </TabsTrigger>
           <TabsTrigger value="risks" className="flex items-center gap-2">
             <Shield className="h-4 w-4" />
-            Analyse Risques
+            {copy("Analyse Risques")}
           </TabsTrigger>
           <TabsTrigger value="projection" className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4" />
-            Projection
+            {copy("Projection")}
           </TabsTrigger>
           <TabsTrigger value="education" className="flex items-center gap-2">
             <Info className="h-4 w-4" />
-            Éducation
+            {copy("Éducation")}
           </TabsTrigger>
         </TabsList>
 
@@ -286,76 +286,76 @@ const HealthcareCostPlanningModule: React.FC = () => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Calculator className="h-5 w-5" />
-                Vos Informations de Santé
+                {copy("Vos Informations de Santé")}
               </CardTitle>
               <CardDescription>
-                Entrez vos informations pour estimer vos coûts de santé futurs
+                {copy("Entrez vos informations pour estimer vos coûts de santé futurs")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
                   <div>
-                    <Label htmlFor="currentAge">Âge Actuel</Label>
+                    <Label htmlFor="currentAge">{copy("Âge Actuel")}</Label>
                     <Input
                       id="currentAge"
                       type="number"
                       value={data.currentAge || ''}
                       onChange={(e) => handleInputChange('currentAge', e.target.value)}
-                      placeholder="Ex: 55"
+                      placeholder={copy("Ex: 55")}
                     />
                   </div>
                   
                   <div>
-                    <Label htmlFor="retirementAge">Âge de Retraite Prévu</Label>
+                    <Label htmlFor="retirementAge">{copy("Âge de Retraite Prévu")}</Label>
                     <Input
                       id="retirementAge"
                       type="number"
                       value={data.retirementAge || ''}
                       onChange={(e) => handleInputChange('retirementAge', e.target.value)}
-                      placeholder="Ex: 65"
+                      placeholder={copy("Ex: 65")}
                     />
                   </div>
                   
                   <div>
-                    <Label htmlFor="currentHealth">État de Santé Actuel</Label>
+                    <Label htmlFor="currentHealth">{copy("État de Santé Actuel")}</Label>
                     <select
                       id="currentHealth"
                       value={data.currentHealthStatus}
                       onChange={(e) => handleSelectChange('currentHealthStatus', e.target.value)}
                       className="w-full p-2 border border-gray-300 rounded-md"
                     >
-                      <option value="excellent">Excellent</option>
-                      <option value="good">Bon</option>
-                      <option value="fair">Moyen</option>
-                      <option value="poor">Pauvre</option>
+                      <option value="excellent">{copy("Excellent")}</option>
+                      <option value="good">{copy("Bon")}</option>
+                      <option value="fair">{copy("Moyen")}</option>
+                      <option value="poor">{copy("Pauvre")}</option>
                     </select>
                   </div>
                   
                   <div>
-                    <Label htmlFor="familyHistory">Antécédents Familiaux</Label>
+                    <Label htmlFor="familyHistory">{copy("Antécédents Familiaux")}</Label>
                     <select
                       id="familyHistory"
                       value={data.familyHistory}
                       onChange={(e) => handleSelectChange('familyHistory', e.target.value)}
                       className="w-full p-2 border border-gray-300 rounded-md"
                     >
-                      <option value="low">Faible risque</option>
-                      <option value="medium">Risque modéré</option>
-                      <option value="high">Risque élevé</option>
+                      <option value="low">{copy("Faible risque")}</option>
+                      <option value="medium">{copy("Risque modéré")}</option>
+                      <option value="high">{copy("Risque élevé")}</option>
                     </select>
                   </div>
                 </div>
                 
                 <div className="space-y-4">
                   <div>
-                    <Label htmlFor="currentExpenses">Dépenses Santé Actuelles ($/an)</Label>
+                    <Label htmlFor="currentExpenses">{copy("Dépenses Santé Actuelles ($/an)")}</Label>
                     <Input
                       id="currentExpenses"
                       type="number"
                       value={data.currentHealthExpenses || ''}
                       onChange={(e) => handleInputChange('currentHealthExpenses', e.target.value)}
-                      placeholder="Ex: 2 000"
+                      placeholder={copy("Ex: 2 000")}
                     />
                   </div>
                   
@@ -368,32 +368,32 @@ const HealthcareCostPlanningModule: React.FC = () => {
                       className="rounded"
                     />
                     <Label htmlFor="hasExtendedBenefits">
-                      J'ai des avantages sociaux étendus
+                      {copy("J'ai des avantages sociaux étendus")}
                     </Label>
                   </div>
                   
                   {data.hasExtendedBenefits && (
                     <div>
-                      <Label htmlFor="benefitsEndAge">Âge de Fin des Avantages</Label>
+                      <Label htmlFor="benefitsEndAge">{copy("Âge de Fin des Avantages")}</Label>
                       <Input
                         id="benefitsEndAge"
                         type="number"
                         value={data.benefitsEndAge || ''}
                         onChange={(e) => handleInputChange('benefitsEndAge', e.target.value)}
-                        placeholder="Ex: 65"
+                        placeholder={copy("Ex: 65")}
                       />
                     </div>
                   )}
                   
                   <div>
-                    <Label htmlFor="healthcareInflation">Inflation Soins de Santé (%)</Label>
+                    <Label htmlFor="healthcareInflation">{copy("Inflation Soins de Santé (%)")}</Label>
                     <Input
                       id="healthcareInflation"
                       type="number"
                       step="0.1"
                       value={data.healthcareInflationRate || ''}
                       onChange={(e) => handleInputChange('healthcareInflationRate', e.target.value)}
-                      placeholder="Ex: 4.5"
+                      placeholder={copy("Ex: 4.5")}
                     />
                   </div>
                 </div>
@@ -405,7 +405,7 @@ const HealthcareCostPlanningModule: React.FC = () => {
                 className="w-full"
                 size="lg"
               >
-                {isCalculating ? 'Calcul en cours...' : 'Calculer les Coûts de Santé'}
+                {isCalculating ? copy("Calcul en cours...") : copy("Calculer les Coûts de Santé")}
               </Button>
             </CardContent>
           </Card>
@@ -415,7 +415,7 @@ const HealthcareCostPlanningModule: React.FC = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Heart className="h-5 w-5 text-red-600" />
-                  Estimation des Coûts de Santé
+                  {copy("Estimation des Coûts de Santé")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -424,14 +424,14 @@ const HealthcareCostPlanningModule: React.FC = () => {
                     <div className="text-2xl font-bold text-red-600">
                       {formatCurrency(projection.totalEstimatedCost)}
                     </div>
-                    <div className="text-sm text-gray-600">Coût Total Estimé (Vie Entière)</div>
+                    <div className="text-sm text-gray-600">{copy("Coût Total Estimé (Vie Entière)")}</div>
                   </div>
                   
                   <div className="text-center p-4 bg-blue-50 rounded-lg">
                     <div className="text-2xl font-bold text-blue-600">
                       {formatCurrency(projection.averageAnnualCost)}
                     </div>
-                    <div className="text-sm text-gray-600">Coût Annuel Moyen</div>
+                    <div className="text-sm text-gray-600">{copy("Coût Annuel Moyen")}</div>
                   </div>
                 </div>
               </CardContent>
@@ -443,51 +443,51 @@ const HealthcareCostPlanningModule: React.FC = () => {
           {projection && (
             <Card>
               <CardHeader>
-                <CardTitle>Analyse des Facteurs de Risque</CardTitle>
+                <CardTitle>{copy("Analyse des Facteurs de Risque")}</CardTitle>
                 <CardDescription>
-                  Évaluation personnalisée selon vos informations de santé
+                  {copy("Évaluation personnalisée selon vos informations de santé")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className={`p-4 rounded-lg border ${getRiskBgColor(projection.riskFactors.longTermCareRisk)}`}>
-                    <h4 className="font-semibold">Soins de Longue Durée</h4>
+                    <h4 className="font-semibold">{copy("Soins de Longue Durée")}</h4>
                     <div className={`text-2xl font-bold ${getRiskColor(projection.riskFactors.longTermCareRisk)}`}>
                       {projection.riskFactors.longTermCareRisk.toFixed(0)}%
                     </div>
                     <p className="text-sm text-gray-600 mt-2">
-                      Probabilité de nécessiter des soins prolongés
+                      {copy("Probabilité de nécessiter des soins prolongés")}
                     </p>
                   </div>
                   
                   <div className={`p-4 rounded-lg border ${getRiskBgColor(projection.riskFactors.criticalIllnessRisk)}`}>
-                    <h4 className="font-semibold">Maladie Critique</h4>
+                    <h4 className="font-semibold">{copy("Maladie Critique")}</h4>
                     <div className={`text-2xl font-bold ${getRiskColor(projection.riskFactors.criticalIllnessRisk)}`}>
                       {projection.riskFactors.criticalIllnessRisk.toFixed(0)}%
                     </div>
                     <p className="text-sm text-gray-600 mt-2">
-                      Risque de maladie critique coûteuse
+                      {copy("Risque de maladie critique coûteuse")}
                     </p>
                   </div>
                   
                   <div className={`p-4 rounded-lg border ${getRiskBgColor(projection.riskFactors.medicationCostRisk)}`}>
-                    <h4 className="font-semibold">Coûts Médicaments</h4>
+                    <h4 className="font-semibold">{copy("Coûts Médicaments")}</h4>
                     <div className={`text-2xl font-bold ${getRiskColor(projection.riskFactors.medicationCostRisk)}`}>
                       {projection.riskFactors.medicationCostRisk.toFixed(0)}%
                     </div>
                     <p className="text-sm text-gray-600 mt-2">
-                      Risque de coûts élevés de médicaments
+                      {copy("Risque de coûts élevés de médicaments")}
                     </p>
                   </div>
                 </div>
                 
                 <div className="space-y-3">
-                  <h4 className="font-semibold">Recommandations Personnalisées</h4>
+                  <h4 className="font-semibold">{copy("Recommandations Personnalisées")}</h4>
                   <div className="space-y-2">
                     {projection.recommendations.map((rec, index) => (
                       <div key={index} className="flex items-start gap-2 p-3 bg-blue-50 rounded-lg">
                         <AlertTriangle className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                        <span className="text-sm">{rec}</span>
+                        <span className="text-sm">{copy(rec)}</span>
                       </div>
                     ))}
                   </div>
@@ -501,9 +501,9 @@ const HealthcareCostPlanningModule: React.FC = () => {
           {projection && (
             <Card>
               <CardHeader>
-                <CardTitle>Projection des Coûts par Année</CardTitle>
+                <CardTitle>{copy("Projection des Coûts par Année")}</CardTitle>
                 <CardDescription>
-                  Évolution estimée de vos coûts de santé selon l'âge
+                  {copy("Évolution estimée de vos coûts de santé selon l'âge")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -511,20 +511,20 @@ const HealthcareCostPlanningModule: React.FC = () => {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b">
-                        <th className="text-left p-2">Année</th>
-                        <th className="text-left p-2">Âge</th>
-                        <th className="text-left p-2">Soins de Base</th>
-                        <th className="text-left p-2">Soins Prolongés</th>
-                        <th className="text-left p-2">Urgence Médicale</th>
-                        <th className="text-left p-2">Total Annuel</th>
-                        <th className="text-left p-2">Cumulatif</th>
+                        <th className="text-left p-2">{copy("Année")}</th>
+                        <th className="text-left p-2">{copy("Âge")}</th>
+                        <th className="text-left p-2">{copy("Soins de Base")}</th>
+                        <th className="text-left p-2">{copy("Soins Prolongés")}</th>
+                        <th className="text-left p-2">{copy("Urgence Médicale")}</th>
+                        <th className="text-left p-2">{copy("Total Annuel")}</th>
+                        <th className="text-left p-2">{copy("Cumulatif")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {projection.yearByYearProjection.slice(0, 20).map((year) => (
                         <tr key={year.year} className="border-b hover:bg-gray-50">
-                          <td className="p-2">{year.year}</td>
-                          <td className="p-2">{year.age}</td>
+                          <td className="p-2">{copy(year.year)}</td>
+                          <td className="p-2">{copy(year.age)}</td>
                           <td className="p-2">{formatCurrency(year.basicHealthcare)}</td>
                           <td className="p-2">{formatCurrency(year.extendedCare)}</td>
                           <td className="p-2">{formatCurrency(year.emergencyReserve)}</td>
@@ -538,7 +538,7 @@ const HealthcareCostPlanningModule: React.FC = () => {
                 
                 {projection.yearByYearProjection.length > 20 && (
                   <p className="text-sm text-gray-500 mt-4 text-center">
-                    Affichage des 20 premières années. Projection complète disponible dans le rapport détaillé.
+                    {copy("Affichage des 20 premières années. Projection complète disponible dans le rapport détaillé.")}
                   </p>
                 )}
               </CardContent>
@@ -549,105 +549,93 @@ const HealthcareCostPlanningModule: React.FC = () => {
         <TabsContent value="education" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Éducation : Coûts de Santé à la Retraite</CardTitle>
+              <CardTitle>{copy("Éducation : Coûts de Santé à la Retraite")}</CardTitle>
               <CardDescription>
-                Comprendre l'évolution des coûts de santé selon les données canadiennes
+                {copy("Comprendre l'évolution des coûts de santé selon les données canadiennes")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-4">
-                <h4 className="font-semibold text-lg">Réalités du Système de Santé Canadien</h4>
+                <h4 className="font-semibold text-lg">{copy("Réalités du Système de Santé Canadien")}</h4>
                 
                 <div className="p-4 bg-blue-50 rounded-lg">
-                  <h5 className="font-medium">Couverture Publique vs Privée</h5>
+                  <h5 className="font-medium">{copy("Couverture Publique vs Privée")}</h5>
                   <p className="text-sm text-gray-600 mt-2">
-                    Le système public couvre les soins hospitaliers et médicaux de base, mais plusieurs 
-                    coûts restent à votre charge : médicaments, soins dentaires, soins de la vue, 
-                    physiothérapie, et soins de longue durée.
+                    {copy("Le système public couvre les soins hospitaliers et médicaux de base, mais plusieurs coûts restent à votre charge : médicaments, soins dentaires, soins de la vue, physiothérapie, et soins de longue durée.")}
                   </p>
                 </div>
                 
                 <div className="p-4 bg-yellow-50 rounded-lg">
-                  <h5 className="font-medium">Inflation des Coûts de Santé</h5>
+                  <h5 className="font-medium">{copy("Inflation des Coûts de Santé")}</h5>
                   <p className="text-sm text-gray-600 mt-2">
-                    Selon Statistique Canada, les coûts de santé augmentent de 4-6% annuellement, 
-                    soit le double de l'inflation générale. Cette tendance s'accélère avec le 
-                    vieillissement de la population.
+                    {copy("Selon Statistique Canada, les coûts de santé augmentent de 4-6% annuellement, soit le double de l'inflation générale. Cette tendance s'accélère avec le vieillissement de la population.")}
                   </p>
                 </div>
                 
                 <div className="p-4 bg-red-50 rounded-lg">
-                  <h5 className="font-medium">Coûts de Soins de Longue Durée</h5>
+                  <h5 className="font-medium">{copy("Coûts de Soins de Longue Durée")}</h5>
                   <p className="text-sm text-gray-600 mt-2">
-                    Au Canada, les coûts de soins de longue durée peuvent atteindre 50 000$ à 80 000$ 
-                    par année. Seulement 30% des coûts sont couverts par les programmes publics.
+                    {copy("Au Canada, les coûts de soins de longue durée peuvent atteindre 50 000$ à 80 000$ par année. Seulement 30% des coûts sont couverts par les programmes publics.")}
                   </p>
                 </div>
               </div>
               
               <div className="space-y-4">
-                <h4 className="font-semibold text-lg">Stratégies de Protection</h4>
+                <h4 className="font-semibold text-lg">{copy("Stratégies de Protection")}</h4>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 border rounded-lg">
-                    <h5 className="font-medium text-green-600">Assurance Maladie Grave</h5>
+                    <h5 className="font-medium text-green-600">{copy("Assurance Maladie Grave")}</h5>
                     <p className="text-sm text-gray-600 mt-2">
-                      Couvre les coûts associés aux maladies critiques (cancer, AVC, crise cardiaque). 
-                      Paiement forfaitaire pour couvrir les frais non remboursés.
+                      {copy("Couvre les coûts associés aux maladies critiques (cancer, AVC, crise cardiaque). Paiement forfaitaire pour couvrir les frais non remboursés.")}
                     </p>
                   </div>
                   
                   <div className="p-4 border rounded-lg">
-                    <h5 className="font-medium text-green-600">Assurance Soins de Longue Durée</h5>
+                    <h5 className="font-medium text-green-600">{copy("Assurance Soins de Longue Durée")}</h5>
                     <p className="text-sm text-gray-600 mt-2">
-                      Couvre les coûts de soins prolongés à domicile ou en établissement. 
-                      Essentielle pour protéger votre épargne-retraite.
+                      {copy("Couvre les coûts de soins prolongés à domicile ou en établissement. Essentielle pour protéger votre épargne-retraite.")}
                     </p>
                   </div>
                   
                   <div className="p-4 border rounded-lg">
-                    <h5 className="font-medium text-green-600">Compte Santé Dédié</h5>
+                    <h5 className="font-medium text-green-600">{copy("Compte Santé Dédié")}</h5>
                     <p className="text-sm text-gray-600 mt-2">
-                      Maintenez un compte séparé pour les urgences médicales. Recommandation : 
-                      10 000$ à 25 000$ selon votre situation.
+                      {copy("Maintenez un compte séparé pour les urgences médicales. Recommandation : 10 000$ à 25 000$ selon votre situation.")}
                     </p>
                   </div>
                   
                   <div className="p-4 border rounded-lg">
-                    <h5 className="font-medium text-green-600">Prévention et Mode de Vie</h5>
+                    <h5 className="font-medium text-green-600">{copy("Prévention et Mode de Vie")}</h5>
                     <p className="text-sm text-gray-600 mt-2">
-                      Investir dans la prévention (exercice, nutrition, examens réguliers) 
-                      peut réduire significativement les coûts futurs.
+                      {copy("Investir dans la prévention (exercice, nutrition, examens réguliers) peut réduire significativement les coûts futurs.")}
                     </p>
                   </div>
                 </div>
               </div>
               
               <div className="space-y-4">
-                <h4 className="font-semibold text-lg">Programmes Gouvernementaux Disponibles</h4>
+                <h4 className="font-semibold text-lg">{copy("Programmes Gouvernementaux Disponibles")}</h4>
                 
                 <div className="space-y-3">
                   <div className="p-4 border-l-4 border-blue-500 bg-blue-50">
-                    <h5 className="font-medium">Crédit d'Impôt pour Frais Médicaux</h5>
+                    <h5 className="font-medium">{copy("Crédit d'Impôt pour Frais Médicaux")}</h5>
                     <p className="text-sm text-gray-600 mt-1">
-                      Crédit fédéral et provincial pour frais médicaux dépassant 3% du revenu net 
-                      ou 2 635$ (2025), selon le moindre des deux.
+                      {copy("Crédit fédéral et provincial pour frais médicaux dépassant 3% du revenu net ou 2 635$ (2025), selon le moindre des deux.")}
                     </p>
                   </div>
                   
                   <div className="p-4 border-l-4 border-green-500 bg-green-50">
-                    <h5 className="font-medium">Crédit d'Impôt pour Maintien à Domicile</h5>
+                    <h5 className="font-medium">{copy("Crédit d'Impôt pour Maintien à Domicile")}</h5>
                     <p className="text-sm text-gray-600 mt-1">
-                      Crédit d'impôt remboursable du Québec pour aider les aînés à demeurer 
-                      à domicile (entretien ménager, déneigement, etc.).
+                      {copy("Crédit d'impôt remboursable du Québec pour aider les aînés à demeurer à domicile (entretien ménager, déneigement, etc.).")}
                     </p>
                   </div>
                   
                   <div className="p-4 border-l-4 border-purple-500 bg-purple-50">
-                    <h5 className="font-medium">Programmes d'Aide aux Médicaments</h5>
+                    <h5 className="font-medium">{copy("Programmes d'Aide aux Médicaments")}</h5>
                     <p className="text-sm text-gray-600 mt-1">
-                      Régime public d'assurance médicaments du Québec et programmes fédéraux 
-                      pour personnes à faible revenu.
+                      {copy("Régime public d'assurance médicaments du Québec et programmes fédéraux pour personnes à faible revenu.")}
                     </p>
                   </div>
                 </div>
@@ -656,9 +644,7 @@ const HealthcareCostPlanningModule: React.FC = () => {
               <Alert>
                 <Info className="h-4 w-4" />
                 <AlertDescription>
-                  <strong>Conseil Important :</strong> Les coûts de santé sont imprévisibles. 
-                  Une planification conservatrice avec des marges de sécurité est recommandée 
-                  pour protéger votre qualité de vie à la retraite.
+                  <strong>{copy("Conseil Important :")}</strong> {copy("Les coûts de santé sont imprévisibles. Une planification conservatrice avec des marges de sécurité est recommandée pour protéger votre qualité de vie à la retraite.")}
                 </AlertDescription>
               </Alert>
             </CardContent>

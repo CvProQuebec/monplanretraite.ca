@@ -1,9 +1,10 @@
+import { salaryForYear, type SalarySchedule } from './PayrollCalendarService';
 /**
  * Découplage Services ↔ UI:
  * Déclare un type local minimal pour éviter d'importer un type depuis un composant UI.
  * (Respect de la règle "Services ne doivent pas dépendre des composants UI")
  */
-type IncomeEntry = {
+type IncomeEntry = SalarySchedule & {
   type: string;
   description?: string;
   isActive: boolean;
@@ -31,12 +32,25 @@ export class IncomeIntegrationService {
    */
   static convertToFinancialAssistantFormat(
     unifiedIncome1: IncomeEntry[] = [],
-    unifiedIncome2: IncomeEntry[] = []
+    unifiedIncome2: IncomeEntry[] = [],
+    year = new Date().getFullYear()
   ) {
+    let payrollPending = false;
+    const normalize = (entry: IncomeEntry) => {
+      if (!entry.isActive || !['salaire','emploi-saisonnier'].includes(entry.type)) return entry;
+      try { return { ...entry, projectedAnnual: salaryForYear(entry, year) }; }
+      catch {
+        payrollPending = true;
+        return { ...entry, projectedAnnual: 0 };
+      }
+    };
+    unifiedIncome1 = unifiedIncome1.map(normalize);
+    unifiedIncome2 = unifiedIncome2.map(normalize);
     const person1Income = this.calculateTotalMonthlyIncome(unifiedIncome1);
     const person2Income = this.calculateTotalMonthlyIncome(unifiedIncome2);
     
     return {
+      payrollPending,
       monthlyIncome: person1Income + person2Income,
       person1MonthlyIncome: person1Income,
       person2MonthlyIncome: person2Income,
@@ -156,6 +170,7 @@ export class IncomeIntegrationService {
   private static getMonthlyAmount(entry: IncomeEntry): number {
     switch (entry.type) {
       case 'salaire':
+      case 'emploi-saisonnier':
       case 'dividendes':
       case 'travail-autonome':
       case 'autres':

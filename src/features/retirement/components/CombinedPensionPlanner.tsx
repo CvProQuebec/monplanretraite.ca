@@ -78,7 +78,7 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
   const texts = {
     fr: {
       title: 'Planificateur de Retraite Combiné',
-      subtitle: 'CPP + RRQ + Épargne personnelle',
+      subtitle: 'RRQ ou RPC et épargne personnelle',
       overview: 'Vue d\'ensemble',
       scenarios: 'Scénarios',
       monteCarlo: 'Simulation Monte Carlo',
@@ -93,8 +93,8 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
       replacementRate: 'Taux de remplacement',
       sustainabilityScore: 'Score de durabilité',
       recommendations: 'Recommandations',
-      cppPension: 'Pension CPP',
-      rrqPension: 'Pension RRQ',
+      cppPension: 'Pension du RPC',
+      rrqPension: 'Rente du RRQ',
       personalSavings: 'Épargne personnelle',
       conservative: 'Conservateur',
       moderate: 'Modéré',
@@ -116,7 +116,7 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
     },
     en: {
       title: 'Combined Retirement Planner',
-      subtitle: 'CPP + RRQ + Personal Savings',
+      subtitle: 'QPP or CPP and personal savings',
       overview: 'Overview',
       scenarios: 'Scenarios',
       monteCarlo: 'Monte Carlo Simulation',
@@ -132,7 +132,7 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
       sustainabilityScore: 'Sustainability score',
       recommendations: 'Recommendations',
       cppPension: 'CPP Pension',
-      rrqPension: 'RRQ Pension',
+      rrqPension: 'QPP pension',
       personalSavings: 'Personal Savings',
       conservative: 'Conservative',
       moderate: 'Moderate',
@@ -160,7 +160,7 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
   const calculateCombinedPension = async () => {
     setIsCalculating(true);
     try {
-      const results = CombinedPensionService.calculateCombinedPension(combinedData);
+      const results = CombinedPensionService.calculateCombinedPension(CombinedPensionService.scenarioAtAge(combinedData, combinedData.retirementAge));
       setCombinedResults(results);
       
       // Générer les scénarios
@@ -188,6 +188,12 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
   };
   
   // Mise à jour des données
+  useEffect(() => {
+    setCombinedResults(null);
+    setScenarios([]);
+    setMonteCarloResults(null);
+  }, [combinedData]);
+
   const updateCombinedData = (field: keyof CombinedPensionData, value: any) => {
     setCombinedData(prev => ({
       ...prev,
@@ -283,22 +289,34 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
+          <label className="block text-lg">
+            {language === 'fr' ? 'Régime à inclure dans le total de cette personne' : 'Plan to include in this person’s total'}
+            <select className="block w-full rounded-md border p-3 text-base" value={combinedData.publicPlan ?? ''}
+              onChange={e=>updateCombinedData('publicPlan',e.target.value)}>
+              <option value="" disabled>{language === 'fr' ? 'Choisissez un seul régime' : 'Choose one plan'}</option>
+              <option value="rrq">{language === 'fr' ? 'RRQ' : 'QPP'}</option>
+              <option value="cpp">{language === 'fr' ? 'RPC' : 'CPP'}</option>
+            </select>
+          </label>
+          <p className="text-base">{language === 'fr'
+            ? 'Simulation simplifiée sur des données fictives. Le RPC utilise les paramètres historiques du modèle. Vérifiez votre relevé avant toute décision.'
+            : 'Simplified simulation with fictitious data. CPP uses historical model parameters. Check your statement before making a decision.'}</p>
           {/* Paramètres de base */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-1">Âge de retraite</label>
+              <label className="block text-base font-medium mb-1">Âge de retraite</label>
               <input
                 type="number"
                 value={combinedData.retirementAge}
                 onChange={(e) => updateCombinedData('retirementAge', parseInt(e.target.value))}
                 className="w-full px-3 py-2 border rounded-md"
-                min="55"
+                min="60"
                 max="75"
                 aria-label="Âge de retraite"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Espérance de vie</label>
+              <label className="block text-base font-medium mb-1">Espérance de vie</label>
               <input
                 type="number"
                 value={combinedData.lifeExpectancy}
@@ -310,7 +328,7 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Taux d'inflation (%)</label>
+              <label className="block text-base font-medium mb-1">Taux d'inflation (%)</label>
               <input
                 type="number"
                 value={combinedData.inflationRate * 100}
@@ -323,7 +341,7 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Rendement investissement (%)</label>
+              <label className="block text-base font-medium mb-1">Rendement investissement (%)</label>
               <input
                 type="number"
                 value={combinedData.investmentReturn * 100}
@@ -341,7 +359,7 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
           <div className="flex flex-wrap gap-2">
             <Button 
               onClick={calculateCombinedPension} 
-              disabled={isCalculating}
+              disabled={isCalculating || !combinedData.publicPlan || !(combinedData.retirementAge >= 60 && combinedData.retirementAge <= 75)}
               className="flex items-center gap-2"
             >
               {isCalculating ? (
@@ -360,7 +378,7 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
             <Button 
               variant="outline" 
               onClick={runMonteCarloSimulation}
-              disabled={isMonteCarloRunning}
+              disabled={isMonteCarloRunning || !combinedData.publicPlan}
               className="flex items-center gap-2"
             >
               {isMonteCarloRunning ? (
@@ -424,18 +442,18 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <div className="flex justify-between">
+                    {combinedResults.selectedPlan === 'cpp' && <div className="flex justify-between">
                       <span>{t.cppPension}:</span>
                       <span className="font-semibold">
-                        ${combinedResults.cpp.pensionMensuelle.toFixed(2)}/mois
+                        ${combinedResults.cpp.montantMensuel.toFixed(2)}/mois
                       </span>
-                    </div>
-                    <div className="flex justify-between">
+                    </div>}
+                    {combinedResults.selectedPlan === 'rrq' && <div className="flex justify-between">
                       <span>{t.rrqPension}:</span>
                       <span className="font-semibold">
                         ${combinedResults.rrq.pensionMensuelle.toFixed(2)}/mois
                       </span>
-                    </div>
+                    </div>}
                     <div className="flex justify-between">
                       <span>{t.personalSavings}:</span>
                       <span className="font-semibold">
@@ -481,7 +499,7 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
                     {combinedResults.recommendations.map((rec, index) => (
                       <div key={index} className="flex items-start gap-2">
                         <Info className="h-4 w-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                        <span className="text-sm">{rec}</span>
+                        <span className="text-base">{rec}</span>
                       </div>
                     ))}
                   </div>
@@ -553,7 +571,7 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
                 <CardContent className="py-8 text-center">
                   <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
                   <p className="text-lg font-medium">{t.monteCarloRunning}</p>
-                  <p className="text-sm text-gray-500">Veuillez patienter...</p>
+                  <p className="text-base text-gray-500">Veuillez patienter...</p>
                 </CardContent>
               </Card>
             ) : monteCarloResults ? (
@@ -574,25 +592,25 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
                         <div className="text-2xl font-bold text-blue-600">
                           ${monteCarloResults.statistiques.revenuMoyen.toFixed(0)}
                         </div>
-                        <div className="text-sm text-gray-500">{t.averageIncome}</div>
+                        <div className="text-base text-gray-500">{t.averageIncome}</div>
                       </div>
                       <div className="text-center">
                         <div className="text-2xl font-bold text-green-600">
                           ${monteCarloResults.statistiques.revenuMedian.toFixed(0)}
                         </div>
-                        <div className="text-sm text-gray-500">{t.medianIncome}</div>
+                        <div className="text-base text-gray-500">{t.medianIncome}</div>
                       </div>
                       <div className="text-center">
                         <div className="text-2xl font-bold text-orange-600">
                           ${monteCarloResults.statistiques.ecartType.toFixed(0)}
                         </div>
-                        <div className="text-sm text-gray-500">{t.standardDeviation}</div>
+                        <div className="text-base text-gray-500">{t.standardDeviation}</div>
                       </div>
                       <div className="text-center">
                         <div className="text-2xl font-bold text-purple-600">
                           {(monteCarloResults.statistiques.probabiliteReussite * 100).toFixed(0)}%
                         </div>
-                        <div className="text-sm text-gray-500">Probabilité de succès</div>
+                        <div className="text-base text-gray-500">Probabilité de succès</div>
                       </div>
                     </div>
                   </CardContent>
@@ -610,7 +628,7 @@ export const CombinedPensionPlanner: React.FC<CombinedPensionPlannerProps> = ({ 
                           <div className="text-lg font-bold text-gray-700">
                             ${value.toFixed(0)}
                           </div>
-                          <div className="text-sm text-gray-500">{key.toUpperCase()}</div>
+                          <div className="text-base text-gray-500">{key.toUpperCase()}</div>
                         </div>
                       ))}
                     </div>

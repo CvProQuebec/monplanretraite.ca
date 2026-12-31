@@ -12,16 +12,6 @@ import { GovernmentRoutes } from '@/routes/governmentRoutes';
 import MarketingExtrasRoutes from '@/routes/marketingExtrasRoutes';
 import ReportsRoutes from '@/routes/reportsRoutes';
 
-jest.mock('@/hooks/useAuth', () => ({
-  useAuth: () => ({
-    user: null,
-    loading: false,
-    canSignIn: false,
-    signInWithGoogle: jest.fn(),
-    signOut: jest.fn()
-  })
-}));
-
 function ssrRender(element: React.ReactElement) {
   // Smoke helper: render synchronously to string (Suspense fallbacks will be emitted)
   return renderToString(element);

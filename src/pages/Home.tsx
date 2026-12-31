@@ -35,7 +35,7 @@ const heroPillars: HeroPillar[] = [
   },
   {
     icon: ClipboardList,
-    titleFr: 'Depenses',
+    titleFr: 'Dépenses',
     titleEn: 'Expenses',
     textFr: 'Voir clair dans vos besoins mensuels et vos choix de vie.',
     textEn: 'See your monthly needs and life choices more clearly.',
@@ -46,7 +46,7 @@ const heroPillars: HeroPillar[] = [
     icon: PiggyBank,
     titleFr: 'Investissements',
     titleEn: 'Investments',
-    textFr: 'Mieux organiser votre epargne, vos placements et votre marge de manoeuvre.',
+    textFr: 'Mieux organiser votre épargne, vos placements et votre marge de manœuvre.',
     textEn: 'Organize savings, investments and long-term flexibility.',
     hrefFr: '/ma-retraite',
     hrefEn: '/my-retirement',
@@ -56,9 +56,9 @@ const heroPillars: HeroPillar[] = [
 const primaryCards = [
   {
     icon: ClipboardList,
-    titleFr: 'Par ou commencer',
+    titleFr: 'Par où commencer',
     titleEn: 'Where to start',
-    textFr: 'Suivez un parcours simple, etape par etape, pour batir votre plan de retraite.',
+    textFr: 'Suivez un parcours simple, étape par étape, pour bâtir votre plan de retraite.',
     textEn: 'Follow a simple step-by-step path to build your retirement plan.',
     hrefFr: '/commencer',
     hrefEn: '/start-here',
@@ -67,7 +67,7 @@ const primaryCards = [
     icon: Calculator,
     titleFr: 'Mes outils retraite',
     titleEn: 'My retirement tools',
-    textFr: 'Accedez rapidement aux calculateurs pour revenus, impots, retraits et situations speciales.',
+    textFr: 'Accédez rapidement aux calculateurs pour revenus, impôts, retraits et situations spéciales.',
     textEn: 'Quickly access calculators for income, taxes, withdrawals and special situations.',
     hrefFr: '/outils',
     hrefEn: '/tools',
@@ -76,7 +76,7 @@ const primaryCards = [
     icon: FolderOpen,
     titleFr: 'Mon dossier pour le planificateur',
     titleEn: 'My planner dossier',
-    textFr: 'Rassemblez vos chiffres, vos resumes et vos rapports dans un meme parcours.',
+    textFr: 'Rassemblez vos chiffres, vos résumés et vos rapports dans un même parcours.',
     textEn: 'Gather your numbers, summaries and reports in one guided path.',
     hrefFr: '/mon-dossier',
     hrefEn: '/my-dossier',
@@ -93,7 +93,7 @@ const situations = [
   },
   {
     icon: Landmark,
-    titleFr: 'Je veux reduire mes impots',
+    titleFr: 'Je veux réduire mes impôts',
     titleEn: 'I want to reduce my taxes',
     hrefFr: '/outils#impots',
     hrefEn: '/tools#impots',
@@ -107,7 +107,7 @@ const situations = [
   },
   {
     icon: Shield,
-    titleFr: 'Je veux proteger ma famille en cas d urgence',
+    titleFr: 'Je veux protéger ma famille en cas d’urgence',
     titleEn: 'I want to protect my family in an emergency',
     hrefFr: '/trousse',
     hrefEn: '/kit',
@@ -116,15 +116,15 @@ const situations = [
 
 const differentiators = [
   {
-    titleFr: 'Une experience claire pour les 50 ans et plus',
-    titleEn: 'A clear experience for adults age 50+',
+    titleFr: 'Une expérience claire pour les 50 ans et plus',
+    titleEn: 'A clear expérience for adults age 50+',
   },
   {
     titleFr: 'Des outils concrets, sans jargon inutile',
     titleEn: 'Practical tools without unnecessary jargon',
   },
   {
-    titleFr: 'Un dossier plus simple a revoir avec votre planificateur',
+    titleFr: 'Un dossier plus simple à revoir avec votre planificateur',
     titleEn: 'A simpler dossier to review with your planner',
   },
 ];
@@ -135,25 +135,25 @@ const Home: React.FC = () => {
 
   return (
     <div
-      className="min-h-screen"
+      className="min-h-screen mpr-editorial"
       style={{ background: 'linear-gradient(180deg, #f4f7fb 0%, #ffffff 26%, #f8fafc 100%)' }}
     >
       <Meta
         title={
           isEnglish
             ? 'Retirement planning tools and guidance | MonPlanRetraite.ca'
-            : 'Planification de retraite au Quebec | Outils et guides | MonPlanRetraite.ca'
+            : 'Planification de retraite au Québec | Outils et guides | MonPlanRetraite.ca'
         }
         description={
           isEnglish
             ? 'Simple retirement planning tools, calculators and guidance to understand income, expenses, investments and your planner dossier.'
-            : 'Des outils simples pour planifier votre retraite, comprendre revenus, depenses, investissements et preparer votre dossier.'
+            : 'Des outils simples pour planifier votre retraite, comprendre revenus, dépenses, investissements et préparer votre dossier.'
         }
         lang={isEnglish ? 'en' : 'fr'}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-12">
-        <section
+        <section id="mpr-welcome"
           className="relative overflow-hidden rounded-[32px] border"
           style={{
             backgroundColor: '#0f172a',
@@ -165,7 +165,7 @@ const Home: React.FC = () => {
             className="absolute inset-0"
             style={{
               backgroundImage:
-                "linear-gradient(90deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.74) 34%, rgba(15,23,42,0.38) 62%, rgba(15,23,42,0.5) 100%), url('/hero-couple.png')",
+                "linear-gradient(90deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.74) 34%, rgba(15,23,42,0.6) 62%, rgba(15,23,42,0.5) 100%), url('/hero-couple.png')",
               backgroundSize: 'cover',
               backgroundPosition: 'center right',
             }}
@@ -189,16 +189,20 @@ const Home: React.FC = () => {
           <div className="relative grid gap-8 px-6 py-8 md:px-10 md:py-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:px-12 lg:py-14">
             <div className="max-w-3xl">
               <div
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-base font-semibold"
                 style={{ background: 'rgba(255,255,255,0.14)', color: '#f8fafc', border: '1px solid rgba(255,255,255,0.2)' }}
               >
                 <span>{isEnglish ? 'Retirement, with more confidence' : 'La retraite, avec plus de confiance'}</span>
               </div>
 
-              <h1 className="mt-6 max-w-3xl text-white" style={{ textShadow: '0 8px 30px rgba(15,23,42,0.38)' }}>
+              <style>{`
+                .seniors-mode.high-contrast main #mpr-welcome h1 { color: #fff !important; }
+                #mpr-welcome a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+              `}</style>
+              <h1 className="mt-6 max-w-3xl text-white"  style={{ textShadow: '0 8px 30px rgba(15,23,42,0.38)' }}>
                 {isEnglish
-                  ? 'Enjoy retirement with a clearer plan for income, expenses and investments'
-                  : 'Profitez de votre retraite avec un plan plus clair pour vos revenus, vos depenses et vos investissements'}
+                  ? 'How much will you have left each month in retirement?'
+                  : 'À la retraite, combien vous restera-t-il chaque mois ?'}
               </h1>
 
               <p
@@ -207,10 +211,13 @@ const Home: React.FC = () => {
               >
                 {isEnglish
                   ? 'MonPlanRetraite.ca helps you understand your real options, organize your numbers and prepare the next conversation with your planner.'
-                  : 'MonPlanRetraite.ca vous aide a comprendre vos vraies options, a organiser vos chiffres et a preparer votre prochaine discussion avec votre planificateur.'}
+                  : 'Regroupez vos chiffres, comparez vos options et préparez vos questions pour votre planificateur financier.'}
               </p>
 
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+              <Link data-kit-entry to={isEnglish ? '/kit' : '/trousse'} style={{display:'inline-block',padding:'12px 0',color:'#f6c66a',fontSize:'18px',textDecoration:'underline',textUnderlineOffset:'4px'}}>
+                {isEnglish ? 'Already have the family kit? Get started here' : 'Vous avez reçu la trousse familiale ? Commencez ici'}
+              </Link>
+              <div className="mt-4 flex flex-col gap-4 sm:flex-row">
                 <Link
                   to={isEnglish ? '/start-here' : '/commencer'}
                   className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-xl px-6 text-[18px] font-semibold"
@@ -227,6 +234,7 @@ const Home: React.FC = () => {
                   <span>{isEnglish ? 'See the retirement tools' : 'Voir les outils retraite'}</span>
                 </Link>
               </div>
+
             </div>
 
             <div className="grid gap-3 lg:pb-2">
@@ -238,7 +246,7 @@ const Home: React.FC = () => {
                     to={isEnglish ? pillar.hrefEn : pillar.hrefFr}
                     className="group rounded-2xl p-4 transition-transform hover:-translate-y-0.5"
                     style={{
-                      background: 'linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.14) 100%)',
+                      background: 'linear-gradient(180deg, rgba(31,49,75,0.93) 0%, rgba(24,42,69,0.9) 100%)',
                       border: '1px solid rgba(255,255,255,0.22)',
                       backdropFilter: 'blur(12px)',
                       boxShadow: '0 18px 36px -24px rgba(15,23,42,0.85)',
@@ -273,8 +281,8 @@ const Home: React.FC = () => {
         <section className="mt-6 grid gap-4 md:grid-cols-3">
           {[
             isEnglish ? 'Free to get started' : '0 $ pour commencer',
-            isEnglish ? 'Data stays private' : 'Donnees 100 % privees',
-            isEnglish ? 'Clear next steps' : 'Des prochaines etapes claires',
+            isEnglish ? 'Tools in English and French' : 'Outils en français et en anglais',
+            isEnglish ? 'Clear next steps' : 'Des prochaines étapes claires',
           ].map((item) => (
             <div
               key={item}
@@ -304,19 +312,19 @@ const Home: React.FC = () => {
               style={{ background: '#eef4ff', color: 'var(--mpr-h2)' }}
             >
               <Calculator className="h-5 w-5" />
-              <span>{isEnglish ? 'The 3 keys to a calmer retirement' : 'Les 3 cles d une retraite plus sereine'}</span>
+              <span>{isEnglish ? 'The 3 keys to a calmer retirement' : 'Les 3 clés d’une retraite plus sereine'}</span>
             </div>
 
             <h2 className="mt-5">
               {isEnglish
                 ? 'Bring your financial picture together instead of managing each concern separately'
-                : 'Rassembler votre portrait financier, au lieu de gerer chaque preoccupation separement'}
+                : 'Votre portrait financier en un coup d’œil'}
             </h2>
 
             <p className="text-[18px] leading-8 text-[color:var(--mpr-text)]">
               {isEnglish
                 ? 'The goal is not to make retirement feel complicated. The goal is to connect income, expenses and investments so each decision makes more sense.'
-                : 'Le but n est pas de rendre la retraite plus compliquee. Le but est de relier revenus, depenses et investissements pour que chaque decision fasse plus de sens.'}
+                : 'Comparez vos revenus à vos dépenses pour voir quelle place vos placements occupent dans votre budget.'}
             </p>
 
             <div className="mt-6 grid gap-4">
@@ -363,19 +371,19 @@ const Home: React.FC = () => {
               style={{ background: '#ffffff', color: '#9a3412', border: '1px solid #fed7aa' }}
             >
               <Shield className="h-5 w-5" />
-              <span>{isEnglish ? 'Plan with more peace of mind' : 'Planifier avec plus de tranquillite'}</span>
+              <span>{isEnglish ? 'Plan with more peace of mind' : 'Planifier avec plus de tranquillité'}</span>
             </div>
 
             <h2 className="mt-5">
               {isEnglish
                 ? 'Prepare the life you want to protect, not just the numbers you need to manage'
-                : 'Preparez la vie que vous voulez proteger, pas seulement les chiffres que vous devez gerer'}
+                : 'Préparez votre retraite avec vos proches'}
             </h2>
 
             <p className="text-[18px] leading-8 text-[color:var(--mpr-text)]">
               {isEnglish
                 ? 'Retirement planning is also about freedom, family and confidence. That is why the platform helps you move from calculations to real-life preparation.'
-                : 'Planifier la retraite, c est aussi penser a la liberte, a la famille et a la confiance. C est pourquoi la plateforme vous aide a passer des calculs a une vraie preparation.'}
+                : 'Rassemblez les renseignements utiles à votre planificateur et indiquez à vos proches où trouver vos documents importants.'}
             </p>
 
             <div className="mt-6 space-y-3">
@@ -398,14 +406,14 @@ const Home: React.FC = () => {
                 className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-xl px-6 text-[18px] font-semibold text-white"
                 style={{ background: 'var(--mpr-primary)' }}
               >
-                <span>{isEnglish ? 'Prepare my dossier' : 'Preparer mon dossier'}</span>
+                <span>{isEnglish ? 'Prepare my dossier' : 'Préparer mon dossier'}</span>
               </Link>
               <Link
                 to={isEnglish ? '/kit' : '/trousse'}
                 className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-xl px-6 text-[18px] font-semibold"
                 style={{ border: '2px solid #c2410c', color: '#9a3412', background: '#ffffff' }}
               >
-                <span>{isEnglish ? 'Protect my family' : 'Proteger ma famille'}</span>
+                <span>{isEnglish ? 'Protect my family' : 'Protéger ma famille'}</span>
               </Link>
             </div>
           </div>
@@ -416,7 +424,7 @@ const Home: React.FC = () => {
           >
             <img
               src="/hero-woman.png"
-              alt={isEnglish ? 'Confident senior woman near the river at golden hour' : 'Femme agee confiante pres du fleuve a l heure doree'}
+              alt={isEnglish ? 'Confident senior woman near the river at golden hour' : 'Femme au bord du fleuve au coucher du soleil'}
               className="h-full w-full object-cover"
             />
           </div>
@@ -428,7 +436,7 @@ const Home: React.FC = () => {
             style={{ background: '#ffffff', border: '1px solid var(--mpr-border)' }}
           >
             <h2 className="mb-4">
-              {isEnglish ? 'A retirement plan in 3 simple steps' : 'Votre plan de retraite en 3 etapes simples'}
+              {isEnglish ? 'A retirement plan in 3 simple steps' : 'Votre plan de retraite en 3 étapes simples'}
             </h2>
             <div className="space-y-4">
               {[
@@ -437,10 +445,10 @@ const Home: React.FC = () => {
                   : '1. Remplissez votre profil de base et vos objectifs de retraite.',
                 isEnglish
                   ? '2. Use the tools that fit your real questions.'
-                  : '2. Utilisez les outils qui repondent a vos vraies questions.',
+                  : '2. Utilisez les outils qui répondent à vos vraies questions.',
                 isEnglish
                   ? '3. Build a dossier and review it with your planner.'
-                  : '3. Batissez un dossier et revisez-le avec votre planificateur.',
+                  : '3. Bâtissez un dossier et révisez-le avec votre planificateur.',
               ].map((line) => (
                 <div key={line} className="flex items-start gap-3">
                   <div
@@ -457,7 +465,7 @@ const Home: React.FC = () => {
             className="rounded-2xl p-6"
             style={{ background: '#fff4ef', border: '1px solid #fed7aa' }}
           >
-            <h2 className="mb-4">{isEnglish ? 'Popular starting points' : 'Departs les plus populaires'}</h2>
+            <h2 className="mb-4">{isEnglish ? 'Popular starting points' : 'Par où commencer ?'}</h2>
             <div className="space-y-3">
               {situations.map((item) => {
                 const Icon = item.icon;

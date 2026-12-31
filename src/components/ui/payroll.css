@@ -1,0 +1,37 @@
+.revenus-page .mpr-payroll,
+.revenus-page .mpr-payroll :is(div, label, input, select, button, span) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.revenus-page .mpr-payroll :is(button, select, input) {
+  font-size: max(16px, 1rem);
+  white-space: normal;
+  min-height: 44px;
+  height: auto;
+  padding-block: 0.65rem;
+}
+@media (max-width: 900px) {
+  .revenus-page .mpr-form-row.cols-2:has(.mpr-payroll) {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+  .revenus-page .mpr-payroll .grid-cols-8 { display: none; }
+  .revenus-page .mpr-payroll .p-6 { padding: 0.75rem; }
+  .revenus-page .mpr-payroll .flex { flex-wrap: wrap; }
+}
+
+@media (max-width: 900px) {
+  .revenus-page :is(.mpr-form, div:has(.mpr-payroll)) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+  .revenus-page .mpr-form:has(.mpr-payroll) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding-inline: 0 !important;
+  }
+  .revenus-page .p-6:has(.mpr-payroll) { padding-inline: 0.5rem; }
+}

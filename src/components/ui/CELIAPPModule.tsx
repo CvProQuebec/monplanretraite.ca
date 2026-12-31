@@ -1,3 +1,4 @@
+import { useCalculatorCopy } from '@/features/retirement/translations/calculatorCopy';
 // src/components/ui/CELIAPPModule.tsx
 /**
  * MODULE CELIAPP - Compte d'Épargne Libre d'Impôt pour l'Achat d'une Première Propriété
@@ -71,6 +72,7 @@ interface CELIAPPModuleProps {
 }
 
 export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrade }) => {
+  const copy = useCalculatorCopy();
   const [celiappAccounts, setCeliappAccounts] = useState<CELIAPPAccount[]>([]);
   const [userAge, setUserAge] = useState(25);
   const [annualIncome, setAnnualIncome] = useState(60000);
@@ -216,27 +218,27 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Home className="h-5 w-5" />
-            CELIAPP - Première Propriété
-            <Badge variant="secondary">NOUVEAU 2023</Badge>
+            {copy("CELIAPP - Première Propriété")}
+            <Badge variant="secondary">{copy("NOUVEAU 2023")}</Badge>
           </CardTitle>
           <CardDescription>
-            Module gouvernemental pour optimiser votre stratégie d'achat de première propriété
+            {copy("Module gouvernemental pour optimiser votre stratégie d'achat de première propriété")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Alert>
             <Info className="h-4 w-4" />
             <AlertDescription>
-              Ce module avancé nécessite un plan Professionnel ou Expert pour accéder aux calculs CELIAPP complets, comparaisons avec RAP et stratégies d'optimisation immobilière.
+              {copy("Ce module avancé nécessite un plan Professionnel ou Expert pour accéder aux calculs CELIAPP complets, comparaisons avec RAP et stratégies d'optimisation immobilière.")}
             </AlertDescription>
           </Alert>
           <div className="mt-4">
             <Button onClick={onUpgrade} className="w-full">
-              Mettre à niveau pour accéder au module CELIAPP
+              {copy("Mettre à niveau pour accéder au module CELIAPP")}
             </Button>
           </div>
           <p className="mt-6 text-sm leading-6" style={{ color: '#64748b' }}>
-            Ces outils sont fournis à titre éducatif uniquement et ne constituent pas des conseils financiers, fiscaux ou juridiques. Les projections sont basées sur des hypothèses et ne garantissent pas les résultats futurs. Consultez un planificateur financier agréé pour des conseils adaptés à votre situation.
+            {copy("Ces outils sont fournis à titre éducatif uniquement et ne constituent pas des conseils financiers, fiscaux ou juridiques. Les projections sont basées sur des hypothèses et ne garantissent pas les résultats futurs. Consultez un planificateur financier agréé pour des conseils adaptés à votre situation.")}
           </p>
         </CardContent>
       </Card>
@@ -249,35 +251,35 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Home className="h-5 w-5" />
-            CELIAPP - Première Propriété
-            <Badge variant="secondary">GOUVERNEMENT DU CANADA 2023+</Badge>
+            {copy("CELIAPP - Première Propriété")}
+            <Badge variant="secondary">{copy("GOUVERNEMENT DU CANADA 2023+")}</Badge>
           </CardTitle>
           <CardDescription>
-            Voyez comment le CELIAPP peut vous aider à préparer une mise de fonds plus efficacement.
+            {copy("Voyez comment le CELIAPP peut vous aider à préparer une mise de fonds plus efficacement.")}
           </CardDescription>
         </CardHeader>
       </Card>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="calculator">Mes chiffres</TabsTrigger>
-          <TabsTrigger value="comparison">CELIAPP ou RAP</TabsTrigger>
-          <TabsTrigger value="strategy">Plan suggéré</TabsTrigger>
-          <TabsTrigger value="education">Guide</TabsTrigger>
+          <TabsTrigger value="calculator">{copy("Mes chiffres")}</TabsTrigger>
+          <TabsTrigger value="comparison">{copy("CELIAPP ou RAP")}</TabsTrigger>
+          <TabsTrigger value="strategy">{copy("Plan suggéré")}</TabsTrigger>
+          <TabsTrigger value="education">{copy("Guide")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="calculator" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Votre projet d'achat</CardTitle>
+              <CardTitle>{copy("Votre projet d'achat")}</CardTitle>
               <CardDescription>
-                Entrez vos renseignements de base pour voir ce que le CELIAPP pourrait vous apporter.
+                {copy("Entrez vos renseignements de base pour voir ce que le CELIAPP pourrait vous apporter.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <Label htmlFor="userAge">Votre âge</Label>
+                  <Label htmlFor="userAge">{copy("Votre âge")}</Label>
                   <Input
                     id="userAge"
                     type="number"
@@ -288,7 +290,7 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
                   />
                 </div>
                 <div>
-                  <Label htmlFor="annualIncome">Revenu annuel</Label>
+                  <Label htmlFor="annualIncome">{copy("Revenu annuel")}</Label>
                   <Input
                     id="annualIncome"
                     type="number"
@@ -302,15 +304,15 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
                     id="isFirstTimeBuyer"
                     checked={isFirstTimeBuyer}
                     onChange={(e) => setIsFirstTimeBuyer(e.target.checked)}
-                    aria-label="Premier acheteur"
+                    aria-label={copy("Premier acheteur")}
                   />
-                  <Label htmlFor="isFirstTimeBuyer">Premier acheteur</Label>
+                  <Label htmlFor="isFirstTimeBuyer">{copy("Premier acheteur")}</Label>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <Label htmlFor="homePrice">Prix de la propriété visée</Label>
+                  <Label htmlFor="homePrice">{copy("Prix de la propriété visée")}</Label>
                   <Input
                     id="homePrice"
                     type="number"
@@ -319,7 +321,7 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
                   />
                 </div>
                 <div>
-                  <Label htmlFor="downPaymentPercent">Mise de fonds (%)</Label>
+                  <Label htmlFor="downPaymentPercent">{copy("Mise de fonds (%)")}</Label>
                   <Input
                     id="downPaymentPercent"
                     type="number"
@@ -330,7 +332,7 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
                   />
                 </div>
                 <div>
-                  <Label htmlFor="targetPurchaseYear">Année d'achat prévue</Label>
+                  <Label htmlFor="targetPurchaseYear">{copy("Année d'achat prévue")}</Label>
                   <Input
                     id="targetPurchaseYear"
                     type="number"
@@ -343,7 +345,7 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
               </div>
 
               <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                <h3 className="font-semibold mb-2">Mise de fonds requise</h3>
+                <h3 className="font-semibold mb-2">{copy("Mise de fonds requise")}</h3>
                 <p className="text-2xl font-bold text-blue-600">
                   {(homePrice * (downPaymentPercent / 100)).toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                 </p>
@@ -354,23 +356,23 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
           {isFirstTimeBuyer && (
             <Card>
               <CardHeader>
-                <CardTitle>Vos Comptes CELIAPP</CardTitle>
+                <CardTitle>{copy("Vos Comptes CELIAPP")}</CardTitle>
                 <CardDescription>
-                  Ajoutez vos comptes pour voir votre marge de cotisation et votre solde projeté.
+                  {copy("Ajoutez vos comptes pour voir votre marge de cotisation et votre solde projeté.")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 {celiappAccounts.map((account) => (
                   <div key={account.id} className="grid grid-cols-1 md:grid-cols-5 gap-4 p-4 border rounded-lg">
                     <div>
-                      <Label>Nom du compte</Label>
+                      <Label>{copy("Nom du compte")}</Label>
                       <Input
                         value={account.name}
                         onChange={(e) => updateCELIAPPAccount(account.id, 'name', e.target.value)}
                       />
                     </div>
                     <div>
-                      <Label>Solde actuel</Label>
+                      <Label>{copy("Solde actuel")}</Label>
                       <Input
                         type="number"
                         value={account.currentBalance}
@@ -378,7 +380,7 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
                       />
                     </div>
                     <div>
-                      <Label>Cotisations 2025</Label>
+                      <Label>{copy("Cotisations 2025")}</Label>
                       <Input
                         type="number"
                         value={account.contributionsThisYear}
@@ -387,7 +389,7 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
                       />
                     </div>
                     <div>
-                      <Label>Année d'ouverture</Label>
+                      <Label>{copy("Année d'ouverture")}</Label>
                       <Input
                         type="number"
                         value={account.openingYear}
@@ -402,7 +404,7 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
                         size="sm"
                         onClick={() => removeCELIAPPAccount(account.id)}
                       >
-                        Supprimer
+                        {copy("Supprimer")}
                       </Button>
                     </div>
                   </div>
@@ -410,11 +412,11 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
                 
                 <div className="flex gap-2">
                   <Button onClick={addCELIAPPAccount} variant="outline">
-                    Ajouter un CELIAPP
+                    {copy("Ajouter un CELIAPP")}
                   </Button>
                   <Button onClick={calculateCELIAPP} className="flex items-center gap-2">
                     <Calculator className="h-4 w-4" />
-                    Voir le résultat
+                    {copy("Voir le résultat")}
                   </Button>
                 </div>
               </CardContent>
@@ -424,24 +426,24 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
           {calculations && (
             <Card>
               <CardHeader>
-                <CardTitle>Résultats CELIAPP</CardTitle>
+                <CardTitle>{copy("Résultats CELIAPP")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="p-4 border rounded-lg">
-                    <Label>Droits de cotisation disponibles</Label>
+                    <Label>{copy("Droits de cotisation disponibles")}</Label>
                     <p className="text-2xl font-bold text-green-600">
                       {calculations.availableContributionRoom.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                     </p>
                   </div>
                   <div className="p-4 border rounded-lg">
-                    <Label>Solde projeté à l'achat</Label>
+                    <Label>{copy("Solde projeté à l'achat")}</Label>
                     <p className="text-2xl font-bold text-blue-600">
                       {calculations.projectedBalance.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                     </p>
                   </div>
                   <div className="p-4 border rounded-lg">
-                    <Label>Économies d'impôt estimées</Label>
+                    <Label>{copy("Économies d'impôt estimées")}</Label>
                     <p className="text-2xl font-bold text-purple-600">
                       {calculations.taxSavings.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                     </p>
@@ -449,7 +451,7 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
                 </div>
 
                 <div className="mt-4 space-y-2">
-                  <Label>Utilisation du plafond à vie</Label>
+                  <Label>{copy("Utilisation du plafond à vie")}</Label>
                   <Progress 
                     value={(celiappAccounts.reduce((sum, acc) => sum + acc.totalContributions, 0) / CELIAPP_LIFETIME_LIMIT) * 100} 
                     className="w-full"
@@ -470,52 +472,52 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <TrendingUp className="h-5 w-5" />
-                    CELIAPP ou RAP
+                    {copy("CELIAPP ou RAP")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="p-4 border rounded-lg bg-green-50">
-                      <h3 className="font-semibold text-lg mb-3 text-green-800">CELIAPP (Nouveau)</h3>
+                      <h3 className="font-semibold text-lg mb-3 text-green-800">{copy("CELIAPP (Nouveau)")}</h3>
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <span>Montant disponible:</span>
+                          <span>{copy("Montant disponible:")}</span>
                           <span className="font-semibold">
                             {comparison.celiapp.totalSavings.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Déduction fiscale:</span>
+                          <span>{copy("Déduction fiscale:")}</span>
                           <span className="text-green-600">
                             +{comparison.celiapp.taxDeduction.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                           </span>
                         </div>
                         <div className="text-sm text-gray-600">
-                          <p><strong>Flexibilité:</strong> {comparison.celiapp.withdrawalFlexibility}</p>
-                          <p><strong>Remboursement:</strong> {comparison.celiapp.repaymentRequired ? 'Requis' : 'Aucun'}</p>
+                          <p><strong>{copy("Flexibilité:")}</strong> {copy(comparison.celiapp.withdrawalFlexibility)}</p>
+                          <p><strong>{copy("Remboursement:")}</strong> {comparison.celiapp.repaymentRequired ? copy("Requis") : copy("Aucun")}</p>
                         </div>
                       </div>
                     </div>
 
                     <div className="p-4 border rounded-lg">
-                      <h3 className="font-semibold text-lg mb-3">RAP (Traditionnel)</h3>
+                      <h3 className="font-semibold text-lg mb-3">{copy("RAP (Traditionnel)")}</h3>
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <span>Montant disponible:</span>
+                          <span>{copy("Montant disponible:")}</span>
                           <span className="font-semibold">
                             {comparison.rap.totalSavings.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Déduction fiscale:</span>
+                          <span>{copy("Déduction fiscale:")}</span>
                           <span className="text-gray-600">
                             {comparison.rap.taxDeduction.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                           </span>
                         </div>
                         <div className="text-sm text-gray-600">
-                          <p><strong>Flexibilité:</strong> {comparison.rap.withdrawalFlexibility}</p>
-                          <p><strong>Remboursement:</strong> {comparison.rap.repaymentPeriod} ans</p>
-                          <p><strong>Paiement annuel:</strong> {(comparison.rap.totalSavings / comparison.rap.repaymentPeriod).toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}</p>
+                          <p><strong>{copy("Flexibilité:")}</strong> {copy(comparison.rap.withdrawalFlexibility)}</p>
+                          <p><strong>{copy("Remboursement:")}</strong> {copy(comparison.rap.repaymentPeriod)} {copy("ans")}</p>
+                          <p><strong>{copy("Paiement annuel:")}</strong> {(comparison.rap.totalSavings / comparison.rap.repaymentPeriod).toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}</p>
                         </div>
                       </div>
                     </div>
@@ -524,17 +526,17 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
                   <Alert className="mt-6">
                     <CheckCircle className="h-4 w-4" />
                     <AlertDescription>
-                      <strong>Repère simple :</strong> {comparison.recommendation}
+                      <strong>{copy("Repère simple :")}</strong> {copy(comparison.recommendation)}
                     </AlertDescription>
                   </Alert>
 
                   <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                    <h3 className="font-semibold text-lg text-blue-800 mb-2">Avantage CELIAPP</h3>
+                    <h3 className="font-semibold text-lg text-blue-800 mb-2">{copy("Avantage CELIAPP")}</h3>
                     <p className="text-3xl font-bold text-blue-600">
                       {comparison.advantageCELIAPP.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                     </p>
                     <p className="text-sm text-gray-600 mt-1">
-                      Différence estimée par rapport au RAP
+                      {copy("Différence estimée par rapport au RAP")}
                     </p>
                   </div>
                 </CardContent>
@@ -542,43 +544,43 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
 
               <Card>
                 <CardHeader>
-              <CardTitle>Comparer les deux options</CardTitle>
+              <CardTitle>{copy("Comparer les deux options")}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse border border-gray-300">
                       <thead>
                         <tr className="bg-gray-50">
-                          <th className="border border-gray-300 p-3 text-left">Critère</th>
-                          <th className="border border-gray-300 p-3 text-center">CELIAPP</th>
-                          <th className="border border-gray-300 p-3 text-center">RAP</th>
+                          <th className="border border-gray-300 p-3 text-left">{copy("Critère")}</th>
+                          <th className="border border-gray-300 p-3 text-center">{copy("CELIAPP")}</th>
+                          <th className="border border-gray-300 p-3 text-center">{copy("RAP")}</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="border border-gray-300 p-3 font-semibold">Limite de retrait</td>
-                          <td className="border border-gray-300 p-3 text-center">40 000$ (à vie)</td>
-                          <td className="border border-gray-300 p-3 text-center">60 000$ (par conjoint)</td>
+                          <td className="border border-gray-300 p-3 font-semibold">{copy("Limite de retrait")}</td>
+                          <td className="border border-gray-300 p-3 text-center">{copy("40 000$ (à vie)")}</td>
+                          <td className="border border-gray-300 p-3 text-center">{copy("60 000$ (par conjoint)")}</td>
                         </tr>
                         <tr>
-                          <td className="border border-gray-300 p-3 font-semibold">Déduction fiscale</td>
-                          <td className="border border-gray-300 p-3 text-center text-green-600">✓ Oui</td>
-                          <td className="border border-gray-300 p-3 text-center text-red-600">✗ Non</td>
+                          <td className="border border-gray-300 p-3 font-semibold">{copy("Déduction fiscale")}</td>
+                          <td className="border border-gray-300 p-3 text-center text-green-600">{copy("✓ Oui")}</td>
+                          <td className="border border-gray-300 p-3 text-center text-red-600">{copy("✗ Non")}</td>
                         </tr>
                         <tr>
-                          <td className="border border-gray-300 p-3 font-semibold">Remboursement obligatoire</td>
-                          <td className="border border-gray-300 p-3 text-center text-green-600">✗ Non</td>
-                          <td className="border border-gray-300 p-3 text-center text-red-600">✓ 15 ans</td>
+                          <td className="border border-gray-300 p-3 font-semibold">{copy("Remboursement obligatoire")}</td>
+                          <td className="border border-gray-300 p-3 text-center text-green-600">{copy("✗ Non")}</td>
+                          <td className="border border-gray-300 p-3 text-center text-red-600">{copy("✓ 15 ans")}</td>
                         </tr>
                         <tr>
-                          <td className="border border-gray-300 p-3 font-semibold">Croissance libre d'impôt</td>
-                          <td className="border border-gray-300 p-3 text-center text-green-600">✓ Oui</td>
-                          <td className="border border-gray-300 p-3 text-center text-green-600">✓ Oui</td>
+                          <td className="border border-gray-300 p-3 font-semibold">{copy("Croissance libre d'impôt")}</td>
+                          <td className="border border-gray-300 p-3 text-center text-green-600">{copy("✓ Oui")}</td>
+                          <td className="border border-gray-300 p-3 text-center text-green-600">{copy("✓ Oui")}</td>
                         </tr>
                         <tr>
-                          <td className="border border-gray-300 p-3 font-semibold">Pénalité si non-remboursé</td>
-                          <td className="border border-gray-300 p-3 text-center text-green-600">✗ Aucune</td>
-                          <td className="border border-gray-300 p-3 text-center text-red-600">✓ Imposable</td>
+                          <td className="border border-gray-300 p-3 font-semibold">{copy("Pénalité si non-remboursé")}</td>
+                          <td className="border border-gray-300 p-3 text-center text-green-600">{copy("✗ Aucune")}</td>
+                          <td className="border border-gray-300 p-3 text-center text-red-600">{copy("✓ Imposable")}</td>
                         </tr>
                       </tbody>
                     </table>
@@ -589,9 +591,9 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
           ) : (
             <Card>
               <CardContent className="p-8 text-center">
-                <p className="text-gray-600">Commencez par entrer vos chiffres pour voir quelle option semble la plus avantageuse.</p>
+                <p className="text-gray-600">{copy("Commencez par entrer vos chiffres pour voir quelle option semble la plus avantageuse.")}</p>
                 <Button onClick={() => setActiveTab('calculator')} className="mt-4">
-                  Aller à mes chiffres
+                  {copy("Aller à mes chiffres")}
                 </Button>
               </CardContent>
             </Card>
@@ -603,26 +605,26 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Calendar className="h-5 w-5" />
-                Plan d'épargne suggéré
+                {copy("Plan d'épargne suggéré")}
               </CardTitle>
               <CardDescription>
-                Quelques repères simples pour tirer le meilleur du CELIAPP selon votre horizon.
+                {copy("Quelques repères simples pour tirer le meilleur du CELIAPP selon votre horizon.")}
               </CardDescription>
             </CardHeader>
             <CardContent>
               {calculations ? (
                 <div className="space-y-4">
                   <div className="p-4 border rounded-lg bg-yellow-50">
-                    <h3 className="font-semibold mb-2">Plan suggéré</h3>
+                    <h3 className="font-semibold mb-2">{copy("Plan suggéré")}</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <p className="text-sm text-gray-600">Cotisation annuelle optimale:</p>
+                        <p className="text-sm text-gray-600">{copy("Cotisation annuelle optimale:")}</p>
                         <p className="text-xl font-bold">
                           {Math.min(CELIAPP_ANNUAL_LIMIT, calculations.availableContributionRoom / Math.max(1, targetPurchaseYear - 2025)).toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                         </p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-600">Économie fiscale annuelle:</p>
+                        <p className="text-sm text-gray-600">{copy("Économie fiscale annuelle:")}</p>
                         <p className="text-xl font-bold text-green-600">
                           {(Math.min(CELIAPP_ANNUAL_LIMIT, calculations.availableContributionRoom / Math.max(1, targetPurchaseYear - 2025)) * (annualIncome > 50000 ? 0.35 : 0.25)).toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                         </p>
@@ -633,43 +635,43 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
                   <Alert>
                     <Info className="h-4 w-4" />
                     <AlertDescription>
-                      <strong>À retenir :</strong> Quand vous êtes admissible, le CELIAPP mérite souvent d'être regardé en premier avant les autres comptes pour une mise de fonds.
+                      <strong>{copy("À retenir :")}</strong> {copy("Quand vous êtes admissible, le CELIAPP mérite souvent d'être regardé en premier avant les autres comptes pour une mise de fonds.")}
                     </AlertDescription>
                   </Alert>
 
                   <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
-                    <h3 className="mb-2 text-base font-semibold text-blue-900">Conseil stratégique</h3>
+                    <h3 className="mb-2 text-base font-semibold text-blue-900">{copy("Conseil stratégique")}</h3>
                     <p className="text-base leading-relaxed text-blue-900">
-                      Ouvrez le CELIAPP dès 18 ans pour démarrer l'horloge des 15 ans, même si vous n'y cotisez pas immédiatement. Le délai de 15 ans commence à l'ouverture du compte, pas à la première cotisation.
+                      {copy("Ouvrez le CELIAPP dès 18 ans pour démarrer l'horloge des 15 ans, même si vous n'y cotisez pas immédiatement. Le délai de 15 ans commence à l'ouverture du compte, pas à la première cotisation.")}
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                     <div className="p-4 border rounded-lg">
-                      <h4 className="font-semibold mb-2">Si l'achat est proche (1 à 3 ans)</h4>
+                      <h4 className="font-semibold mb-2">{copy("Si l'achat est proche (1 à 3 ans)")}</h4>
                       <ul className="text-sm space-y-1">
-                        <li>• Maximiser cotisations annuelles CELIAPP</li>
-                        <li>• Placements conservateurs (CPG, obligations)</li>
-                        <li>• Éviter volatilité avant achat</li>
+                        <li>{copy("• Maximiser cotisations annuelles CELIAPP")}</li>
+                        <li>{copy("• Placements conservateurs (CPG, obligations)")}</li>
+                        <li>{copy("• Éviter volatilité avant achat")}</li>
                       </ul>
                     </div>
                     <div className="p-4 border rounded-lg">
-                      <h4 className="font-semibold mb-2">Si l'achat est plus loin (4 ans et plus)</h4>
+                      <h4 className="font-semibold mb-2">{copy("Si l'achat est plus loin (4 ans et plus)")}</h4>
                       <ul className="text-sm space-y-1">
-                        <li>• Diversification avec fonds équilibrés</li>
-                        <li>• Croissance potentielle plus élevée</li>
-                        <li>• Réajustement progressif vers conservateur</li>
+                        <li>{copy("• Diversification avec fonds équilibrés")}</li>
+                        <li>{copy("• Croissance potentielle plus élevée")}</li>
+                        <li>{copy("• Réajustement progressif vers conservateur")}</li>
                       </ul>
                     </div>
                   </div>
 
                   {hasAdvancedFeatures && (
                     <div className="mt-4 p-4 bg-purple-50 border border-purple-200 rounded-lg">
-                      <h3 className="font-semibold text-purple-800 mb-2">Pour aller plus loin</h3>
+                      <h3 className="font-semibold text-purple-800 mb-2">{copy("Pour aller plus loin")}</h3>
                       <div className="space-y-2 text-sm">
-                        <p>• <strong>Fractionnement familial:</strong> Considérez ouvrir CELIAPP pour conjoint éligible</p>
-                        <p>• <strong>Optimisation fiscale:</strong> Coordonnez avec REER pour maximiser déductions</p>
-                        <p>• <strong>Planification succession:</strong> CELIAPP non imposable au décès</p>
+                        <p>• <strong>{copy("Fractionnement familial:")}</strong> {copy("Considérez ouvrir CELIAPP pour conjoint éligible")}</p>
+                        <p>• <strong>{copy("Optimisation fiscale:")}</strong> {copy("Coordonnez avec REER pour maximiser déductions")}</p>
+                        <p>• <strong>{copy("Planification succession:")}</strong> {copy("CELIAPP non imposable au décès")}</p>
                       </div>
                     </div>
                   )}
@@ -677,9 +679,9 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
               ) : (
                 <Card>
                   <CardContent className="p-8 text-center">
-                    <p className="text-gray-600">Commencez par entrer vos chiffres pour voir le plan suggéré.</p>
+                    <p className="text-gray-600">{copy("Commencez par entrer vos chiffres pour voir le plan suggéré.")}</p>
                     <Button onClick={() => setActiveTab('calculator')} className="mt-4">
-                      Aller à mes chiffres
+                      {copy("Aller à mes chiffres")}
                     </Button>
                   </CardContent>
                 </Card>
@@ -693,82 +695,82 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BookOpen className="h-5 w-5" />
-                Guide CELIAPP
+                {copy("Guide CELIAPP")}
               </CardTitle>
               <CardDescription>
-                Les règles essentielles à connaître avant d'utiliser ce compte.
+                {copy("Les règles essentielles à connaître avant d'utiliser ce compte.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-lg">Qu'est-ce que le CELIAPP?</h3>
+                  <h3 className="font-semibold text-lg">{copy("Qu'est-ce que le CELIAPP?")}</h3>
                   <div className="space-y-2 text-sm">
-                    <p>Le Compte d'épargne libre d'impôt pour l'achat d'une première propriété (CELIAPP) est un nouveau véhicule d'épargne enregistré introduit par le gouvernement du Canada en 2023.</p>
-                    <p><strong>Avantages uniques:</strong></p>
+                    <p>{copy("Le Compte d'épargne libre d'impôt pour l'achat d'une première propriété (CELIAPP) est un nouveau véhicule d'épargne enregistré introduit par le gouvernement du Canada en 2023.")}</p>
+                    <p><strong>{copy("Avantages uniques:")}</strong></p>
                     <ul className="list-disc list-inside space-y-1 ml-4">
-                      <li>Déduction fiscale sur les cotisations (comme REER)</li>
-                      <li>Croissance libre d'impôt (comme CELI)</li>
-                      <li>Retraits libres d'impôt pour achat de première propriété</li>
-                      <li>Aucun remboursement requis</li>
+                      <li>{copy("Déduction fiscale sur les cotisations (comme REER)")}</li>
+                      <li>{copy("Croissance libre d'impôt (comme CELI)")}</li>
+                      <li>{copy("Retraits libres d'impôt pour achat de première propriété")}</li>
+                      <li>{copy("Aucun remboursement requis")}</li>
                     </ul>
                   </div>
                 </div>
 
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-lg">Limites et Règles</h3>
+                  <h3 className="font-semibold text-lg">{copy("Limites et Règles")}</h3>
                   <div className="space-y-2 text-sm">
-                    <p><strong>Limites de cotisation:</strong></p>
+                    <p><strong>{copy("Limites de cotisation:")}</strong></p>
                     <ul className="list-disc list-inside space-y-1 ml-4">
-                      <li>8 000$ par année (2025)</li>
-                      <li>40 000$ maximum à vie</li>
-                      <li>Période de participation: 15 ans maximum</li>
-                      <li>Report des droits inutilisés : 1 an seulement (non cumulable)</li>
-                      <li>Âge limite: 71 ans</li>
+                      <li>{copy("8 000$ par année (2025)")}</li>
+                      <li>{copy("40 000$ maximum à vie")}</li>
+                      <li>{copy("Période de participation: 15 ans maximum")}</li>
+                      <li>{copy("Report des droits inutilisés : 1 an seulement (non cumulable)")}</li>
+                      <li>{copy("Âge limite: 71 ans")}</li>
                     </ul>
                     <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 text-base leading-relaxed text-blue-900">
-                      Contrairement au CELI, les droits de cotisation CELIAPP non utilisés ne s'accumulent pas indéfiniment. Vous ne pouvez reporter que l'espace inutilisé d'une seule année antérieure.
+                      {copy("Contrairement au CELI, les droits de cotisation CELIAPP non utilisés ne s'accumulent pas indéfiniment. Vous ne pouvez reporter que l'espace inutilisé d'une seule année antérieure.")}
                     </div>
-                    <p><strong>Conditions d'admissibilité:</strong></p>
+                    <p><strong>{copy("Conditions d'admissibilité:")}</strong></p>
                     <ul className="list-disc list-inside space-y-1 ml-4">
-                      <li>Résident canadien âgé de 18 ans ou plus</li>
-                      <li>Premier acheteur (aucune propriété dans les 4 dernières années)</li>
-                      <li>Achat au Canada seulement</li>
+                      <li>{copy("Résident canadien âgé de 18 ans ou plus")}</li>
+                      <li>{copy("Premier acheteur (aucune propriété dans les 4 dernières années)")}</li>
+                      <li>{copy("Achat au Canada seulement")}</li>
                     </ul>
                   </div>
                 </div>
               </div>
 
               <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                <h3 className="font-semibold text-blue-800 mb-2">Comparaison avec autres programmes</h3>
+                <h3 className="font-semibold text-blue-800 mb-2">{copy("Comparaison avec autres programmes")}</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b">
-                        <th className="text-left p-2">Programme</th>
-                        <th className="text-left p-2">Limite</th>
-                        <th className="text-left p-2">Déduction</th>
-                        <th className="text-left p-2">Remboursement</th>
+                        <th className="text-left p-2">{copy("Programme")}</th>
+                        <th className="text-left p-2">{copy("Limite")}</th>
+                        <th className="text-left p-2">{copy("Déduction")}</th>
+                        <th className="text-left p-2">{copy("Remboursement")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr className="border-b">
-                        <td className="p-2 font-semibold">CELIAPP</td>
+                        <td className="p-2 font-semibold">{copy("CELIAPP")}</td>
                         <td className="p-2">40 000$</td>
-                        <td className="p-2 text-green-600">✓ Oui</td>
-                        <td className="p-2 text-green-600">✗ Non</td>
+                        <td className="p-2 text-green-600">{copy("✓ Oui")}</td>
+                        <td className="p-2 text-green-600">{copy("✗ Non")}</td>
                       </tr>
                       <tr className="border-b">
-                        <td className="p-2">RAP</td>
+                        <td className="p-2">{copy("RAP")}</td>
                         <td className="p-2">60 000$</td>
-                        <td className="p-2 text-red-600">✗ Non</td>
-                        <td className="p-2 text-red-600">✓ 15 ans</td>
+                        <td className="p-2 text-red-600">{copy("✗ Non")}</td>
+                        <td className="p-2 text-red-600">{copy("✓ 15 ans")}</td>
                       </tr>
                       <tr>
-                        <td className="p-2">CELI</td>
-                        <td className="p-2">Selon droits</td>
-                        <td className="p-2 text-red-600">✗ Non</td>
-                        <td className="p-2 text-green-600">✗ Non</td>
+                        <td className="p-2">{copy("CELI")}</td>
+                        <td className="p-2">{copy("Selon droits")}</td>
+                        <td className="p-2 text-red-600">{copy("✗ Non")}</td>
+                        <td className="p-2 text-green-600">{copy("✗ Non")}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -776,24 +778,24 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
               </div>
 
               <div className="space-y-4">
-                <h3 className="font-semibold text-lg">Questions Fréquentes</h3>
+                <h3 className="font-semibold text-lg">{copy("Questions Fréquentes")}</h3>
                 <div className="space-y-3">
                   <div className="p-3 border rounded-lg">
-                    <h4 className="font-semibold text-sm">Puis-je utiliser CELIAPP et RAP ensemble?</h4>
+                    <h4 className="font-semibold text-sm">{copy("Puis-je utiliser CELIAPP et RAP ensemble?")}</h4>
                     <p className="text-sm text-gray-600 mt-1">
-                      Oui! Vous pouvez combiner les deux programmes pour maximiser votre mise de fonds. C'est souvent la stratégie optimale.
+                      {copy("Oui! Vous pouvez combiner les deux programmes pour maximiser votre mise de fonds. C'est souvent la stratégie optimale.")}
                     </p>
                   </div>
                   <div className="p-3 border rounded-lg">
-                    <h4 className="font-semibold text-sm">Que se passe-t-il si je n'achète pas de propriété?</h4>
+                    <h4 className="font-semibold text-sm">{copy("Que se passe-t-il si je n'achète pas de propriété?")}</h4>
                     <p className="text-sm text-gray-600 mt-1">
-                      Vous avez 15 ans pour utiliser les fonds. Sinon, le CELIAPP doit être fermé et les fonds transférés vers REER/FERR ou retirés (imposables).
+                      {copy("Vous avez 15 ans pour utiliser les fonds. Sinon, le CELIAPP doit être fermé et les fonds transférés vers REER/FERR ou retirés (imposables).")}
                     </p>
                   </div>
                   <div className="p-3 border rounded-lg">
-                    <h4 className="font-semibold text-sm">Puis-je cotiser après avoir acheté une propriété?</h4>
+                    <h4 className="font-semibold text-sm">{copy("Puis-je cotiser après avoir acheté une propriété?")}</h4>
                     <p className="text-sm text-gray-600 mt-1">
-                      Non, le CELIAPP doit être fermé l'année suivant votre premier retrait admissible pour l'achat d'une propriété.
+                      {copy("Non, le CELIAPP doit être fermé l'année suivant votre premier retrait admissible pour l'achat d'une propriété.")}
                     </p>
                   </div>
                 </div>
@@ -802,7 +804,7 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
               <Alert>
                 <DollarSign className="h-4 w-4" />
                 <AlertDescription>
-                  <strong>À retenir :</strong> Pour beaucoup de premiers acheteurs, le CELIAPP est l'un des premiers comptes à considérer parce qu'il combine déduction fiscale et retrait admissible non imposable.
+                  <strong>{copy("À retenir :")}</strong> {copy("Pour beaucoup de premiers acheteurs, le CELIAPP est l'un des premiers comptes à considérer parce qu'il combine déduction fiscale et retrait admissible non imposable.")}
                 </AlertDescription>
               </Alert>
             </CardContent>
@@ -810,7 +812,7 @@ export const CELIAPPModule: React.FC<CELIAPPModuleProps> = ({ userPlan, onUpgrad
         </TabsContent>
       </Tabs>
       <p className="text-sm leading-6" style={{ color: '#64748b' }}>
-        Ces outils sont fournis à titre éducatif uniquement et ne constituent pas des conseils financiers, fiscaux ou juridiques. Les projections sont basées sur des hypothèses et ne garantissent pas les résultats futurs. Consultez un planificateur financier agréé pour des conseils adaptés à votre situation.
+        {copy("Ces outils sont fournis à titre éducatif uniquement et ne constituent pas des conseils financiers, fiscaux ou juridiques. Les projections sont basées sur des hypothèses et ne garantissent pas les résultats futurs. Consultez un planificateur financier agréé pour des conseils adaptés à votre situation.")}
       </p>
     </div>
   );

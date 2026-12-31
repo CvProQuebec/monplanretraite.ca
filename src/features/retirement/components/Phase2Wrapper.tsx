@@ -35,10 +35,10 @@ export const Phase2Wrapper: React.FC<Phase2WrapperProps> = ({
   showControls = true,
 }) => {
   // Hooks Phase 2
-  const { currentTheme, setTheme } = useDynamicTheme(theme);
+  const { currentTheme, changeTheme } = useDynamicTheme();
   const screenContext = useScreenContext();
-  const { currentLayout } = useAdaptiveLayout(screenContext);
-  const { isRotating, startThemeRotation, stopThemeRotation } = useThemeRotation(currentTheme, setTheme);
+  const { currentLayout } = useAdaptiveLayout();
+  const { isRotating, startThemeRotation, stopThemeRotation } = useThemeRotation({ currentTheme, setTheme: changeTheme });
   const { isPhysicsEnabled: physicsFromHook, togglePhysics } = usePhysicsToggle(showPhysics);
   const { areParticlesEnabled: particlesFromHook, toggleParticles } = useParticlesToggle(showParticles);
   const isMobile = useMobileDetection();

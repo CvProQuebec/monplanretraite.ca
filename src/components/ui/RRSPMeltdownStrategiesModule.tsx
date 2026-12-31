@@ -1,3 +1,4 @@
+import { useCalculatorCopy } from '@/features/retirement/translations/calculatorCopy';
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './card';
 import { Button } from './button';
@@ -30,6 +31,7 @@ interface MeltdownCalculation {
 }
 
 const RRSPMeltdownStrategiesModule: React.FC = () => {
+  const copy = useCalculatorCopy();
   const [selectedScenario, setSelectedScenario] = useState<string>('gradual');
   const [calculationInputs, setCalculationInputs] = useState({
     rrspValue: 500000,
@@ -179,26 +181,26 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingDown className="h-6 w-6" />
-            Retirer votre REER progressivement avant 71 ans
+            {copy("Retirer votre REER progressivement avant 71 ans")}
           </CardTitle>
           <CardDescription>
-            Voyez quand des retraits progressifs peuvent aider à réduire l'impôt futur lié au FERR.
+            {copy("Voyez quand des retraits progressifs peuvent aider à réduire l'impôt futur lié au FERR.")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Alert className="mb-6">
             <Info className="h-4 w-4" />
             <AlertDescription>
-              <strong>Idée clé :</strong> dans certains cas, retirer une partie du REER avant 71 ans peut éviter des retraits FERR plus lourds fiscalement plus tard.
+              <strong>{copy("Idée clé :")}</strong> {copy("dans certains cas, retirer une partie du REER avant 71 ans peut éviter des retraits FERR plus lourds fiscalement plus tard.")}
             </AlertDescription>
           </Alert>
 
           <Tabs defaultValue="strategies" className="w-full">
             <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="strategies">Approches</TabsTrigger>
-              <TabsTrigger value="calculator">Mes chiffres</TabsTrigger>
-              <TabsTrigger value="timing">Quand y penser</TabsTrigger>
-              <TabsTrigger value="risks">À surveiller</TabsTrigger>
+              <TabsTrigger value="strategies">{copy("Approches")}</TabsTrigger>
+              <TabsTrigger value="calculator">{copy("Mes chiffres")}</TabsTrigger>
+              <TabsTrigger value="timing">{copy("Quand y penser")}</TabsTrigger>
+              <TabsTrigger value="risks">{copy("À surveiller")}</TabsTrigger>
             </TabsList>
 
             <TabsContent value="strategies" className="space-y-4">
@@ -210,50 +212,50 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
                     onClick={() => setSelectedScenario(scenario.id)}
                   >
                     <CardHeader>
-                      <CardTitle className="text-lg">{scenario.name}</CardTitle>
-                      <CardDescription>{scenario.description}</CardDescription>
+                      <CardTitle className="text-lg">{copy(scenario.name)}</CardTitle>
+                      <CardDescription>{copy(scenario.description)}</CardDescription>
                       <div className="flex gap-2">
-                        <Badge variant="outline">{scenario.ageRange}</Badge>
-                        <Badge variant="secondary">{scenario.taxBracket}</Badge>
+                        <Badge variant="outline">{copy(scenario.ageRange)}</Badge>
+                        <Badge variant="secondary">{copy(scenario.taxBracket)}</Badge>
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div>
-                        <h4 className="font-semibold text-sm mb-2">Stratégie :</h4>
-                        <p className="text-sm text-gray-600">{scenario.strategy}</p>
+                        <h4 className="font-semibold text-sm mb-2">{copy("Stratégie :")}</h4>
+                        <p className="text-sm text-gray-600">{copy(scenario.strategy)}</p>
                       </div>
 
                       <div>
-                        <h4 className="font-semibold text-sm mb-2 text-green-700">Avantages :</h4>
+                        <h4 className="font-semibold text-sm mb-2 text-green-700">{copy("Avantages :")}</h4>
                         <ul className="text-sm space-y-1">
                           {scenario.pros.map((pro, i) => (
                             <li key={i} className="flex items-start gap-2">
                               <CheckCircle className="h-3 w-3 text-green-600 mt-0.5 flex-shrink-0" />
-                              <span>{pro}</span>
+                              <span>{copy(pro)}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
                       <div>
-                        <h4 className="font-semibold text-sm mb-2 text-red-700">Inconvénients :</h4>
+                        <h4 className="font-semibold text-sm mb-2 text-red-700">{copy("Inconvénients :")}</h4>
                         <ul className="text-sm space-y-1">
                           {scenario.cons.map((con, i) => (
                             <li key={i} className="flex items-start gap-2">
                               <AlertTriangle className="h-3 w-3 text-red-600 mt-0.5 flex-shrink-0" />
-                              <span>{con}</span>
+                              <span>{copy(con)}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
                       <div>
-                        <h4 className="font-semibold text-sm mb-2">Considérations importantes :</h4>
+                        <h4 className="font-semibold text-sm mb-2">{copy("Considérations importantes :")}</h4>
                         <ul className="text-sm space-y-1">
                           {scenario.considerations.map((consideration, i) => (
                             <li key={i} className="flex items-start gap-2">
                               <Info className="h-3 w-3 text-blue-600 mt-0.5 flex-shrink-0" />
-                              <span>{consideration}</span>
+                              <span>{copy(consideration)}</span>
                             </li>
                           ))}
                         </ul>
@@ -269,17 +271,17 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Calculator className="h-5 w-5" />
-                    Mes chiffres
+                    {copy("Mes chiffres")}
                   </CardTitle>
                   <CardDescription>
-                    Estimez si cette approche pourrait réduire votre impôt futur.
+                    {copy("Estimez si cette approche pourrait réduire votre impôt futur.")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium mb-2">
-                        Valeur actuelle du REER ($)
+                        {copy("Valeur actuelle du REER ($)")}
                       </label>
                       <input
                         type="number"
@@ -296,7 +298,7 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
 
                     <div>
                       <label className="block text-sm font-medium mb-2">
-                        Âge actuel
+                        {copy("Âge actuel")}
                       </label>
                       <input
                         type="number"
@@ -313,7 +315,7 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
 
                     <div>
                       <label className="block text-sm font-medium mb-2">
-                        Âge cible de fin de fonte
+                        {copy("Âge cible de fin de fonte")}
                       </label>
                       <input
                         type="number"
@@ -330,7 +332,7 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
 
                     <div>
                       <label className="block text-sm font-medium mb-2">
-                        Taux d'imposition actuel (%)
+                        {copy("Taux d'imposition actuel (%)")}
                       </label>
                       <input
                         type="number"
@@ -348,7 +350,7 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
 
                     <div>
                       <label className="block text-sm font-medium mb-2">
-                        Taux d'imposition projeté à 71+ ans (%)
+                        {copy("Taux d'imposition projeté à 71+ ans (%)")}
                       </label>
                       <input
                         type="number"
@@ -375,7 +377,7 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
                             maximumFractionDigits: 0
                           })}
                         </div>
-                        <div className="text-sm text-gray-600">Retrait annuel requis</div>
+                        <div className="text-sm text-gray-600">{copy("Retrait annuel requis")}</div>
                       </CardContent>
                     </Card>
 
@@ -388,7 +390,7 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
                             maximumFractionDigits: 0
                           })}
                         </div>
-                        <div className="text-sm text-gray-600">Économies fiscales totales</div>
+                        <div className="text-sm text-gray-600">{copy("Économies fiscales totales")}</div>
                       </CardContent>
                     </Card>
 
@@ -397,7 +399,7 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
                         <div className="text-2xl font-bold text-purple-600">
                           {calculation.targetAge - calculation.currentAge}
                         </div>
-                        <div className="text-sm text-gray-600">Années de fonte</div>
+                        <div className="text-sm text-gray-600">{copy("Années de fonte")}</div>
                       </CardContent>
                     </Card>
 
@@ -405,10 +407,10 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
                       <CardContent className="p-4">
                         <div className="flex items-center gap-2">
                           <Badge className={getRiskColor(calculation.riskLevel)}>
-                            {calculation.riskLevel}
+                            {copy(calculation.riskLevel)}
                           </Badge>
                         </div>
-                        <div className="text-sm text-gray-600">Niveau de risque</div>
+                        <div className="text-sm text-gray-600">{copy("Niveau de risque")}</div>
                       </CardContent>
                     </Card>
                   </div>
@@ -417,20 +419,19 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
                     <Alert>
                       <CheckCircle className="h-4 w-4" />
                       <AlertDescription>
-                        <strong>Stratégie recommandée :</strong> Votre fonte REER pourrait vous faire économiser{' '}
+                        <strong>{copy("Stratégie recommandée :")}</strong> {copy("Votre fonte REER pourrait vous faire économiser")}{' '}
                         <strong>{calculation.totalTaxSavings.toLocaleString('fr-CA', {
                           style: 'currency',
                           currency: 'CAD',
                           maximumFractionDigits: 0
-                        })}</strong> en impôts. Consultez un conseiller fiscal pour optimiser la mise en œuvre.
+                        })}</strong> {copy("en impôts. Consultez un conseiller fiscal pour optimiser la mise en œuvre.")}
                       </AlertDescription>
                     </Alert>
                   ) : (
                     <Alert>
                       <AlertTriangle className="h-4 w-4" />
                       <AlertDescription>
-                        <strong>Attention :</strong> Selon vos paramètres actuels, la fonte REER pourrait ne pas être 
-                        avantageuse. Révisez vos projections de taux d'imposition ou considérez d'autres stratégies.
+                        <strong>{copy("Attention :")}</strong> {copy("Selon vos paramètres actuels, la fonte REER pourrait ne pas être avantageuse. Révisez vos projections de taux d'imposition ou considérez d'autres stratégies.")}
                       </AlertDescription>
                     </Alert>
                   )}
@@ -443,49 +444,49 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Calendar className="h-5 w-5" />
-                    Quand cette stratégie est souvent la plus utile
+                    {copy("Quand cette stratégie est souvent la plus utile")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <Card className="bg-blue-50">
                       <CardHeader>
-                        <CardTitle className="text-lg text-blue-800">Phase 1 : Préparation (50-55 ans)</CardTitle>
+                        <CardTitle className="text-lg text-blue-800">{copy("Phase 1 : Préparation (50-55 ans)")}</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <ul className="space-y-2 text-sm">
-                          <li>• Évaluation de la situation fiscale actuelle</li>
-                          <li>• Projection des revenus de retraite</li>
-                          <li>• Analyse des tranches d'imposition futures</li>
-                          <li>• Planification de la stratégie de fonte</li>
+                          <li>{copy("• Évaluation de la situation fiscale actuelle")}</li>
+                          <li>{copy("• Projection des revenus de retraite")}</li>
+                          <li>{copy("• Analyse des tranches d'imposition futures")}</li>
+                          <li>{copy("• Planification de la stratégie de fonte")}</li>
                         </ul>
                       </CardContent>
                     </Card>
 
                     <Card className="bg-green-50">
                       <CardHeader>
-                        <CardTitle className="text-lg text-green-800">Phase 2 : Exécution (55-65 ans)</CardTitle>
+                        <CardTitle className="text-lg text-green-800">{copy("Phase 2 : Exécution (55-65 ans)")}</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <ul className="space-y-2 text-sm">
-                          <li>• Début des retraits stratégiques</li>
-                          <li>• Coordination avec la cessation d'emploi</li>
-                          <li>• Optimisation avec les revenus réduits</li>
-                          <li>• Ajustements selon les changements fiscaux</li>
+                          <li>{copy("• Début des retraits stratégiques")}</li>
+                          <li>{copy("• Coordination avec la cessation d'emploi")}</li>
+                          <li>{copy("• Optimisation avec les revenus réduits")}</li>
+                          <li>{copy("• Ajustements selon les changements fiscaux")}</li>
                         </ul>
                       </CardContent>
                     </Card>
 
                     <Card className="bg-orange-50">
                       <CardHeader>
-                        <CardTitle className="text-lg text-orange-800">Phase 3 : Finalisation (65-71 ans)</CardTitle>
+                        <CardTitle className="text-lg text-orange-800">{copy("Phase 3 : Finalisation (65-71 ans)")}</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <ul className="space-y-2 text-sm">
-                          <li>• Accélération si nécessaire</li>
-                          <li>• Coordination avec RRQ/SV</li>
-                          <li>• Utilisation du fractionnement de pension</li>
-                          <li>• Préparation à la conversion FERR</li>
+                          <li>{copy("• Accélération si nécessaire")}</li>
+                          <li>{copy("• Coordination avec RRQ/SV")}</li>
+                          <li>{copy("• Utilisation du fractionnement de pension")}</li>
+                          <li>{copy("• Préparation à la conversion FERR")}</li>
                         </ul>
                       </CardContent>
                     </Card>
@@ -494,31 +495,31 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
                   <Alert>
                     <Target className="h-4 w-4" />
                     <AlertDescription>
-                      <strong>Repère simple :</strong> cette stratégie est souvent plus utile pendant les années de revenu plus faible, avant le début des revenus gouvernementaux et des retraits FERR obligatoires.
+                      <strong>{copy("Repère simple :")}</strong> {copy("cette stratégie est souvent plus utile pendant les années de revenu plus faible, avant le début des revenus gouvernementaux et des retraits FERR obligatoires.")}
                     </AlertDescription>
                   </Alert>
 
                   <div className="space-y-4">
-                    <h3 className="font-semibold">Facteurs de timing critiques :</h3>
+                    <h3 className="font-semibold">{copy("Facteurs de timing critiques :")}</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <h4 className="font-medium text-green-700 mb-2">Moments favorables :</h4>
+                        <h4 className="font-medium text-green-700 mb-2">{copy("Moments favorables :")}</h4>
                         <ul className="text-sm space-y-1">
-                          <li>• Années de faible revenu d'emploi</li>
-                          <li>• Avant le début des prestations RRQ (60-65 ans)</li>
-                          <li>• Pendant les années de transition à la retraite</li>
-                          <li>• Quand les taux d'imposition sont temporairement bas</li>
-                          <li>• Avant les changements fiscaux défavorables</li>
+                          <li>{copy("• Années de faible revenu d'emploi")}</li>
+                          <li>{copy("• Avant le début des prestations RRQ (60-65 ans)")}</li>
+                          <li>{copy("• Pendant les années de transition à la retraite")}</li>
+                          <li>{copy("• Quand les taux d'imposition sont temporairement bas")}</li>
+                          <li>{copy("• Avant les changements fiscaux défavorables")}</li>
                         </ul>
                       </div>
                       <div>
-                        <h4 className="font-medium text-red-700 mb-2">Moments à éviter :</h4>
+                        <h4 className="font-medium text-red-700 mb-2">{copy("Moments à éviter :")}</h4>
                         <ul className="text-sm space-y-1">
-                          <li>• Années de revenu d'emploi élevé</li>
-                          <li>• Quand déjà dans les tranches d'imposition élevées</li>
-                          <li>• Pendant les années de gains en capital importants</li>
-                          <li>• Si les taux d'imposition futurs seront plus bas</li>
-                          <li>• Sans planification fiscale appropriée</li>
+                          <li>{copy("• Années de revenu d'emploi élevé")}</li>
+                          <li>{copy("• Quand déjà dans les tranches d'imposition élevées")}</li>
+                          <li>{copy("• Pendant les années de gains en capital importants")}</li>
+                          <li>{copy("• Si les taux d'imposition futurs seront plus bas")}</li>
+                          <li>{copy("• Sans planification fiscale appropriée")}</li>
                         </ul>
                       </div>
                     </div>
@@ -532,74 +533,73 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <AlertTriangle className="h-5 w-5" />
-                    Risques et considérations importantes
+                    {copy("Risques et considérations importantes")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <Alert>
                     <AlertTriangle className="h-4 w-4" />
                     <AlertDescription>
-                      <strong>Avertissement :</strong> La fonte REER est une stratégie complexe qui nécessite une 
-                      planification fiscale experte. Consultez toujours un conseiller fiscal qualifié avant de procéder.
+                      <strong>{copy("Avertissement :")}</strong> {copy("La fonte REER est une stratégie complexe qui nécessite une planification fiscale experte. Consultez toujours un conseiller fiscal qualifié avant de procéder.")}
                     </AlertDescription>
                   </Alert>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                      <h3 className="font-semibold text-red-700 mb-3">Risques principaux :</h3>
+                      <h3 className="font-semibold text-red-700 mb-3">{copy("Risques principaux :")}</h3>
                       <div className="space-y-3">
                         <div className="p-3 border-l-4 border-red-500 bg-red-50">
-                          <h4 className="font-medium">Perte de croissance composée</h4>
+                          <h4 className="font-medium">{copy("Perte de croissance composée")}</h4>
                           <p className="text-sm text-gray-600">
-                            Les fonds retirés ne bénéficient plus de la croissance à l'abri de l'impôt
+                            {copy("Les fonds retirés ne bénéficient plus de la croissance à l'abri de l'impôt")}
                           </p>
                         </div>
                         <div className="p-3 border-l-4 border-red-500 bg-red-50">
-                          <h4 className="font-medium">Changements fiscaux futurs</h4>
+                          <h4 className="font-medium">{copy("Changements fiscaux futurs")}</h4>
                           <p className="text-sm text-gray-600">
-                            Les taux d'imposition peuvent changer, rendant la stratégie moins efficace
+                            {copy("Les taux d'imposition peuvent changer, rendant la stratégie moins efficace")}
                           </p>
                         </div>
                         <div className="p-3 border-l-4 border-red-500 bg-red-50">
-                          <h4 className="font-medium">Impact sur les prestations</h4>
+                          <h4 className="font-medium">{copy("Impact sur les prestations")}</h4>
                           <p className="text-sm text-gray-600">
-                            Les retraits peuvent affecter l'admissibilité aux prestations basées sur le revenu
+                            {copy("Les retraits peuvent affecter l'admissibilité aux prestations basées sur le revenu")}
                           </p>
                         </div>
                         <div className="p-3 border-l-4 border-red-500 bg-red-50">
-                          <h4 className="font-medium">Complexité de gestion</h4>
+                          <h4 className="font-medium">{copy("Complexité de gestion")}</h4>
                           <p className="text-sm text-gray-600">
-                            Nécessite un suivi constant et des ajustements réguliers
+                            {copy("Nécessite un suivi constant et des ajustements réguliers")}
                           </p>
                         </div>
                       </div>
                     </div>
 
                     <div>
-                      <h3 className="font-semibold text-blue-700 mb-3">Considérations importantes :</h3>
+                      <h3 className="font-semibold text-blue-700 mb-3">{copy("Considérations importantes :")}</h3>
                       <div className="space-y-3">
                         <div className="p-3 border-l-4 border-blue-500 bg-blue-50">
-                          <h4 className="font-medium">Situation du conjoint</h4>
+                          <h4 className="font-medium">{copy("Situation du conjoint")}</h4>
                           <p className="text-sm text-gray-600">
-                            Coordonner avec les revenus et la situation fiscale du conjoint
+                            {copy("Coordonner avec les revenus et la situation fiscale du conjoint")}
                           </p>
                         </div>
                         <div className="p-3 border-l-4 border-blue-500 bg-blue-50">
-                          <h4 className="font-medium">Autres sources de revenus</h4>
+                          <h4 className="font-medium">{copy("Autres sources de revenus")}</h4>
                           <p className="text-sm text-gray-600">
-                            Considérer l'impact des pensions, rentes et autres revenus
+                            {copy("Considérer l'impact des pensions, rentes et autres revenus")}
                           </p>
                         </div>
                         <div className="p-3 border-l-4 border-blue-500 bg-blue-50">
-                          <h4 className="font-medium">Besoins de liquidités</h4>
+                          <h4 className="font-medium">{copy("Besoins de liquidités")}</h4>
                           <p className="text-sm text-gray-600">
-                            S'assurer que les retraits correspondent aux besoins réels
+                            {copy("S'assurer que les retraits correspondent aux besoins réels")}
                           </p>
                         </div>
                         <div className="p-3 border-l-4 border-blue-500 bg-blue-50">
-                          <h4 className="font-medium">Planification successorale</h4>
+                          <h4 className="font-medium">{copy("Planification successorale")}</h4>
                           <p className="text-sm text-gray-600">
-                            Impact sur la transmission du patrimoine aux héritiers
+                            {copy("Impact sur la transmission du patrimoine aux héritiers")}
                           </p>
                         </div>
                       </div>
@@ -608,28 +608,28 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
 
                   <Card className="bg-yellow-50">
                     <CardHeader>
-                      <CardTitle className="text-lg text-yellow-800">Liste de vérification avant de procéder</CardTitle>
+                      <CardTitle className="text-lg text-yellow-800">{copy("Liste de vérification avant de procéder")}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <h4 className="font-medium mb-2">Analyse préalable :</h4>
+                          <h4 className="font-medium mb-2">{copy("Analyse préalable :")}</h4>
                           <ul className="text-sm space-y-1">
-                            <li>☐ Projection complète des revenus de retraite</li>
-                            <li>☐ Analyse des tranches d'imposition actuelles et futures</li>
-                            <li>☐ Évaluation de l'impact sur les prestations gouvernementales</li>
-                            <li>☐ Considération de la situation du conjoint</li>
-                            <li>☐ Analyse des besoins de liquidités</li>
+                            <li>{copy("☐ Projection complète des revenus de retraite")}</li>
+                            <li>{copy("☐ Analyse des tranches d'imposition actuelles et futures")}</li>
+                            <li>{copy("☐ Évaluation de l'impact sur les prestations gouvernementales")}</li>
+                            <li>{copy("☐ Considération de la situation du conjoint")}</li>
+                            <li>{copy("☐ Analyse des besoins de liquidités")}</li>
                           </ul>
                         </div>
                         <div>
-                          <h4 className="font-medium mb-2">Mise en œuvre :</h4>
+                          <h4 className="font-medium mb-2">{copy("Mise en œuvre :")}</h4>
                           <ul className="text-sm space-y-1">
-                            <li>☐ Consultation avec un conseiller fiscal qualifié</li>
-                            <li>☐ Plan de retrait détaillé par année</li>
-                            <li>☐ Stratégie de réinvestissement des fonds retirés</li>
-                            <li>☐ Mécanisme de révision et d'ajustement annuel</li>
-                            <li>☐ Documentation complète pour fins fiscales</li>
+                            <li>{copy("☐ Consultation avec un conseiller fiscal qualifié")}</li>
+                            <li>{copy("☐ Plan de retrait détaillé par année")}</li>
+                            <li>{copy("☐ Stratégie de réinvestissement des fonds retirés")}</li>
+                            <li>{copy("☐ Mécanisme de révision et d'ajustement annuel")}</li>
+                            <li>{copy("☐ Documentation complète pour fins fiscales")}</li>
                           </ul>
                         </div>
                       </div>
@@ -640,7 +640,7 @@ const RRSPMeltdownStrategiesModule: React.FC = () => {
             </TabsContent>
           </Tabs>
           <p className="mt-6 text-sm leading-6" style={{ color: '#64748b' }}>
-            Ces outils sont fournis à titre éducatif uniquement et ne constituent pas des conseils financiers, fiscaux ou juridiques. Les projections sont basées sur des hypothèses et ne garantissent pas les résultats futurs. Consultez un planificateur financier agréé pour des conseils adaptés à votre situation.
+            {copy("Ces outils sont fournis à titre éducatif uniquement et ne constituent pas des conseils financiers, fiscaux ou juridiques. Les projections sont basées sur des hypothèses et ne garantissent pas les résultats futurs. Consultez un planificateur financier agréé pour des conseils adaptés à votre situation.")}
           </p>
         </CardContent>
       </Card>

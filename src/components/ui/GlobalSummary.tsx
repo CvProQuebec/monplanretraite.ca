@@ -1,8 +1,9 @@
+import { salaryForYear } from '@/services/PayrollCalendarService';
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Calculator, DollarSign, TrendingUp, Shield, Flag, Briefcase } from 'lucide-react';
 import { formatCurrency } from '@/features/retirement/utils/formatters';
-import { logCalculation, logWarning, logError } from '@/utils/logger';
+import { logError } from '@/utils/logger';
 
 interface GlobalSummaryProps {
   userData: any;
@@ -45,245 +46,28 @@ const GlobalSummary: React.FC<GlobalSummaryProps> = ({ userData, isFrench }) => 
     const unifiedIncome2 = userData?.personal?.unifiedIncome2 || [];
     
     // Debug pour voir les données
-    logCalculation('GlobalSummary', 'Data Analysis', {
-      unifiedIncome1Length: unifiedIncome1.length,
-      unifiedIncome2Length: unifiedIncome2.length,
-      unifiedIncome1: unifiedIncome1,
-      unifiedIncome2: unifiedIncome2
-    });
     
     // Fonction pour calculer le montant "à ce jour" comme dans SeniorsFriendlyIncomeTable
     const calculateToDateAmount = (entry: any) => {
-      logCalculation('GlobalSummary', 'calculateToDateAmount - Entry Processing', {
-        entry: entry,
-        isActive: entry.isActive,
-        type: entry.type
-      });
       
       if (!entry.isActive) {
-        logWarning('GlobalSummary', 'Entry not active, returning 0', { entryId: entry.id });
         return 0;
       }
       
       const currentDate = new Date();
       const today = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
       
-      logCalculation('GlobalSummary', 'calculateToDateAmount - Date Info', {
-        today: today.toISOString().split('T')[0],
-        entryType: entry.type,
-        currentMonth: currentDate.getMonth() + 1,
-        currentYear: currentDate.getFullYear()
-      });
       
       switch (entry.type) {
         case 'salaire':
         case 'emploi-saisonnier':
-          logCalculation('GlobalSummary', 'Processing salary/seasonal entry', {
-            salaryNetAmount: entry.salaryNetAmount,
-            salaryFrequency: entry.salaryFrequency,
-            description: entry.description,
-            startDate: entry.startDate,
-            endDate: entry.endDate,
-            salaryStartDate: entry.salaryStartDate,
-            salaryEndDate: entry.salaryEndDate
-          });
-          
-          // Pour les emplois saisonniers, vérifier les dates de début et fin
-          if (entry.type === 'emploi-saisonnier' && entry.salaryStartDate && entry.salaryEndDate) {
-            // Créer des dates locales pour éviter les problèmes de fuseau horaire
-            const startDateParts = entry.salaryStartDate.split('-').map(Number);
-            const endDateParts = entry.salaryEndDate.split('-').map(Number);
-            const startDate = new Date(startDateParts[0], startDateParts[1] - 1, startDateParts[2]);
-            const endDate = new Date(endDateParts[0], endDateParts[1] - 1, endDateParts[2]);
-            
-            logCalculation('GlobalSummary', 'Seasonal employment dates analysis', {
-              startDate: startDate.toISOString().split('T')[0],
-              endDate: endDate.toISOString().split('T')[0],
-              today: today.toISOString().split('T')[0],
-              isInPeriod: today >= startDate && today <= endDate,
-              hasStarted: today >= startDate,
-              isPeriodPassed: today > endDate
-            });
-            
-            // Si nous ne sommes pas encore dans la période, retourner 0
-            if (today < startDate) {
-              logWarning('GlobalSummary', 'Seasonal employment not started yet', {
-                todayDate: today.toISOString().split('T')[0],
-                startDate: startDate.toISOString().split('T')[0]
-              });
-              return 0;
-            }
-            
-            // Si nous sommes après la fin, calculer pour toute la période
-            const effectiveEndDate = today > endDate ? endDate : today;
-            const daysWorked = Math.max(0, Math.floor((effectiveEndDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1);
-            
-            console.log('🔍 calculateToDateAmount - Seasonal employment period analysis:', {
-              today: today.toISOString().split('T')[0],
-              startDate: startDate.toISOString().split('T')[0],
-              endDate: endDate.toISOString().split('T')[0],
-              effectiveEndDate: effectiveEndDate.toISOString().split('T')[0],
-              daysWorked,
-              isPeriodPassed: today > endDate,
-              isPeriodActive: today >= startDate && today <= endDate
-            });
-            
-            console.log('🔍 calculateToDateAmount - Seasonal employment calculation:', {
-              effectiveEndDate,
-              daysWorked,
-              salaryNetAmount: entry.salaryNetAmount,
-              salaryFrequency: entry.salaryFrequency
-            });
-            
-            // Calculer selon la fréquence pour la période travaillée
-            if (entry.salaryNetAmount && entry.salaryFrequency) {
-              const netAmount = entry.salaryNetAmount;
-              const frequency = entry.salaryFrequency;
-              
-              if (frequency === 'monthly') {
-                // Pour mensuel, créer des dates locales pour éviter les problèmes de fuseau horaire
-                const localStartDate = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
-                const localEndDate = new Date(effectiveEndDate.getFullYear(), effectiveEndDate.getMonth(), effectiveEndDate.getDate());
-                
-                const startMonth = localStartDate.getMonth();
-                const endMonth = localEndDate.getMonth();
-                const startYear = localStartDate.getFullYear();
-                const endYear = localEndDate.getFullYear();
-                
-                const totalMonths = (endYear - startYear) * 12 + (endMonth - startMonth) + 1;
-                const result = netAmount * totalMonths;
-                logCalculation('GlobalSummary', 'Seasonal monthly calculation', {
-                  startDate: startDate.toISOString().split('T')[0],
-                  endDate: endDate.toISOString().split('T')[0],
-                  effectiveEndDate: effectiveEndDate.toISOString().split('T')[0],
-                  localStartMonth: localStartDate.getMonth(),
-                  localEndMonth: localEndDate.getMonth(),
-                  totalMonths,
-                  netAmount,
-                  result,
-                  calculationMethod: 'Seasonal employment with corrected timezone handling'
-                });
-                return result;
-              } else if (frequency === 'weekly') {
-                const weeksWorked = Math.ceil(daysWorked / 7);
-                const result = netAmount * weeksWorked;
-                console.log('🔍 calculateToDateAmount - Seasonal weekly result:', result);
-                return result;
-              } else {
-                // Pour autres fréquences, utiliser un calcul proportionnel
-                const totalPeriodDays = Math.floor((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
-                const totalAmount = netAmount * (frequency === 'biweekly' ? Math.ceil(totalPeriodDays / 14) : Math.ceil(totalPeriodDays / 30));
-                const result = (totalAmount * daysWorked) / totalPeriodDays;
-                console.log('🔍 calculateToDateAmount - Seasonal proportional result:', result);
-                return result;
-              }
-            }
-          }
-          
-          // LOGIQUE SIMPLIFIÉE ET EFFICACE pour salaires réguliers
-          if (entry.salaryNetAmount && entry.salaryFrequency) {
-            const netAmount = entry.salaryNetAmount;
-            const frequency = entry.salaryFrequency;
-            
-            console.log('🔍 calculateToDateAmount - Using simplified calculation');
-            console.log('🔍 calculateToDateAmount - Net amount:', netAmount);
-            console.log('🔍 calculateToDateAmount - Frequency:', frequency);
-            
-            if (frequency === 'monthly') {
-              // Pour un salaire mensuel, calculer les mois écoulés
-              const monthsElapsed = Math.max(0, currentDate.getMonth() + 1);
-              const result = netAmount * monthsElapsed;
-              console.log('🔍 calculateToDateAmount - Monthly calculation:', {
-                monthsElapsed,
-                netAmount,
-                result
-              });
-              return result;
-            } else if (frequency === 'biweekly') {
-              // Pour bi-hebdomadaire, utiliser les dates spécifiques
-              const paymentDates = [
-                new Date('2025-01-02'),
-                new Date('2025-01-16'),
-                new Date('2025-01-30'),
-                new Date('2025-02-13'),
-                new Date('2025-02-27'),
-                new Date('2025-03-13'),
-                new Date('2025-03-27'),
-                new Date('2025-04-10')
-              ];
-              
-              let paymentsCount = 0;
-              for (const payDate of paymentDates) {
-                if (payDate <= today) {
-                  paymentsCount++;
-                }
-              }
-              
-              const result = paymentsCount * netAmount;
-              console.log('🔍 calculateToDateAmount - Biweekly calculation:', {
-                paymentsCount,
-                netAmount,
-                result
-              });
-              return result;
-            } else {
-              // Autres fréquences - calcul générique
-              const yearStart = new Date(currentDate.getFullYear(), 0, 1);
-              const daysElapsed = Math.max(0, Math.floor((today.getTime() - yearStart.getTime()) / (1000 * 60 * 60 * 24)));
-              
-              let periodsElapsed = 0;
-              switch (frequency) {
-                case 'weekly':
-                  periodsElapsed = Math.floor(daysElapsed / 7);
-                  break;
-                case 'biweekly':
-                  periodsElapsed = Math.floor(daysElapsed / 14);
-                  break;
-                case 'bimonthly':
-                  periodsElapsed = Math.floor(daysElapsed / 15);
-                  break;
-                default:
-                  periodsElapsed = Math.floor(daysElapsed / 30);
-              }
-              
-              const result = netAmount * periodsElapsed;
-              console.log('🔍 calculateToDateAmount - Generic calculation:', {
-                frequency,
-                daysElapsed,
-                periodsElapsed,
-                netAmount,
-                result
-              });
-              return result;
-            }
-          } else if (entry.monthlyAmount) {
-            // Fallback: utiliser le montant mensuel
-            console.log('🔍 calculateToDateAmount - Using monthlyAmount fallback:', entry.monthlyAmount);
-            const monthsElapsed = Math.max(0, currentDate.getMonth() + 1);
-            const result = entry.monthlyAmount * monthsElapsed;
-            console.log('🔍 calculateToDateAmount - Monthly fallback result:', {
-              monthlyAmount: entry.monthlyAmount,
-              monthsElapsed,
-              result
-            });
-            return result;
-          } else if (entry.projectedAnnual) {
-            // Fallback: utiliser le montant projeté annuel
-            console.log('🔍 calculateToDateAmount - Using projectedAnnual fallback:', entry.projectedAnnual);
-            const monthsElapsed = Math.max(0, currentDate.getMonth() + 1);
-            const result = (entry.projectedAnnual / 12) * monthsElapsed;
-            console.log('🔍 calculateToDateAmount - Annual fallback result:', {
-              projectedAnnual: entry.projectedAnnual,
-              monthsElapsed,
-              result
-            });
-            return result;
-          } else {
-            console.log('🔍 calculateToDateAmount - No salary data, returning 0');
+          try {
+            return salaryForYear(entry, today.getFullYear(), today);
+          } catch {
+            payrollPending = true;
             return 0;
           }
-          break;
-          
+
         case 'assurance-emploi':
           // Utiliser la même logique que SeniorsFriendlyIncomeTable
           if (entry.eiStartDate && entry.eiFirstPaymentDate) {
@@ -339,20 +123,9 @@ const GlobalSummary: React.FC<GlobalSummaryProps> = ({ userData, isFrench }) => 
                 
                 const today = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
               
-              logCalculation('GlobalSummary', 'Rental income with specific dates', {
-                rentalAmount: entry.rentalAmount,
-                rentalFrequency: entry.rentalFrequency,
-                startDate: startDate.toISOString().split('T')[0],
-                endDate: endDate.toISOString().split('T')[0],
-                today: today.toISOString().split('T')[0]
-              });
               
               // Si on n'est pas encore dans la période, retourner 0
               if (today < startDate) {
-                logWarning('GlobalSummary', 'Rental period not started yet', {
-                  todayDate: today.toISOString().split('T')[0],
-                  startDate: startDate.toISOString().split('T')[0]
-                });
                 return 0;
               }
               
@@ -381,13 +154,6 @@ const GlobalSummary: React.FC<GlobalSummaryProps> = ({ userData, isFrench }) => 
               }
               
               const result = entry.rentalAmount * periods;
-              logCalculation('GlobalSummary', 'Rental income calculated with dates', {
-                daysDiff,
-                periods,
-                rentalAmount: entry.rentalAmount,
-                result,
-                calculationMethod: 'Specific date range'
-              });
               
               return result;
               } catch (error) {
@@ -427,37 +193,23 @@ const GlobalSummary: React.FC<GlobalSummaryProps> = ({ userData, isFrench }) => 
     };
     
     // Calculer les totaux pour Personne 1
-    logCalculation('GlobalSummary', 'Person 1 Income Processing', {
-      numberOfEntries: unifiedIncome1.length,
-      message: 'Starting calculation for Person 1'
-    });
     
     unifiedIncome1.forEach((entry, index) => {
-      logCalculation('GlobalSummary', `Person 1 Entry ${index}`, entry);
       const toDateAmount = calculateToDateAmount(entry);
-      logCalculation('GlobalSummary', `Person 1 Calculated Amount`, {
-        entryType: entry.type,
-        description: entry.description,
-        calculatedAmount: toDateAmount
-      });
       
       switch (entry.type) {
         case 'salaire':
           totals.salaire += toDateAmount;
-          console.log(`🔍 Personne 1 - Salaire total:`, totals.salaire);
           break;
         case 'emploi-saisonnier':
           totals.emploisSaisonniers += toDateAmount;
-          console.log(`🔍 Personne 1 - Emploi saisonnier total:`, totals.emploisSaisonniers);
           break;
         case 'assurance-emploi':
           // Assurance emploi est maintenant une prestation
           totals.assuranceEmploi += toDateAmount;
-          console.log(`🔍 Personne 1 - Assurance emploi total:`, totals.assuranceEmploi);
           break;
         case 'travail-autonome':
           totals.travailAutonome += toDateAmount;
-          console.log(`🔍 Personne 1 - Travail autonome total:`, totals.travailAutonome);
           break;
         case 'revenus-location':
           totals.revenusLocation += toDateAmount;
@@ -471,53 +223,35 @@ const GlobalSummary: React.FC<GlobalSummaryProps> = ({ userData, isFrench }) => 
         case 'rentes':
           // Distinguer entre RRQ, SV et rentes privées selon la description
           const description1 = entry.description?.toLowerCase() || '';
-          console.log(`🔍 Personne 1 - Processing rentes:`, {
-            description: entry.description,
-            descriptionLower: description1,
-            toDateAmount: toDateAmount,
-            monthlyAmount: entry.monthlyAmount,
-            projectedAnnual: entry.projectedAnnual,
-            pensionAmount: entry.pensionAmount
-          });
           
           if (description1.includes('rrq') || description1.includes('cpp') || description1.includes('régime de retraite du québec')) {
             totals.rrq += toDateAmount;
-            console.log(`🔍 Personne 1 - RRQ total:`, totals.rrq);
           } else if (description1.includes('sv') || description1.includes('sécurité vieillesse') || description1.includes('oas') || description1.includes('old age security')) {
             totals.securiteVieillesse += toDateAmount;
-            console.log(`🔍 Personne 1 - SV total:`, totals.securiteVieillesse);
           } else {
             totals.rentesPrivees += toDateAmount;
-            console.log(`🔍 Personne 1 - Rentes privées total:`, totals.rentesPrivees);
           }
           break;
       }
     });
     
     // Calculer les totaux pour Personne 2 (même logique)
-    console.log('🔍 Calcul Personne 2 - Nombre d\'entrées:', unifiedIncome2.length);
     unifiedIncome2.forEach((entry, index) => {
-      console.log(`🔍 Personne 2 - Entrée ${index}:`, entry);
       const toDateAmount = calculateToDateAmount(entry);
-      console.log(`🔍 Personne 2 - Montant calculé pour ${entry.type}:`, toDateAmount);
       
       switch (entry.type) {
         case 'salaire':
           totals.salaire += toDateAmount;
-          console.log(`🔍 Personne 2 - Salaire total:`, totals.salaire);
           break;
         case 'emploi-saisonnier':
           totals.emploisSaisonniers += toDateAmount;
-          console.log(`🔍 Personne 2 - Emploi saisonnier total:`, totals.emploisSaisonniers);
           break;
         case 'assurance-emploi':
           // Assurance emploi est maintenant une prestation
           totals.assuranceEmploi += toDateAmount;
-          console.log(`🔍 Personne 2 - Assurance emploi total:`, totals.assuranceEmploi);
           break;
         case 'travail-autonome':
           totals.travailAutonome += toDateAmount;
-          console.log(`🔍 Personne 2 - Travail autonome total:`, totals.travailAutonome);
           break;
         case 'revenus-location':
           totals.revenusLocation += toDateAmount;
@@ -531,24 +265,13 @@ const GlobalSummary: React.FC<GlobalSummaryProps> = ({ userData, isFrench }) => 
         case 'rentes':
           // Distinguer entre RRQ, SV et rentes privées selon la description
           const description2 = entry.description?.toLowerCase() || '';
-          console.log(`🔍 Personne 2 - Processing rentes:`, {
-            description: entry.description,
-            descriptionLower: description2,
-            toDateAmount: toDateAmount,
-            monthlyAmount: entry.monthlyAmount,
-            projectedAnnual: entry.projectedAnnual,
-            pensionAmount: entry.pensionAmount
-          });
           
           if (description2.includes('rrq') || description2.includes('cpp') || description2.includes('régime de retraite du québec')) {
             totals.rrq += toDateAmount;
-            console.log(`🔍 Personne 2 - RRQ total:`, totals.rrq);
           } else if (description2.includes('sv') || description2.includes('sécurité vieillesse') || description2.includes('oas') || description2.includes('old age security')) {
             totals.securiteVieillesse += toDateAmount;
-            console.log(`🔍 Personne 2 - SV total:`, totals.securiteVieillesse);
           } else {
             totals.rentesPrivees += toDateAmount;
-            console.log(`🔍 Personne 2 - Rentes privées total:`, totals.rentesPrivees);
           }
           break;
       }
@@ -557,12 +280,6 @@ const GlobalSummary: React.FC<GlobalSummaryProps> = ({ userData, isFrench }) => 
     totals.totalRevenus = totals.salaire + totals.travailAutonome + totals.revenusLocation + totals.emploisSaisonniers + totals.dividendes + totals.autresRevenus;
     
     // Debug pour voir les calculs
-    console.log('🔍 GlobalSummary - Calculs revenus:', {
-      salaire: totals.salaire,
-      travailAutonome: totals.travailAutonome,
-      revenusLocation: totals.revenusLocation,
-      totalRevenus: totals.totalRevenus
-    });
 
     // Prestations
     const currentDate = new Date();
@@ -579,8 +296,6 @@ const GlobalSummary: React.FC<GlobalSummaryProps> = ({ userData, isFrench }) => 
     const sv2 = userData?.retirement?.svBiannual2;
     
     // Debug SV
-    console.log('🔍 GlobalSummary - SV1 data:', sv1);
-    console.log('🔍 GlobalSummary - SV2 data:', sv2);
     
     // Réinitialiser le total SV avant de calculer
     totals.securiteVieillesse = 0;
@@ -631,7 +346,6 @@ const GlobalSummary: React.FC<GlobalSummaryProps> = ({ userData, isFrench }) => 
       }
       
       totals.securiteVieillesse += totalToDate;
-      console.log('🔍 GlobalSummary - SV1 totalToDate:', totalToDate, 'Total SV après Personne 1:', totals.securiteVieillesse);
     } else {
       // Fallback: si svBiannual2 absent, on utilise svMontant2 (mensuel)
       const svMontant2 = userData?.retirement?.svMontant2 || 0;
@@ -659,10 +373,8 @@ const GlobalSummary: React.FC<GlobalSummaryProps> = ({ userData, isFrench }) => 
       }
       
       totals.securiteVieillesse += totalToDate;
-      console.log('🔍 GlobalSummary - SV2 totalToDate:', totalToDate, 'Total SV après Personne 2:', totals.securiteVieillesse);
     }
 
-    console.log('🔍 GlobalSummary - Total SV final:', totals.securiteVieillesse);
 
     // Rentes privées - Calculer le montant à ce jour (1er janvier à la dernière date de versement)
     const privatePensions1 = userData?.retirement?.privatePensions1 || [];
@@ -729,7 +441,6 @@ const GlobalSummary: React.FC<GlobalSummaryProps> = ({ userData, isFrench }) => 
     
     totals.rentesPrivees = privatePensions1Total + privatePensions2Total;
 
-    console.log('🔍 GlobalSummary - Total rentes privées:', totals.rentesPrivees);
     totals.totalPrestations = totals.rrq + totals.securiteVieillesse + totals.rentesPrivees + totals.assuranceEmploi;
 
     // Investissements (support des deux schémas)
@@ -813,7 +524,11 @@ const GlobalSummary: React.FC<GlobalSummaryProps> = ({ userData, isFrench }) => 
     return totals;
   };
 
+  let payrollPending = false;
   const totals = getGlobalTotals();
+  if (payrollPending) return <p role="alert" className="p-4 text-lg">{isFrench
+    ? 'Sommaire en attente. Choisissez « Modifier » pour confirmer la fréquence, les dates et le montant de chaque paie.'
+    : 'Summary pending. Choose Edit to confirm each pay frequency, date and amount.'}</p>;
 
   return (
     <Card className="bg-gradient-to-r from-indigo-900 to-purple-900 border-4 border-indigo-300 shadow-2xl mb-8">

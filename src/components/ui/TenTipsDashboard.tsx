@@ -357,4 +357,11 @@ const TenTipsDashboard: React.FC = () => {
       default: return 'gray';
     }
   };
-
+  return <section><h2>Conseils de retraite · {getCompletedCount()} sur {tips.length}</h2>
+    {tips.map(tip => <details key={tip.id}><summary>{tip.title}</summary>
+      <p>{tip.description}</p><label><input type="checkbox"
+        checked={tipStatuses.some(s => s.id === tip.id && s.completed)}
+        onChange={e => updateTipStatus(tip.id, e.target.checked)} /> Terminé</label>
+    </details>)}</section>;
+};
+export default TenTipsDashboard;

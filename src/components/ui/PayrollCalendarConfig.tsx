@@ -44,7 +44,7 @@ export const PayrollCalendarConfig: React.FC<PayrollCalendarConfigProps> = ({
   };
 
   const generatePreview = () => {
-    if (!validation.isValid) return;
+    if (!PayrollCalendarService.validateConfig(config).isValid) return;
     
     const summary = PayrollCalendarService.generatePayrollSummary(config, new Date().getFullYear());
     const periods = PayrollCalendarService.calculateCompletedPeriods(config, new Date());
@@ -127,11 +127,14 @@ export const PayrollCalendarConfig: React.FC<PayrollCalendarConfigProps> = ({
                 <SelectItem value="biweekly">
                   {isFrench ? 'Aux 2 semaines (14 jours)' : 'Bi-weekly (14 days)'}
                 </SelectItem>
-                <SelectItem value="bimonthly">
-                  {isFrench ? 'Aux 2 semaines (15 jours)' : 'Bi-monthly (15 days)'}
+                <SelectItem value="every15days">
+                  {isFrench ? 'Tous les 15 jours' : 'Every 15 days'}
+                </SelectItem>
+                <SelectItem value="semimonthly">
+                  {isFrench ? 'Deux fois par mois (1er et 15)' : 'Twice a month (1st and 15th)'}
                 </SelectItem>
                 <SelectItem value="monthly">
-                  {isFrench ? 'Mensuel (30 jours)' : 'Monthly (30 days)'}
+                  {isFrench ? 'Une fois par mois' : 'Once a month'}
                 </SelectItem>
               </SelectContent>
             </Select>

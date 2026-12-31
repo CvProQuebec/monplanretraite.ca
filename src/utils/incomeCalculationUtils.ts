@@ -1,34 +1,7 @@
-import { IncomeEntry } from '@/types';
+import type { IncomeEntry } from '@/types';
+import { paymentCount, salaryForYear } from '../services/PayrollCalendarService';
 
-/**
- * Calcule le nombre de versements entre deux dates selon la fréquence
- */
-export function calculatePaymentCount(
-  startDate: string,
-  endDate: string,
-  frequency: 'weekly' | 'biweekly' | 'bimonthly' | 'monthly'
-): number {
-  const start = new Date(startDate);
-  const end = new Date(endDate);
-  
-  if (start >= end) return 0;
-  
-  const timeDiff = end.getTime() - start.getTime();
-  const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
-  
-  switch (frequency) {
-    case 'weekly':
-      return Math.floor(daysDiff / 7);
-    case 'biweekly':
-      return Math.floor(daysDiff / 14);
-    case 'bimonthly':
-      return Math.floor(daysDiff / 15); // Approximation pour bimestriel
-    case 'monthly':
-      return Math.floor(daysDiff / 30); // Approximation pour mensuel
-    default:
-      return 0;
-  }
-}
+export const calculatePaymentCount = paymentCount;
 
 /**
  * Calcule le revenu total basé sur les périodes réelles de versement
@@ -62,18 +35,16 @@ export function calculateIncomeFromPeriods(incomeEntries: IncomeEntry[]): {
 
     switch (entry.type) {
       case 'salaire':
-        if (entry.salaryStartDate && entry.salaryEndDate && entry.salaryNetAmount && entry.salaryFrequency) {
-          const paymentCount = calculatePaymentCount(
-            entry.salaryStartDate,
-            entry.salaryEndDate,
-            entry.salaryFrequency
-          );
-          calculatedAmount = entry.salaryNetAmount * paymentCount;
-          periodDescription = `${entry.salaryStartDate} au ${entry.salaryEndDate} (${paymentCount} versements)`;
-        } else if (entry.annualAmount) {
-          // Fallback sur le montant annuel si pas de dates
-          calculatedAmount = entry.annualAmount;
-          periodDescription = 'Montant annuel';
+      case 'emploi-saisonnier': {
+        const first = entry.salaryFirstPaymentDate || entry.salaryStartDate;
+        if (first && entry.salaryEndDate) {
+          for (let year = Number(first.slice(0,4)); year <= Number(entry.salaryEndDate.slice(0,4)); year++) {
+            calculatedAmount += salaryForYear(entry,year);
+          }
+          periodDescription = [first,entry.salaryEndDate].join(' au ');
+        } else {
+          calculatedAmount = salaryForYear(entry,new Date().getFullYear());
+          periodDescription = 'Année courante';
         }
         totalSalary += calculatedAmount;
         details.salary.push({
@@ -82,6 +53,7 @@ export function calculateIncomeFromPeriods(incomeEntries: IncomeEntry[]): {
           period: periodDescription
         });
         break;
+      }
 
       case 'assurance-emploi':
         if (entry.eiStartDate && entry.weeklyNet && entry.eiEligibleWeeks) {
@@ -204,27 +176,8 @@ export function calculateIncomeForYear(
 
     switch (entry.type) {
       case 'salaire':
-        if (entry.salaryStartDate && entry.salaryEndDate && entry.salaryNetAmount && entry.salaryFrequency) {
-          const startDate = new Date(entry.salaryStartDate);
-          const endDate = new Date(entry.salaryEndDate);
-          const yearStart = new Date(year, 0, 1);
-          const yearEnd = new Date(year, 11, 31);
-          
-          // Calculer la période d'intersection avec l'année
-          const actualStart = startDate > yearStart ? startDate : yearStart;
-          const actualEnd = endDate < yearEnd ? endDate : yearEnd;
-          
-          if (actualStart <= actualEnd) {
-            const paymentCount = calculatePaymentCount(
-              actualStart.toISOString().split('T')[0],
-              actualEnd.toISOString().split('T')[0],
-              entry.salaryFrequency
-            );
-            calculatedAmount = entry.salaryNetAmount * paymentCount;
-          }
-        } else if (entry.annualAmount) {
-          calculatedAmount = entry.annualAmount;
-        }
+      case 'emploi-saisonnier':
+        calculatedAmount = salaryForYear(entry,year);
         totalSalary += calculatedAmount;
         break;
 

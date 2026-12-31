@@ -1,3 +1,4 @@
+import { useCalculatorCopy } from '@/features/retirement/translations/calculatorCopy';
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './card';
 import { Button } from './button';
@@ -30,6 +31,7 @@ interface CashFlowBuffer {
 }
 
 const DynamicWithdrawalPlanningModule: React.FC = () => {
+  const copy = useCalculatorCopy();
   const [selectedStrategy, setSelectedStrategy] = useState<string>('bucket-strategy');
   const [selectedBuffer, setSelectedBuffer] = useState<string>('emergency-buffer');
   const [calculationInputs, setCalculationInputs] = useState({
@@ -257,28 +259,26 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Activity className="h-6 w-6" />
-            Planification dynamique des retraits
+            {copy("Planification dynamique des retraits")}
           </CardTitle>
           <CardDescription>
-            Stratégies avancées pour optimiser les retraits de retraite selon les conditions de marché et les besoins personnels
+            {copy("Stratégies avancées pour optimiser les retraits de retraite selon les conditions de marché et les besoins personnels")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Alert className="mb-6">
             <Info className="h-4 w-4" />
             <AlertDescription>
-              <strong>Approche moderne :</strong> La planification dynamique des retraits va au-delà de la règle 
-              des 4% traditionnelle en s'adaptant aux conditions de marché, à l'inflation et aux besoins changeants 
-              pour optimiser la durabilité du portefeuille.
+              <strong>{copy("Approche moderne :")}</strong> {copy("La planification dynamique des retraits va au-delà de la règle des 4% traditionnelle en s'adaptant aux conditions de marché, à l'inflation et aux besoins changeants pour optimiser la durabilité du portefeuille.")}
             </AlertDescription>
           </Alert>
 
           <Tabs defaultValue="strategies" className="w-full">
             <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="strategies">Stratégies</TabsTrigger>
-              <TabsTrigger value="buffers">Tampons de liquidité</TabsTrigger>
-              <TabsTrigger value="calculator">Calculateur</TabsTrigger>
-              <TabsTrigger value="implementation">Mise en œuvre</TabsTrigger>
+              <TabsTrigger value="strategies">{copy("Stratégies")}</TabsTrigger>
+              <TabsTrigger value="buffers">{copy("Tampons de liquidité")}</TabsTrigger>
+              <TabsTrigger value="calculator">{copy("Calculateur")}</TabsTrigger>
+              <TabsTrigger value="implementation">{copy("Mise en œuvre")}</TabsTrigger>
             </TabsList>
 
             <TabsContent value="strategies" className="space-y-4">
@@ -290,63 +290,63 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
                     onClick={() => setSelectedStrategy(strategy.id)}
                   >
                     <CardHeader>
-                      <CardTitle className="text-lg">{strategy.name}</CardTitle>
-                      <CardDescription>{strategy.description}</CardDescription>
+                      <CardTitle className="text-lg">{copy(strategy.name)}</CardTitle>
+                      <CardDescription>{copy(strategy.description)}</CardDescription>
                       <div className="flex gap-2 flex-wrap">
                         <Badge className={getRiskColor(strategy.riskLevel)}>
-                          {strategy.riskLevel}
+                          {copy(strategy.riskLevel)}
                         </Badge>
                         <Badge className={getComplexityColor(strategy.complexity)}>
-                          {strategy.complexity}
+                          {copy(strategy.complexity)}
                         </Badge>
                         <Badge variant="outline">
-                          Marché: {strategy.marketDependency}
+                          {copy("Marché:")} {copy(strategy.marketDependency)}
                         </Badge>
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div>
-                        <h4 className="font-semibold text-sm mb-2 text-green-700">Avantages :</h4>
+                        <h4 className="font-semibold text-sm mb-2 text-green-700">{copy("Avantages :")}</h4>
                         <ul className="text-sm space-y-1">
                           {strategy.pros.slice(0, 2).map((pro, i) => (
                             <li key={i} className="flex items-start gap-2">
                               <CheckCircle className="h-3 w-3 text-green-600 mt-0.5 flex-shrink-0" />
-                              <span>{pro}</span>
+                              <span>{copy(pro)}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
                       <div>
-                        <h4 className="font-semibold text-sm mb-2 text-red-700">Inconvénients :</h4>
+                        <h4 className="font-semibold text-sm mb-2 text-red-700">{copy("Inconvénients :")}</h4>
                         <ul className="text-sm space-y-1">
                           {strategy.cons.slice(0, 2).map((con, i) => (
                             <li key={i} className="flex items-start gap-2">
                               <AlertTriangle className="h-3 w-3 text-red-600 mt-0.5 flex-shrink-0" />
-                              <span>{con}</span>
+                              <span>{copy(con)}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
                       <div>
-                        <h4 className="font-semibold text-sm mb-2">Idéal pour :</h4>
+                        <h4 className="font-semibold text-sm mb-2">{copy("Idéal pour :")}</h4>
                         <div className="flex flex-wrap gap-1">
                           {strategy.bestFor.slice(0, 2).map((best, i) => (
                             <Badge key={i} variant="outline" className="text-xs">
-                              {best}
+                              {copy(best)}
                             </Badge>
                           ))}
                         </div>
                       </div>
 
                       <div>
-                        <h4 className="font-semibold text-sm mb-2">Mise en œuvre :</h4>
+                        <h4 className="font-semibold text-sm mb-2">{copy("Mise en œuvre :")}</h4>
                         <ul className="text-sm space-y-1">
                           {strategy.implementation.slice(0, 2).map((step, i) => (
                             <li key={i} className="flex items-start gap-2">
                               <Target className="h-3 w-3 text-blue-600 mt-0.5 flex-shrink-0" />
-                              <span>{step}</span>
+                              <span>{copy(step)}</span>
                             </li>
                           ))}
                         </ul>
@@ -358,43 +358,43 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
 
               <Card className="bg-gradient-to-r from-green-50 to-blue-50">
                 <CardHeader>
-                  <CardTitle className="text-lg">Comparaison des approches de retrait</CardTitle>
+                  <CardTitle className="text-lg">{copy("Comparaison des approches de retrait")}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="border-b">
-                          <th className="text-left p-2">Stratégie</th>
-                          <th className="text-left p-2">Prévisibilité</th>
-                          <th className="text-left p-2">Potentiel rendement</th>
-                          <th className="text-left p-2">Complexité</th>
+                          <th className="text-left p-2">{copy("Stratégie")}</th>
+                          <th className="text-left p-2">{copy("Prévisibilité")}</th>
+                          <th className="text-left p-2">{copy("Potentiel rendement")}</th>
+                          <th className="text-left p-2">{copy("Complexité")}</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr className="border-b">
-                          <td className="p-2">Buckets</td>
-                          <td className="p-2">Élevée</td>
-                          <td className="p-2">Modéré</td>
-                          <td className="p-2">Moyenne</td>
+                          <td className="p-2">{copy("Buckets")}</td>
+                          <td className="p-2">{copy("Élevée")}</td>
+                          <td className="p-2">{copy("Modéré")}</td>
+                          <td className="p-2">{copy("Moyenne")}</td>
                         </tr>
                         <tr className="border-b">
-                          <td className="p-2">Dynamique</td>
-                          <td className="p-2">Variable</td>
-                          <td className="p-2">Élevé</td>
-                          <td className="p-2">Élevée</td>
+                          <td className="p-2">{copy("Dynamique")}</td>
+                          <td className="p-2">{copy("Variable")}</td>
+                          <td className="p-2">{copy("Élevé")}</td>
+                          <td className="p-2">{copy("Élevée")}</td>
                         </tr>
                         <tr className="border-b">
-                          <td className="p-2">Plancher-Plafond</td>
-                          <td className="p-2">Très élevée</td>
-                          <td className="p-2">Limité</td>
-                          <td className="p-2">Moyenne</td>
+                          <td className="p-2">{copy("Plancher-Plafond")}</td>
+                          <td className="p-2">{copy("Très élevée")}</td>
+                          <td className="p-2">{copy("Limité")}</td>
+                          <td className="p-2">{copy("Moyenne")}</td>
                         </tr>
                         <tr>
-                          <td className="p-2">Rendement total</td>
-                          <td className="p-2">Modérée</td>
-                          <td className="p-2">Élevé</td>
-                          <td className="p-2">Faible</td>
+                          <td className="p-2">{copy("Rendement total")}</td>
+                          <td className="p-2">{copy("Modérée")}</td>
+                          <td className="p-2">{copy("Élevé")}</td>
+                          <td className="p-2">{copy("Faible")}</td>
                         </tr>
                       </tbody>
                     </table>
@@ -412,9 +412,9 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
                     onClick={() => setSelectedBuffer(buffer.id)}
                   >
                     <CardHeader>
-                      <CardTitle className="text-lg">{buffer.name}</CardTitle>
+                      <CardTitle className="text-lg">{copy(buffer.name)}</CardTitle>
                       <div className="flex gap-2">
-                        <Badge variant="outline">{buffer.duration}</Badge>
+                        <Badge variant="outline">{copy(buffer.duration)}</Badge>
                         <Badge className="bg-blue-100 text-blue-800">
                           {buffer.amount.toLocaleString('fr-CA', {
                             style: 'currency',
@@ -426,22 +426,22 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div>
-                        <h4 className="font-semibold text-sm mb-2">Objectif :</h4>
-                        <p className="text-sm text-gray-600">{buffer.purpose}</p>
+                        <h4 className="font-semibold text-sm mb-2">{copy("Objectif :")}</h4>
+                        <p className="text-sm text-gray-600">{copy(buffer.purpose)}</p>
                       </div>
 
                       <div>
-                        <h4 className="font-semibold text-sm mb-2">Reconstitution :</h4>
-                        <p className="text-sm text-gray-600">{buffer.replenishment}</p>
+                        <h4 className="font-semibold text-sm mb-2">{copy("Reconstitution :")}</h4>
+                        <p className="text-sm text-gray-600">{copy(buffer.replenishment)}</p>
                       </div>
 
                       <div>
-                        <h4 className="font-semibold text-sm mb-2">Avantages :</h4>
+                        <h4 className="font-semibold text-sm mb-2">{copy("Avantages :")}</h4>
                         <ul className="text-sm space-y-1">
                           {buffer.advantages.map((advantage, i) => (
                             <li key={i} className="flex items-start gap-2">
                               <CheckCircle className="h-3 w-3 text-green-600 mt-0.5 flex-shrink-0" />
-                              <span>{advantage}</span>
+                              <span>{copy(advantage)}</span>
                             </li>
                           ))}
                         </ul>
@@ -453,34 +453,32 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
 
               <Card className="bg-yellow-50">
                 <CardHeader>
-                  <CardTitle className="text-lg text-yellow-800">Stratégie de tampon recommandée</CardTitle>
+                  <CardTitle className="text-lg text-yellow-800">{copy("Stratégie de tampon recommandée")}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="text-center p-4 bg-white rounded">
                         <div className="text-2xl font-bold text-blue-600">12-24</div>
-                        <div className="text-sm text-gray-600">Mois de dépenses</div>
-                        <div className="text-xs">en liquidités</div>
+                        <div className="text-sm text-gray-600">{copy("Mois de dépenses")}</div>
+                        <div className="text-xs">{copy("en liquidités")}</div>
                       </div>
                       <div className="text-center p-4 bg-white rounded">
                         <div className="text-2xl font-bold text-green-600">2-3%</div>
-                        <div className="text-sm text-gray-600">Du portefeuille</div>
-                        <div className="text-xs">en compte épargne</div>
+                        <div className="text-sm text-gray-600">{copy("Du portefeuille")}</div>
+                        <div className="text-xs">{copy("en compte épargne")}</div>
                       </div>
                       <div className="text-center p-4 bg-white rounded">
-                        <div className="text-2xl font-bold text-purple-600">Flexible</div>
-                        <div className="text-sm text-gray-600">Reconstitution</div>
-                        <div className="text-xs">selon les marchés</div>
+                        <div className="text-2xl font-bold text-purple-600">{copy("Flexible")}</div>
+                        <div className="text-sm text-gray-600">{copy("Reconstitution")}</div>
+                        <div className="text-xs">{copy("selon les marchés")}</div>
                       </div>
                     </div>
 
                     <Alert>
                       <DollarSign className="h-4 w-4" />
                       <AlertDescription>
-                        <strong>Règle d'or :</strong> Maintenez toujours 12-24 mois de dépenses en liquidités. 
-                        Cela vous permet d'éviter de vendre des investissements pendant les corrections de marché 
-                        et réduit significativement le risque de séquence des rendements.
+                        <strong>{copy("Règle d'or :")}</strong> {copy("Maintenez toujours 12-24 mois de dépenses en liquidités. Cela vous permet d'éviter de vendre des investissements pendant les corrections de marché et réduit significativement le risque de séquence des rendements.")}
                       </AlertDescription>
                     </Alert>
                   </div>
@@ -493,17 +491,17 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Calculator className="h-5 w-5" />
-                    Calculateur de retrait dynamique
+                    {copy("Calculateur de retrait dynamique")}
                   </CardTitle>
                   <CardDescription>
-                    Personnalisez vos paramètres pour optimiser votre stratégie de retrait
+                    {copy("Personnalisez vos paramètres pour optimiser votre stratégie de retrait")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium mb-2">
-                        Valeur du portefeuille ($)
+                        {copy("Valeur du portefeuille ($)")}
                       </label>
                       <input
                         type="number"
@@ -520,7 +518,7 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
 
                     <div>
                       <label className="block text-sm font-medium mb-2">
-                        Dépenses annuelles ($)
+                        {copy("Dépenses annuelles ($)")}
                       </label>
                       <input
                         type="number"
@@ -537,7 +535,7 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
 
                     <div>
                       <label className="block text-sm font-medium mb-2">
-                        Taux de retrait sécuritaire (%)
+                        {copy("Taux de retrait sécuritaire (%)")}
                       </label>
                       <input
                         type="number"
@@ -555,7 +553,7 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
 
                     <div>
                       <label className="block text-sm font-medium mb-2">
-                        Tampon de liquidité (mois)
+                        {copy("Tampon de liquidité (mois)")}
                       </label>
                       <input
                         type="number"
@@ -572,7 +570,7 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
 
                     <div>
                       <label className="block text-sm font-medium mb-2">
-                        Rendement attendu (%)
+                        {copy("Rendement attendu (%)")}
                       </label>
                       <input
                         type="number"
@@ -590,7 +588,7 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
 
                     <div>
                       <label className="block text-sm font-medium mb-2">
-                        Taux d'inflation (%)
+                        {copy("Taux d'inflation (%)")}
                       </label>
                       <input
                         type="number"
@@ -617,7 +615,7 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
                             maximumFractionDigits: 0
                           })}
                         </div>
-                        <div className="text-sm text-gray-600">Retrait annuel</div>
+                        <div className="text-sm text-gray-600">{copy("Retrait annuel")}</div>
                       </CardContent>
                     </Card>
 
@@ -630,7 +628,7 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
                             maximumFractionDigits: 0
                           })}
                         </div>
-                        <div className="text-sm text-gray-600">Retrait mensuel</div>
+                        <div className="text-sm text-gray-600">{copy("Retrait mensuel")}</div>
                       </CardContent>
                     </Card>
 
@@ -643,7 +641,7 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
                             maximumFractionDigits: 0
                           })}
                         </div>
-                        <div className="text-sm text-gray-600">Tampon de liquidité</div>
+                        <div className="text-sm text-gray-600">{copy("Tampon de liquidité")}</div>
                       </CardContent>
                     </Card>
 
@@ -652,7 +650,7 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
                         <div className="text-2xl font-bold text-orange-600">
                           {calculation.withdrawalRate.toFixed(1)}%
                         </div>
-                        <div className="text-sm text-gray-600">Taux de retrait effectif</div>
+                        <div className="text-sm text-gray-600">{copy("Taux de retrait effectif")}</div>
                       </CardContent>
                     </Card>
                   </div>
@@ -660,17 +658,17 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
                   <Alert>
                     <BarChart3 className="h-4 w-4" />
                     <AlertDescription>
-                      <strong>Analyse :</strong> Votre stratégie génère{' '}
+                      <strong>{copy("Analyse :")}</strong> {copy("Votre stratégie génère")}{' '}
                       <strong>{calculation.monthlyWithdrawal.toLocaleString('fr-CA', {
                         style: 'currency',
                         currency: 'CAD',
                         maximumFractionDigits: 0
-                      })}</strong> par mois avec un tampon de sécurité de{' '}
+                      })}</strong> {copy("par mois avec un tampon de sécurité de")}{' '}
                       <strong>{calculation.cashBuffer.toLocaleString('fr-CA', {
                         style: 'currency',
                         currency: 'CAD',
                         maximumFractionDigits: 0
-                      })}</strong>. Le taux de retrait effectif est de{' '}
+                      })}</strong>{copy(". Le taux de retrait effectif est de")}{' '}
                       <strong>{calculation.withdrawalRate.toFixed(1)}%</strong>.
                     </AlertDescription>
                   </Alert>
@@ -682,25 +680,25 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <Card className="bg-blue-50">
                   <CardHeader>
-                    <CardTitle className="text-lg text-blue-800">Phase 1 : Préparation (6 mois avant)</CardTitle>
+                    <CardTitle className="text-lg text-blue-800">{copy("Phase 1 : Préparation (6 mois avant)")}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-2 text-sm">
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                        <span>Analyser le portefeuille actuel et les besoins</span>
+                        <span>{copy("Analyser le portefeuille actuel et les besoins")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                        <span>Choisir la stratégie de retrait appropriée</span>
+                        <span>{copy("Choisir la stratégie de retrait appropriée")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                        <span>Établir les tampons de liquidité nécessaires</span>
+                        <span>{copy("Établir les tampons de liquidité nécessaires")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                        <span>Consulter un conseiller financier si nécessaire</span>
+                        <span>{copy("Consulter un conseiller financier si nécessaire")}</span>
                       </li>
                     </ul>
                   </CardContent>
@@ -708,25 +706,25 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
 
                 <Card className="bg-green-50">
                   <CardHeader>
-                    <CardTitle className="text-lg text-green-800">Phase 2 : Mise en place (3 mois)</CardTitle>
+                    <CardTitle className="text-lg text-green-800">{copy("Phase 2 : Mise en place (3 mois)")}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-2 text-sm">
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                        <span>Restructurer le portefeuille selon la stratégie</span>
+                        <span>{copy("Restructurer le portefeuille selon la stratégie")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                        <span>Mettre en place les comptes et allocations</span>
+                        <span>{copy("Mettre en place les comptes et allocations")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                        <span>Automatiser les transferts et rééquilibrages</span>
+                        <span>{copy("Automatiser les transferts et rééquilibrages")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                        <span>Tester le système avec de petits montants</span>
+                        <span>{copy("Tester le système avec de petits montants")}</span>
                       </li>
                     </ul>
                   </CardContent>
@@ -734,25 +732,25 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
 
                 <Card className="bg-yellow-50">
                   <CardHeader>
-                    <CardTitle className="text-lg text-yellow-800">Phase 3 : Suivi continu</CardTitle>
+                    <CardTitle className="text-lg text-yellow-800">{copy("Phase 3 : Suivi continu")}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-2 text-sm">
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
-                        <span>Révision trimestrielle des performances</span>
+                        <span>{copy("Révision trimestrielle des performances")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
-                        <span>Ajustement selon les conditions de marché</span>
+                        <span>{copy("Ajustement selon les conditions de marché")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
-                        <span>Rééquilibrage annuel des allocations</span>
+                        <span>{copy("Rééquilibrage annuel des allocations")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
-                        <span>Adaptation aux changements de besoins</span>
+                        <span>{copy("Adaptation aux changements de besoins")}</span>
                       </li>
                     </ul>
                   </CardContent>
@@ -760,25 +758,25 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
 
                 <Card className="bg-purple-50">
                   <CardHeader>
-                    <CardTitle className="text-lg text-purple-800">Outils de suivi recommandés</CardTitle>
+                    <CardTitle className="text-lg text-purple-800">{copy("Outils de suivi recommandés")}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-2 text-sm">
                       <li className="flex items-start gap-2">
                         <Target className="h-4 w-4 text-purple-600 mt-0.5 flex-shrink-0" />
-                        <span>Tableau de bord de performance mensuel</span>
+                        <span>{copy("Tableau de bord de performance mensuel")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Target className="h-4 w-4 text-purple-600 mt-0.5 flex-shrink-0" />
-                        <span>Alertes de rééquilibrage automatiques</span>
+                        <span>{copy("Alertes de rééquilibrage automatiques")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Target className="h-4 w-4 text-purple-600 mt-0.5 flex-shrink-0" />
-                        <span>Calculateur de taux de retrait dynamique</span>
+                        <span>{copy("Calculateur de taux de retrait dynamique")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Target className="h-4 w-4 text-purple-600 mt-0.5 flex-shrink-0" />
-                        <span>Projections de durabilité du portefeuille</span>
+                        <span>{copy("Projections de durabilité du portefeuille")}</span>
                       </li>
                     </ul>
                   </CardContent>
@@ -788,15 +786,13 @@ const DynamicWithdrawalPlanningModule: React.FC = () => {
               <Alert>
                 <Calendar className="h-4 w-4" />
                 <AlertDescription>
-                  <strong>Conseil de mise en œuvre :</strong> Commencez par une approche simple comme la stratégie 
-                  des buckets, puis évoluez vers des méthodes plus sophistiquées à mesure que vous gagnez en 
-                  expérience et en confiance avec votre système de retrait.
+                  <strong>{copy("Conseil de mise en œuvre :")}</strong> {copy("Commencez par une approche simple comme la stratégie des buckets, puis évoluez vers des méthodes plus sophistiquées à mesure que vous gagnez en expérience et en confiance avec votre système de retrait.")}
                 </AlertDescription>
               </Alert>
             </TabsContent>
           </Tabs>
           <p className="mt-6 text-sm leading-6" style={{ color: '#64748b' }}>
-            Ces outils sont fournis à titre éducatif uniquement et ne constituent pas des conseils financiers, fiscaux ou juridiques. Les projections sont basées sur des hypothèses et ne garantissent pas les résultats futurs. Consultez un planificateur financier agréé pour des conseils adaptés à votre situation.
+            {copy("Ces outils sont fournis à titre éducatif uniquement et ne constituent pas des conseils financiers, fiscaux ou juridiques. Les projections sont basées sur des hypothèses et ne garantissent pas les résultats futurs. Consultez un planificateur financier agréé pour des conseils adaptés à votre situation.")}
           </p>
         </CardContent>
       </Card>

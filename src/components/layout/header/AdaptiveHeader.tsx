@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useLanguage } from '@/features/retirement/hooks/useLanguage';
+
 import { useAuth } from '@/hooks/useAuth';
 import { UniformHeader } from './UniformHeader';
 import { SeniorsNavigation } from '../../navigation/SeniorsNavigation';
@@ -12,7 +12,7 @@ interface AdaptiveHeaderProps {
 export const AdaptiveHeader: React.FC<AdaptiveHeaderProps> = ({ isEnglish }) => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { language } = useLanguage();
+
   const { user, signOut } = useAuth();
 
   const isHomePage = location.pathname === '/' || location.pathname === '/fr' || location.pathname === '/en';
@@ -101,13 +101,13 @@ export const AdaptiveHeader: React.FC<AdaptiveHeaderProps> = ({ isEnglish }) => 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
             <div className="flex items-center justify-end gap-4 text-sm">
               <span className="text-gray-600">
-                {language === 'fr' ? 'Bonjour' : 'Hello'} {user.displayName || user.email}
+                {!isEnglish ? 'Bonjour' : 'Hello'} {user.displayName || user.email}
               </span>
               <button
                 onClick={handleSignOut}
                 className="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
               >
-                {language === 'fr' ? 'Déconnexion' : 'Sign Out'}
+                {!isEnglish ? 'Déconnexion' : 'Sign Out'}
               </button>
             </div>
           </div>

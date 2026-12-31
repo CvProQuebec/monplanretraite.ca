@@ -99,12 +99,12 @@ export class ValidationTestSuite {
         attenduSRG: true
       },
       {
-        nom: "Couple revenu moyen (SRG partiel)",
+        nom: "Couple avec pleine SV et SRG partiel",
         age: 67,
-        revenuAnnuel: 32000,
+        revenuAnnuel: 9000,
         statutConjoint: 'MARIE' as const,
-        revenuConjoint: 28000,
-        anneesResidence: 35,
+        revenuConjoint: 9000,
+        anneesResidence: 40,
         attenduSRG: true
       },
       {
@@ -121,7 +121,8 @@ export class ValidationTestSuite {
       console.log(`\n📋 Cas: ${testCase.nom}`);
       
       try {
-        const resultat = OASGISService.calculateOASGIS({
+        const resultat = OASGISService.calculateOASGIS({ annee:2026, mois:10,
+          revenuSRG:testCase.revenuAnnuel, situationConjoint:"two",
           age: testCase.age,
           revenuAnnuel: testCase.revenuAnnuel,
           statutConjoint: testCase.statutConjoint,
@@ -129,9 +130,9 @@ export class ValidationTestSuite {
           anneesResidence: testCase.anneesResidence
         });
         
-        console.log(`   🏛️  SV nette: ${resultat.securiteVieillesse.montantMensuel.toLocaleString('fr-CA')} $/mois`);
+        console.log(`   🏛️  SV brute: ${resultat.securiteVieillesse.montantMensuel.toLocaleString('fr-CA')} $/mois`);
         console.log(`   🤝 SRG: ${resultat.supplementRevenuGaranti.montantMensuel.toLocaleString('fr-CA')} $/mois`);
-        console.log(`   💰 Total: ${(resultat.securiteVieillesse.montantMensuel + resultat.supplementRevenuGaranti.montantMensuel).toLocaleString('fr-CA')} $/mois`);
+        console.log(`   💰 Total: ${(resultat.securiteVieillesse.montantApresRecuperation + resultat.supplementRevenuGaranti.montantMensuel).toLocaleString('fr-CA')} $/mois`);
         console.log(`   📊 Éligible SRG: ${resultat.supplementRevenuGaranti.eligible ? 'OUI' : 'NON'}`);
         
         // Validation de la logique
@@ -140,8 +141,8 @@ export class ValidationTestSuite {
         }
         
         // Validation des montants maximums
-        if (resultat.securiteVieillesse.montantMensuel > 717.15) {
-          throw new Error(`SV trop élevée: ${resultat.securiteVieillesse.montantMensuel} > 717.15`);
+        if (resultat.securiteVieillesse.montantMensuel > 838.75) {
+          throw new Error(`SV trop élevée: ${resultat.securiteVieillesse.montantMensuel} > 838.75`);
         }
         
         console.log(`   ✅ Validations réussies`);

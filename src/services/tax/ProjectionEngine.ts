@@ -1,3 +1,4 @@
+import { minimumRrif } from './Rrif';
 /**
  * ProjectionEngine — v1
  * 100% local, deterministic. Educational approximations (not tax advice).
@@ -25,8 +26,12 @@ export interface AccountBalances {
 }
 
 export interface Assumptions {
+  taxYear?: number; // Constant policy scenario. No indexation of future brackets.
   province?: ProvinceCode;         // 'QC' default
-  startAge: number;                // age at year 0
+  rrifOpenedAtStart?: boolean; // Newly established in projection year zero
+  electedSpouseStartAge?: number; // Only if elected when the fund was established
+  conversionIndex?: number; // Optional earlier transfer at year-end
+  startAge: number;                // age on January 1 of year 0
   grossReturnTFSA?: number;        // default 0.04
   grossReturnNonReg?: number;      // default 0.04
   grossReturnRRSP?: number;        // default 0.04
@@ -55,6 +60,11 @@ export interface YearResult {
   yearIndex: number;
   age: number;
   openingBalances: AccountBalances;
+  afterGrowth: AccountBalances;
+  minimumRRIF: number;
+  minimumShortfall: number;
+  transferredToRRIF: number;
+  netCash: number;
   decisions: Required<Pick<YearDecision,'withdrawTFSA'|'withdrawNonReg'|'withdrawRRSP'|'withdrawRRIF'>> & { startCPP: boolean; startOAS: boolean };
   tax: {
     totalTax: number;
@@ -99,7 +109,8 @@ function growBalances(b: AccountBalances, a: Assumptions): AccountBalances {
  * Clamp withdrawals to available balances; returns tuple [actual, newBalance].
  */
 function applyWithdrawal(avail: number, wanted: number): [number, number] {
-  const w = Math.max(0, wanted || 0);
+  if (![avail, wanted].every(Number.isFinite) || avail < 0 || wanted < 0) throw new RangeError('Withdrawal');
+  const w = wanted;
   const actual = Math.min(avail, w);
   return [actual, avail - actual];
 }
@@ -115,29 +126,38 @@ export function simulateYear(
   assumptions: Assumptions
 ): YearResult {
   // 1) Grow balances at the start of the year (very simple accrual model)
-  let grown = growBalances(opening, assumptions);
+  if (![age, yearIndex].every(Number.isInteger) || age < 0 || yearIndex < 0 ||
+      (assumptions.conversionIndex !== undefined &&
+       (!Number.isInteger(assumptions.conversionIndex) || assumptions.conversionIndex < 0)))
+    throw new RangeError('Year or age');
+  const ratio = assumptions.nonRegCapitalGainsRatio ?? 0.25;
+  if (!Number.isFinite(ratio) || ratio < 0 || ratio > 1) throw new RangeError('Gain ratio');
+  if ([opening.rrsp, opening.rrif, opening.tfsa, opening.nonRegistered].some(n => !Number.isFinite(n) || n < 0))
+    throw new RangeError('Opening balance');
+  const grown = growBalances(opening, assumptions);
 
   // 2) Apply withdrawals (clamped to balance)
-  const [wTFSA, tfsaAfter] = applyWithdrawal(grown.tfsa, dec.withdrawTFSA || 0);
-  const [wNon, nonAfter] = applyWithdrawal(grown.nonRegistered, dec.withdrawNonReg || 0);
+  const [wTFSA, tfsaAfter] = applyWithdrawal(grown.tfsa, dec.withdrawTFSA ?? 0);
+  const [wNon, nonAfter] = applyWithdrawal(grown.nonRegistered, dec.withdrawNonReg ?? 0);
 
-  // RRSP can convert to RRIF later; v1 treat separately if both exist
-  const [wRRSP, rrspAfter] = applyWithdrawal(grown.rrsp, dec.withdrawRRSP || 0);
-  const [wRRIF, rrifAfter] = applyWithdrawal(grown.rrif, dec.withdrawRRIF || 0);
+  const elected = assumptions.electedSpouseStartAge;
+  const minimumRRIF = minimumRrif(opening.rrif, age, yearIndex === 0 && !!assumptions.rrifOpenedAtStart,
+    elected === undefined ? undefined : elected + yearIndex);
+  const [wRRSP, rrspAfter] = applyWithdrawal(grown.rrsp, dec.withdrawRRSP ?? 0);
+  const requested = dec.withdrawRRIF ?? 0;
+  if (requested < 0) throw new RangeError('RRIF withdrawal');
+  const [wRRIF, rrifAfter] = applyWithdrawal(grown.rrif, Math.max(requested, minimumRRIF));
+  // January 1 age 70 means turning 71 this year. Direct transfer after the year's withdrawals.
+  const transferredToRRIF = age >= 70 || assumptions.conversionIndex === yearIndex ? rrspAfter : 0;
 
   // 3) Benefits (CPP/OAS) if started/ongoing (kept constant in v1; inflation step can be added)
   let cppAnnual = grown.cppAnnual || 0;
-  let oasAnnual = grown.oasAnnual || 0;
+  const oasAnnual = age >= 65 && (assumptions.includeOAS ?? true) ? grown.oasAnnual ?? 0 : 0;
 
   if (dec.startCPP && (assumptions.includeCPP ?? true)) {
     // Use a simple default if none present; v1: 9600$ base (approx), tune via UI later.
     cppAnnual = cppAnnual > 0 ? cppAnnual : 9600;
   }
-  if (dec.startOAS && (assumptions.includeOAS ?? true)) {
-    // Use default 8400$ if none present; refined by TaxEngine clawback later.
-    oasAnnual = oasAnnual > 0 ? oasAnnual : 8400;
-  }
-
   // 4) Build TaxEngine input for the year
   const province = assumptions.province ?? 'QC';
   const ordinaryIncome =
@@ -150,9 +170,10 @@ export function simulateYear(
   const nonEligibleDividends = 0;
 
   // v2.2: treat part of non-registered withdrawals as realized capital gains (approx)
-  const capitalGains = (dec.withdrawNonReg || 0) * (assumptions.nonRegCapitalGainsRatio ?? 0.25);
+  const capitalGains = wNon * ratio;
 
   const taxInput: IncomeInputs = {
+    taxYear: assumptions.taxYear ?? 2025,
     ordinaryIncome,
     eligiblePensionIncome,
     cpp: cppAnnual,
@@ -170,10 +191,10 @@ export function simulateYear(
   const closing: AccountBalances = {
     tfsa: tfsaAfter,
     nonRegistered: nonAfter,
-    rrsp: rrspAfter,
-    rrif: rrifAfter,
+    rrsp: rrspAfter - transferredToRRIF,
+    rrif: rrifAfter + transferredToRRIF,
     cppAnnual,
-    oasAnnual
+    oasAnnual: grown.oasAnnual
   };
 
   // MTR approx (delta +$100 ordinary income)
@@ -183,6 +204,11 @@ export function simulateYear(
     yearIndex,
     age,
     openingBalances: opening,
+    afterGrowth: grown,
+    minimumRRIF,
+    minimumShortfall: Math.max(0, minimumRRIF - wRRIF),
+    transferredToRRIF,
+    netCash: wTFSA + wNon + wRRSP + wRRIF + cppAnnual + oasAnnual - tax.totalTax,
     decisions: {
       withdrawTFSA: wTFSA,
       withdrawNonReg: wNon,

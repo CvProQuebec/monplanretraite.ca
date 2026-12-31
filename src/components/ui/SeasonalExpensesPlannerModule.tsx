@@ -210,6 +210,78 @@ const categories = [
   { id: 'personnel', name: 'Personnel', icon: '🎯' }
 ];
 
+const englishExpenses: Record<string, string[]> = {
+  "auto-oil-change": [
+    "Oil change",
+    "Oil and filter service"
+  ],
+  "auto-winter-tires": [
+    "Winter tires",
+    "Seasonal changeover and storage"
+  ],
+  "auto-summer-tires": [
+    "Summer tires",
+    "Seasonal changeover and storage"
+  ],
+  "auto-inspection": [
+    "Annual inspection",
+    "Vehicle inspection"
+  ],
+  "home-tree-trimming": [
+    "Tree trimming",
+    "Pruning and maintenance"
+  ],
+  "home-pool-opening": [
+    "Pool opening",
+    "Supplies and equipment"
+  ],
+  "home-pool-closing": [
+    "Pool closing",
+    "Winter preparation and protection"
+  ],
+  "home-snow-removal": [
+    "Snow removal",
+    "Winter snow removal service"
+  ],
+  "home-major-repairs": [
+    "Major repairs",
+    "Roof, plumbing and electrical work"
+  ],
+  "home-appliances": [
+    "Appliance replacement",
+    "Fridge, washer and dryer"
+  ],
+  "health-dental-major": [
+    "Major dental work",
+    "Out-of-pocket costs for crowns, implants and dentures"
+  ],
+  "health-glasses": [
+    "Glasses and contacts",
+    "Eye exam and updated prescription"
+  ],
+  "health-medical-equipment": [
+    "Medical equipment",
+    "Wheelchair, walker or oxygen equipment"
+  ],
+  "tax-municipal": [
+    "Municipal taxes",
+    "Annual or semi-annual homeowner payments"
+  ],
+  "tax-school": [
+    "School taxes",
+    "Annual or semi-annual homeowner payments"
+  ],
+  "personal-vacation": [
+    "Vacation",
+    "Travel and leisure budget"
+  ],
+  "personal-gifts": [
+    "Gifts",
+    "Holidays and family events"
+  ]
+};
+const englishCategories: Record<string,string> = {automobile:'Car',maison:'Home',sante:'Health',taxes:'Taxes',personnel:'Personal'};
+const englishFrequency = {annually:'Annually',biannually:'Twice a year',every2years:'Every 2 years',every3years:'Every 3 years',every5years:'Every 5 years',asNeeded:'As needed'};
 const frequencyLabels = {
   'annually': 'Annuel',
   'biannually': 'Deux fois/an',
@@ -274,11 +346,11 @@ export const SeasonalExpensesPlannerModule: React.FC<SeasonalExpensesPlannerProp
   return (
     <div className="bg-white rounded-xl p-6 border-2 border-gray-300">
       <h2 className="text-2xl font-bold mb-6 text-center">
-        📅 Planificateur de dépenses saisonnières et occasionnelles
+        📅 {language === 'en' ? 'Seasonal and occasional expenses' : 'Planificateur de dépenses saisonnières et occasionnelles'}
       </h2>
       
       {/* Navigation par catégories */}
-      <div className="flex mb-6 border-b">
+      <div className="flex flex-wrap gap-y-2 mb-6 border-b">
         {categories.map(cat => (
           <button
             key={cat.id}
@@ -289,7 +361,7 @@ export const SeasonalExpensesPlannerModule: React.FC<SeasonalExpensesPlannerProp
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
-            {cat.icon} {cat.name}
+            {cat.icon} {language === 'en' ? englishCategories[cat.id] : cat.name}
           </button>
         ))}
       </div>
@@ -311,15 +383,15 @@ export const SeasonalExpensesPlannerModule: React.FC<SeasonalExpensesPlannerProp
                   />
                   
                   <div className="flex-1">
-                    <h3 className="font-semibold text-lg">{expense.name}</h3>
-                    <p className="text-gray-600 text-sm mb-2">{expense.description}</p>
+                    <h3 className="font-semibold text-lg">{language === 'en' ? (englishExpenses[expense.id]?.[0] ?? expense.name) : expense.name}</h3>
+                    <p className="text-gray-600 text-sm mb-2">{language === 'en' ? (englishExpenses[expense.id]?.[1] ?? expense.description) : expense.description}</p>
                     
                     {expense.isActive && (
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
                         {/* Montant estimé */}
                         <div>
                           <label className="block text-sm font-medium mb-1">
-                            Montant estimé ($)
+                            {language === 'en' ? 'Estimated amount ($)' : 'Montant estimé ($)'}
                           </label>
                           <input
                             type="number"
@@ -343,7 +415,7 @@ export const SeasonalExpensesPlannerModule: React.FC<SeasonalExpensesPlannerProp
                               className="h-4 w-4 text-blue-600"
                             />
                             <span className="text-sm font-medium">
-                              Planifié pour cette année
+                              {language === 'en' ? 'Planned for this year' : 'Planifié pour cette année'}
                             </span>
                           </label>
                         </div>
@@ -352,7 +424,7 @@ export const SeasonalExpensesPlannerModule: React.FC<SeasonalExpensesPlannerProp
                         {expense.isPlanned && (
                           <div>
                             <label className="block text-sm font-medium mb-1">
-                              Date prévue
+                              {language === 'en' ? 'Planned date' : 'Date prévue'}
                             </label>
                             <input
                               type="date"
@@ -372,7 +444,7 @@ export const SeasonalExpensesPlannerModule: React.FC<SeasonalExpensesPlannerProp
                 {/* Fréquence */}
                 <div className="text-right">
                   <span className="text-sm text-gray-500">
-                    {frequencyLabels[expense.frequency]}
+                    {(language === 'en' ? englishFrequency : frequencyLabels)[expense.frequency]}
                   </span>
                 </div>
               </div>
@@ -382,21 +454,21 @@ export const SeasonalExpensesPlannerModule: React.FC<SeasonalExpensesPlannerProp
 
       {/* Résumé budgétaire */}
       <div className="mt-6 bg-blue-50 rounded-lg p-4">
-        <h3 className="font-bold text-lg mb-2">📊 Impact budgétaire annuel</h3>
+        <h3 className="font-bold text-lg mb-2">📊 {language === 'en' ? 'Annual budget impact' : 'Impact budgétaire annuel'}</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <p className="text-sm text-gray-600">Dépenses planifiées cette année</p>
+            <p className="text-sm text-gray-600">{language === 'en' ? 'Planned expenses this year' : 'Dépenses planifiées cette année'}</p>
             <p className="text-2xl font-bold text-blue-600">
-              {new Intl.NumberFormat('fr-CA', { 
+              {new Intl.NumberFormat(language === 'en' ? 'en-CA' : 'fr-CA', { 
                 style: 'currency', 
                 currency: 'CAD' 
               }).format(getPlannedExpensesTotal())}
             </p>
           </div>
           <div>
-            <p className="text-sm text-gray-600">Provision annuelle recommandée</p>
+            <p className="text-sm text-gray-600">{language === 'en' ? 'Suggested annual reserve' : 'Provision annuelle recommandée'}</p>
             <p className="text-2xl font-bold text-green-600">
-              {new Intl.NumberFormat('fr-CA', { 
+              {new Intl.NumberFormat(language === 'en' ? 'en-CA' : 'fr-CA', { 
                 style: 'currency', 
                 currency: 'CAD' 
               }).format(getAnnualProvisionTotal())}
@@ -404,7 +476,7 @@ export const SeasonalExpensesPlannerModule: React.FC<SeasonalExpensesPlannerProp
           </div>
         </div>
         <p className="text-xs text-gray-500 mt-2">
-          * La provision inclut une moyenne des dépenses récurrentes selon leur fréquence
+          * {language === 'en' ? 'The reserve averages recurring expenses based on their frequency' : 'La provision inclut une moyenne des dépenses récurrentes selon leur fréquence'}
         </p>
       </div>
     </div>

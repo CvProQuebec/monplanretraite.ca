@@ -1,3 +1,5 @@
+import { useCalculatorCopy } from '@/features/retirement/translations/calculatorCopy';
+import { minimumRrif, rrifRate } from '../../domain/retirement/Rrif';
 ﻿// src/components/ui/FERROptimizationModule.tsx
 /**
  * MODULE FERR OPTIMISÉ - Fonds Enregistré de Revenu de Retraite
@@ -73,6 +75,7 @@ interface FERRModuleProps {
 }
 
 export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, onUpgrade }) => {
+  const copy = useCalculatorCopy();
   const [ferrAccounts, setFerrAccounts] = useState<FERRAccount[]>([]);
   const [userAge, setUserAge] = useState(71);
   const [spouseAge, setSpouseAge] = useState<number | undefined>(undefined);
@@ -88,19 +91,17 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
   const hasAdvancedFeatures = userPlan === 'expert';
 
   // Tableau officiel des pourcentages minimums FERR (Gouvernement du Canada)
-  const ferrMinimumPercentages: Record<number, number> = {
-    71: 5.28, 72: 5.40, 73: 5.53, 74: 5.67, 75: 5.82, 76: 5.98, 77: 6.17, 78: 6.36,
-    79: 6.58, 80: 6.82, 81: 7.08, 82: 7.38, 83: 7.71, 84: 8.08, 85: 8.51, 86: 8.99,
-    87: 9.55, 88: 10.21, 89: 10.99, 90: 11.92, 91: 13.06, 92: 14.49, 93: 16.34,
-    94: 18.79, 95: 20.00
-  };
-
   useEffect(() => {
     // Initialiser avec un FERR par défaut
     setFerrAccounts([
       { id: '1', name: 'FERR Principal', currentValue: 300000, isSpouseFERR: false, conversionYear: 2024 }
     ]);
   }, []);
+
+  useEffect(() => {
+    setCalculations([]);
+    setOptimization(null);
+  }, [ferrAccounts, userAge, spouseAge, hasSpouse, annualIncome, spouseIncome]);
 
   const addFERRAccount = () => {
     const newAccount: FERRAccount = {
@@ -122,31 +123,33 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
     setFerrAccounts(ferrAccounts.filter(account => account.id !== id));
   };
 
-  const getMinimumPercentage = (age: number): number => {
-    if (age < 71) {
-      // Formule pour avant 71 ans: 1 / (90 - âge)
-      return (1 / (90 - age)) * 100;
-    }
-    return ferrMinimumPercentages[Math.min(age, 95)] || 20.00;
-  };
+  const getMinimumPercentage = (age: number) => rrifRate(age) * 100;
 
   const calculateFERRWithdrawals = () => {
     const newCalculations: FERRCalculation[] = [];
+    const year = new Date().getFullYear();
+    const own = ferrAccounts.map(a => a.currentValue);
+    const partner = [...own];
+    function pay(balances: number[], age: number, offset: number) {
+      return balances.reduce((total, value, i) => {
+        const opened = ferrAccounts[i].conversionYear;
+        if (opened && opened > year + offset) return total;
+        const amount = minimumRrif(value, age, opened === year + offset);
+        balances[i] = (value - amount) * 1.05;
+        return total + amount;
+      }, 0);
+    }
     
     // Calculer pour les 10 prochaines années
     for (let yearOffset = 0; yearOffset < 10; yearOffset++) {
       const currentAge = userAge + yearOffset;
-      const currentSpouseAge = spouseAge ? spouseAge + yearOffset : undefined;
+      const currentSpouseAge = hasSpouse && spouseAge ? spouseAge + yearOffset : undefined;
       
-      const minimumPercentage = getMinimumPercentage(currentAge);
-      const spouseAgePercentage = currentSpouseAge ? getMinimumPercentage(currentSpouseAge) : undefined;
+      const minimumPercentage = ferrAccounts.every(a=>a.conversionYear === year + yearOffset) ? 0 : getMinimumPercentage(currentAge);
+      const spouseAgePercentage = currentSpouseAge ? (minimumPercentage ? getMinimumPercentage(currentSpouseAge) : 0) : undefined;
       
-      const totalFERRValue = ferrAccounts.reduce((sum, account) => sum + account.currentValue, 0);
-      const projectedValue = totalFERRValue * Math.pow(1.05, yearOffset); // 5% croissance assumée
-      
-      const minimumWithdrawal = (projectedValue * minimumPercentage) / 100;
-      const spouseMinimumWithdrawal = spouseAgePercentage ? (projectedValue * spouseAgePercentage) / 100 : undefined;
-      
+      const minimumWithdrawal = pay(own, currentAge, yearOffset);
+      const spouseMinimumWithdrawal = currentSpouseAge ? pay(partner, currentSpouseAge, yearOffset) : undefined;
       const potentialSavings = spouseMinimumWithdrawal ? minimumWithdrawal - spouseMinimumWithdrawal : 0;
       const taxImpact = potentialSavings * 0.35; // Taux marginal estimé
       
@@ -269,23 +272,23 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingUp className="h-5 w-5" />
-            FERR Optimisé - Stratégies Gouvernementales
-            <Badge variant="secondary">AVANCÉ</Badge>
+            {copy("FERR Optimisé - Stratégies Gouvernementales")}
+            <Badge variant="secondary">{copy("AVANCÉ")}</Badge>
           </CardTitle>
           <CardDescription>
-            Module d'optimisation FERR avec expertise gouvernementale complète
+            {copy("Module d'optimisation FERR avec expertise gouvernementale complète")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Alert>
             <Info className="h-4 w-4" />
             <AlertDescription>
-              Ce module avancé nécessite un plan Professionnel ou Expert pour accéder aux calculs FERR optimisés, stratégies d'âge conjoint et coordination des prestations gouvernementales.
+              {copy("Ce module avancé nécessite un plan Professionnel ou Expert pour accéder aux calculs FERR optimisés, stratégies d'âge conjoint et coordination des prestations gouvernementales.")}
             </AlertDescription>
           </Alert>
           <div className="mt-4">
             <Button onClick={onUpgrade} className="w-full">
-              Mettre à niveau pour l'optimisation FERR complète
+              {copy("Mettre à niveau pour l'optimisation FERR complète")}
             </Button>
           </div>
         </CardContent>
@@ -299,35 +302,35 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingUp className="h-5 w-5" />
-            Calculateur FERR et retraits minimums
-            <Badge variant="secondary">GOUVERNEMENT DU CANADA</Badge>
+            {copy("Calculateur FERR et retraits minimums")}
+            <Badge variant="secondary">{copy("GOUVERNEMENT DU CANADA")}</Badge>
           </CardTitle>
           <CardDescription>
-            Estimez vos retraits FERR minimums et repérez les points qui peuvent influencer votre impôt, la SV et le SRG.
+            {copy("Estimez vos retraits FERR minimums et repérez les points qui peuvent influencer votre impôt, la SV et le SRG.")}
           </CardDescription>
         </CardHeader>
       </Card>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="calculator">Mes chiffres</TabsTrigger>
-          <TabsTrigger value="optimization">Option suggérée</TabsTrigger>
-          <TabsTrigger value="spouse-strategy">Avec mon conjoint</TabsTrigger>
-          <TabsTrigger value="benefits-impact">Effet sur la SV et le SRG</TabsTrigger>
+          <TabsTrigger value="calculator">{copy("Mes chiffres")}</TabsTrigger>
+          <TabsTrigger value="optimization">{copy("Option suggérée")}</TabsTrigger>
+          <TabsTrigger value="spouse-strategy">{copy("Avec mon conjoint")}</TabsTrigger>
+          <TabsTrigger value="benefits-impact">{copy("Effet sur la SV et le SRG")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="calculator" className="space-y-4">
           <Card>
               <CardHeader>
-                <CardTitle>Vos renseignements de base</CardTitle>
+                <CardTitle>{copy("Vos renseignements de base")}</CardTitle>
                 <CardDescription>
-                  Entrez vos renseignements pour voir vos retraits minimums et les principaux points d’attention à la retraite.
+                  {copy("Entrez vos renseignements pour voir vos retraits minimums et les principaux points d’attention à la retraite.")}
                 </CardDescription>
               </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <Label htmlFor="userAge">Votre âge</Label>
+                  <Label htmlFor="userAge">{copy("Votre âge au 1ᵉʳ janvier")}</Label>
                   <Input
                     id="userAge"
                     type="number"
@@ -338,7 +341,7 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                   />
                 </div>
                 <div>
-                  <Label htmlFor="annualIncome">Revenu annuel actuel</Label>
+                  <Label htmlFor="annualIncome">{copy("Revenu annuel actuel")}</Label>
                   <Input
                     id="annualIncome"
                     type="number"
@@ -353,14 +356,14 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                     checked={hasSpouse}
                     onChange={(e) => setHasSpouse(e.target.checked)}
                   />
-                  <Label htmlFor="hasSpouse">J'ai un conjoint</Label>
+                  <Label htmlFor="hasSpouse">{copy("J'ai un conjoint")}</Label>
                 </div>
               </div>
 
               {hasSpouse && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 border rounded-lg bg-blue-50">
                   <div>
-                    <Label htmlFor="spouseAge">Âge du conjoint</Label>
+                    <Label htmlFor="spouseAge">{copy("Âge du conjoint au 1ᵉʳ janvier, si choisi à l’ouverture")}</Label>
                     <Input
                       id="spouseAge"
                       type="number"
@@ -371,7 +374,7 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                     />
                   </div>
                   <div>
-                    <Label htmlFor="spouseIncome">Revenu annuel du conjoint</Label>
+                    <Label htmlFor="spouseIncome">{copy("Revenu annuel du conjoint")}</Label>
                     <Input
                       id="spouseIncome"
                       type="number"
@@ -386,23 +389,23 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
 
           <Card>
             <CardHeader>
-              <CardTitle>Vos Comptes FERR</CardTitle>
+              <CardTitle>{copy("Vos Comptes FERR")}</CardTitle>
               <CardDescription>
-                Ajoutez vos comptes pour obtenir une vue simple de vos retraits minimums.
+                {copy("Ajoutez vos comptes pour obtenir une vue simple de vos retraits minimums.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {ferrAccounts.map((account) => (
                 <div key={account.id} className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 border rounded-lg">
                   <div>
-                    <Label>Nom du FERR</Label>
+                    <Label>{copy("Nom du FERR")}</Label>
                     <Input
                       value={account.name}
                       onChange={(e) => updateFERRAccount(account.id, 'name', e.target.value)}
                     />
                   </div>
                   <div>
-                    <Label>Valeur actuelle</Label>
+                    <Label>{copy("Valeur au 1ᵉʳ janvier ou à l’ouverture")}</Label>
                     <Input
                       type="number"
                       value={account.currentValue}
@@ -410,7 +413,7 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                     />
                   </div>
                   <div>
-                    <Label>Année de conversion</Label>
+                    <Label>{copy("Année d’ouverture (vide si antérieure à cette année)")}</Label>
                     <Input
                       type="number"
                       value={account.conversionYear || ''}
@@ -425,7 +428,7 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                       size="sm"
                       onClick={() => removeFERRAccount(account.id)}
                     >
-                      Supprimer
+                      {copy("Supprimer")}
                     </Button>
                   </div>
                 </div>
@@ -433,11 +436,15 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
               
               <div className="flex gap-2">
                 <Button onClick={addFERRAccount} variant="outline">
-                  Ajouter un FERR
+                  {copy("Ajouter un FERR")}
                 </Button>
-                <Button onClick={calculateFERRWithdrawals} className="flex items-center gap-2">
+                <Button disabled={!Number.isInteger(userAge) || userAge < 18 || userAge > 120 ||
+                  (hasSpouse && (!spouseAge || !Number.isInteger(spouseAge) || spouseAge < 18 || spouseAge > 120)) ||
+                  ferrAccounts.some(a=>!Number.isFinite(a.currentValue) || a.currentValue < 0 || a.currentValue > 1e12 ||
+                  (a.conversionYear !== undefined && (!Number.isInteger(a.conversionYear) || a.conversionYear < 1993 || a.conversionYear > new Date().getFullYear())))}
+                  onClick={calculateFERRWithdrawals} className="flex items-center gap-2">
                   <Calculator className="h-4 w-4" />
-                  Voir le résultat
+                  {copy("Voir le résultat")}
                 </Button>
               </div>
             </CardContent>
@@ -446,9 +453,9 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
           {calculations.length > 0 && (
             <Card>
               <CardHeader>
-              <CardTitle>Projections des Retraits Minimums</CardTitle>
+              <CardTitle>{copy("Projections des Retraits Minimums")}</CardTitle>
               <CardDescription>
-                Ces montants suivent les pourcentages minimums applicables selon l'âge.
+                {copy("Ces montants suivent les pourcentages minimums applicables selon l'âge.")}
               </CardDescription>
               </CardHeader>
               <CardContent>
@@ -456,14 +463,14 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                   <table className="w-full border-collapse border border-gray-300">
                     <thead>
                       <tr className="bg-gray-50">
-                        <th className="border border-gray-300 p-2">Âge</th>
-                        <th className="border border-gray-300 p-2">% Minimum</th>
-                        <th className="border border-gray-300 p-2">Retrait Minimum</th>
+                        <th className="border border-gray-300 p-2">{copy("Âge")}</th>
+                        <th className="border border-gray-300 p-2">{copy("% Minimum")}</th>
+                        <th className="border border-gray-300 p-2">{copy("Retrait Minimum")}</th>
                         {hasSpouse && spouseAge && (
                           <>
-                            <th className="border border-gray-300 p-2">% Conjoint</th>
-                            <th className="border border-gray-300 p-2">Retrait avec Conjoint</th>
-                            <th className="border border-gray-300 p-2">Économies</th>
+                            <th className="border border-gray-300 p-2">{copy("% Conjoint")}</th>
+                            <th className="border border-gray-300 p-2">{copy("Retrait avec Conjoint")}</th>
+                            <th className="border border-gray-300 p-2">{copy("Économies")}</th>
                           </>
                         )}
                       </tr>
@@ -471,7 +478,7 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                     <tbody>
                       {calculations.slice(0, 5).map((calc) => (
                         <tr key={calc.age}>
-                          <td className="border border-gray-300 p-2 text-center">{calc.age}</td>
+                          <td className="border border-gray-300 p-2 text-center">{copy(calc.age)}</td>
                           <td className="border border-gray-300 p-2 text-center">{calc.minimumPercentage.toFixed(2)}%</td>
                           <td className="border border-gray-300 p-2 text-right">
                             {calc.minimumWithdrawal.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
@@ -506,34 +513,34 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <DollarSign className="h-5 w-5" />
-                    Comparaison de vos retraits FERR
+                    {copy("Comparaison de vos retraits FERR")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="p-4 border rounded-lg">
-                      <h3 className="font-semibold text-lg mb-3">Ce qui se passe sans ajustement</h3>
+                      <h3 className="font-semibold text-lg mb-3">{copy("Ce qui se passe sans ajustement")}</h3>
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <span>Retrait minimum:</span>
+                          <span>{copy("Retrait minimum:")}</span>
                           <span className="font-semibold">
                             {optimization.currentStrategy.totalMinimumWithdrawal.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Impôt estimé:</span>
+                          <span>{copy("Impôt estimé:")}</span>
                           <span className="text-red-600">
                             -{optimization.currentStrategy.estimatedTax.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Revenu net:</span>
+                          <span>{copy("Revenu net:")}</span>
                           <span className="font-semibold">
                             {optimization.currentStrategy.netIncome.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Impact SV:</span>
+                          <span>{copy("Impact SV:")}</span>
                           <span className="text-red-600">
                             -{optimization.currentStrategy.svImpact.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                           </span>
@@ -542,34 +549,34 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                     </div>
 
                     <div className="p-4 border rounded-lg bg-green-50">
-                      <h3 className="font-semibold text-lg mb-3 text-green-800">Option suggérée</h3>
+                      <h3 className="font-semibold text-lg mb-3 text-green-800">{copy("Option suggérée")}</h3>
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <span>Retrait minimum:</span>
+                          <span>{copy("Retrait minimum:")}</span>
                           <span className="font-semibold">
                             {optimization.optimizedStrategy.totalMinimumWithdrawal.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Impôt estimé:</span>
+                          <span>{copy("Impôt estimé:")}</span>
                           <span className="text-red-600">
                             -{optimization.optimizedStrategy.estimatedTax.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Revenu net:</span>
+                          <span>{copy("Revenu net:")}</span>
                           <span className="font-semibold">
                             {optimization.optimizedStrategy.netIncome.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Impact SV:</span>
+                          <span>{copy("Impact SV:")}</span>
                           <span className="text-red-600">
                             -{optimization.optimizedStrategy.svImpact.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Fractionnement pension:</span>
+                          <span>{copy("Fractionnement pension:")}</span>
                           <span className="text-green-600">
                             +{optimization.optimizedStrategy.pensionSplittingSavings.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                           </span>
@@ -579,12 +586,12 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                   </div>
 
                   <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                    <h3 className="font-semibold text-lg text-blue-800 mb-2">Économies Annuelles Totales</h3>
+                    <h3 className="font-semibold text-lg text-blue-800 mb-2">{copy("Économies Annuelles Totales")}</h3>
                     <p className="text-3xl font-bold text-blue-600">
                       {optimization.annualSavings.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                     </p>
                     <p className="text-sm text-gray-600 mt-1">
-                      Économies combinées d'impôt, prestations et fractionnement
+                      {copy("Économies combinées d'impôt, prestations et fractionnement")}
                     </p>
                   </div>
                 </CardContent>
@@ -592,14 +599,14 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Points à retenir</CardTitle>
+                  <CardTitle>{copy("Points à retenir")}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
                     {optimization.recommendations.map((recommendation, index) => (
                       <Alert key={index}>
                         <CheckCircle className="h-4 w-4" />
-                        <AlertDescription>{recommendation}</AlertDescription>
+                        <AlertDescription>{copy(recommendation)}</AlertDescription>
                       </Alert>
                     ))}
                   </div>
@@ -614,10 +621,10 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Users className="h-5 w-5" />
-                Option avec l'âge du conjoint
+                {copy("Option avec l'âge du conjoint")}
               </CardTitle>
               <CardDescription>
-                Cette option peut parfois réduire le retrait minimum obligatoire si votre conjoint est plus jeune.
+                {copy("Cette option peut parfois réduire le retrait minimum obligatoire si votre conjoint est plus jeune.")}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -625,31 +632,29 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                 <Alert>
                   <Info className="h-4 w-4" />
                   <AlertDescription>
-                    Activez l'option "J'ai un conjoint" dans l'onglet Calculateur pour accéder à cette stratégie.
+                    {copy("Activez l'option \"J'ai un conjoint\" dans l'onglet Calculateur pour accéder à cette stratégie.")}
                   </AlertDescription>
                 </Alert>
               ) : (
                 <div className="space-y-4">
                   <div className="p-4 border rounded-lg">
-                    <h3 className="font-semibold mb-2">Comment ça fonctionne</h3>
+                    <h3 className="font-semibold mb-2">{copy("Comment ça fonctionne")}</h3>
                     <p className="text-gray-700 mb-4">
-                      Vous pouvez baser le calcul de vos retraits FERR minimums sur l'âge de votre conjoint 
-                      plutôt que sur le vôtre. Si votre conjoint est plus jeune, cela réduit le pourcentage 
-                      de retrait minimum et vous permet de reporter l'impôt plus longtemps.
+                      {copy("Vous pouvez baser le calcul de vos retraits FERR minimums sur l'âge de votre conjoint plutôt que sur le vôtre. Si votre conjoint est plus jeune, cela réduit le pourcentage de retrait minimum et vous permet de reporter l'impôt plus longtemps.")}
                     </p>
                     
                     {spouseAge && userAge && (
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="p-3 border rounded-lg">
-                          <h4 className="font-semibold">Votre âge: {userAge} ans</h4>
+                          <h4 className="font-semibold">{copy("Votre âge:")} {copy(userAge)} {copy("ans")}</h4>
                           <p className="text-sm text-gray-600">
-                            Pourcentage minimum: {getMinimumPercentage(userAge).toFixed(2)}%
+                            {copy("Pourcentage minimum:")} {getMinimumPercentage(Math.max(0, Math.floor(userAge))).toFixed(2)}%
                           </p>
                         </div>
                         <div className="p-3 border rounded-lg bg-green-50">
-                          <h4 className="font-semibold">Âge conjoint: {spouseAge} ans</h4>
+                          <h4 className="font-semibold">{copy("Âge conjoint:")} {copy(spouseAge)} {copy("ans")}</h4>
                           <p className="text-sm text-gray-600">
-                            Pourcentage minimum: {getMinimumPercentage(spouseAge).toFixed(2)}%
+                            {copy("Pourcentage minimum:")} {getMinimumPercentage(Math.max(0, Math.floor(spouseAge))).toFixed(2)}%
                           </p>
                         </div>
                       </div>
@@ -658,8 +663,7 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                     <Alert>
                       <Info className="h-4 w-4" />
                       <AlertDescription>
-                        <strong>Important:</strong> Cette décision est permanente une fois prise. 
-                        Consultez un professionnel avant de faire ce choix.
+                        <strong>{copy("Important:")}</strong> {copy("Cette décision est permanente une fois prise. Consultez un professionnel avant de faire ce choix.")}
                       </AlertDescription>
                     </Alert>
                   </div>
@@ -670,31 +674,32 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
         </TabsContent>
 
         <TabsContent value="benefits-impact" className="space-y-4">
+          <p className="text-base">{copy("Exemple historique simplifié. Pour une estimation datée, utilisez le calculateur de la SV et du SRG.")}</p>
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <AlertTriangle className="h-5 w-5" />
-                Impact sur les Prestations Gouvernementales
+                {copy("Impact sur les Prestations Gouvernementales")}
               </CardTitle>
               <CardDescription>
-                Vérifiez si vos retraits risquent d'augmenter la récupération de la SV ou de réduire le SRG.
+                {copy("Vérifiez si vos retraits risquent d'augmenter la récupération de la SV ou de réduire le SRG.")}
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 border rounded-lg">
-                    <h3 className="font-semibold mb-2">Sécurité de la vieillesse (SV)</h3>
+                    <h3 className="font-semibold mb-2">{copy("Sécurité de la vieillesse (SV)")}</h3>
                     <p className="text-sm text-gray-600 mb-2">
-                      Récupération si revenu net &gt; 86 912$ (2025)
+                      {copy("Récupération si revenu net &gt; 86 912$ (2025)")}
                     </p>
                     <div className="space-y-1">
                       <div className="flex justify-between">
-                        <span>Revenu total estimé:</span>
+                        <span>{copy("Revenu total estimé:")}</span>
                         <span>{(annualIncome + (calculations[0]?.minimumWithdrawal || 0)).toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Récupération SV:</span>
+                        <span>{copy("Récupération SV:")}</span>
                         <span className="text-red-600">
                           -{Math.max(0, (annualIncome + (calculations[0]?.minimumWithdrawal || 0) - 86912) * 0.15).toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                         </span>
@@ -703,17 +708,17 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                   </div>
                   
                   <div className="p-4 border rounded-lg">
-                    <h3 className="font-semibold mb-2">Supplément de revenu garanti (SRG)</h3>
+                    <h3 className="font-semibold mb-2">{copy("Supplément de revenu garanti (SRG)")}</h3>
                     <p className="text-sm text-gray-600 mb-2">
-                      Réduction si revenu > 22 056$ (2025)
+                      {copy("Ancienne hypothèse de simulation au-delà de 22 056 $ (à vérifier)")}
                     </p>
                     <div className="space-y-1">
                       <div className="flex justify-between">
-                        <span>Revenu admissible:</span>
+                        <span>{copy("Revenu admissible:")}</span>
                         <span>{(annualIncome + (calculations[0]?.minimumWithdrawal || 0)).toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Réduction SRG:</span>
+                        <span>{copy("Réduction SRG:")}</span>
                         <span className="text-red-600">
                           -{Math.min(11000, Math.max(0, (annualIncome + (calculations[0]?.minimumWithdrawal || 0) - 22056) * 0.5)).toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' })}
                         </span>
@@ -725,25 +730,25 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
                 <Alert>
                   <AlertTriangle className="h-4 w-4" />
                   <AlertDescription>
-                    <strong>À retenir :</strong> Si vous êtes proche des seuils, répartir les retraits sur plusieurs années ou utiliser l'âge du conjoint peut parfois réduire la pression fiscale.
+                    <strong>{copy("À retenir :")}</strong> {copy("Si vous êtes proche des seuils, répartir les retraits sur plusieurs années ou utiliser l'âge du conjoint peut parfois réduire la pression fiscale.")}
                   </AlertDescription>
                 </Alert>
 
                 {hasAdvancedFeatures && (
                   <Card>
                     <CardHeader>
-                      <CardTitle>Projection sur 10 ans</CardTitle>
+                      <CardTitle>{copy("Projection sur 10 ans")}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="overflow-x-auto">
                         <table className="w-full border-collapse border border-gray-300">
                           <thead>
                             <tr className="bg-gray-50">
-                              <th className="border border-gray-300 p-2">Année</th>
-                              <th className="border border-gray-300 p-2">Retrait FERR</th>
-                              <th className="border border-gray-300 p-2">Revenu Total</th>
-                              <th className="border border-gray-300 p-2">Récupération SV</th>
-                              <th className="border border-gray-300 p-2">Impact SRG</th>
+                              <th className="border border-gray-300 p-2">{copy("Année")}</th>
+                              <th className="border border-gray-300 p-2">{copy("Retrait FERR")}</th>
+                              <th className="border border-gray-300 p-2">{copy("Revenu Total")}</th>
+                              <th className="border border-gray-300 p-2">{copy("Récupération SV")}</th>
+                              <th className="border border-gray-300 p-2">{copy("Impact SRG")}</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -782,7 +787,7 @@ export const FERROptimizationModule: React.FC<FERRModuleProps> = ({ userPlan, on
         </TabsContent>
       </Tabs>
       <p className="text-sm leading-6" style={{ color: '#64748b' }}>
-        Ces outils sont fournis à titre éducatif uniquement et ne constituent pas des conseils financiers, fiscaux ou juridiques. Les projections sont basées sur des hypothèses et ne garantissent pas les résultats futurs. Consultez un planificateur financier agréé pour des conseils adaptés à votre situation.
+        {copy("Ces outils sont fournis à titre éducatif uniquement et ne constituent pas des conseils financiers, fiscaux ou juridiques. Les projections sont basées sur des hypothèses et ne garantissent pas les résultats futurs. Consultez un planificateur financier agréé pour des conseils adaptés à votre situation.")}
       </p>
     </div>
   );

@@ -1,3 +1,4 @@
+import { completedMonths, milestone, pensionFactor } from './PensionTiming';
 import { 
   CombinedPensionData, 
   CombinedCalculationResult, 
@@ -15,19 +16,26 @@ export class CombinedPensionService {
    * Calcule le revenu de retraite combiné CPP + RRQ + Épargne personnelle
    */
   static calculateCombinedPension(data: CombinedPensionData): CombinedCalculationResult {
-    // Calcul CPP
+    if (data.publicPlan !== undefined && data.publicPlan !== 'rrq' && data.publicPlan !== 'cpp') {
+      throw new RangeError('Unknown public plan');
+    }
     const cppResult = CPPService.calculateCPPPension(data.cpp);
     
-    // Calcul RRQ (à adapter selon votre logique existante)
+    // RRQ et RPC sont deux estimations alternatives pour une même personne.
     const rrqResult = this.calculateRRQPension(data.rrq);
     
     // Calcul épargne personnelle
     const savingsResult = this.calculatePersonalSavings(data.personalSavings, data.retirementAge, data.lifeExpectancy);
     
-    // Calculs combinés
-    const totalMonthlyIncome = cppResult.pensionMensuelle + rrqResult.pensionMensuelle + savingsResult.revenuMensuel;
-    const totalAnnualIncome = totalMonthlyIncome * 12;
-    
+    const cpp = cppResult.montantMensuel;
+    const rrq = rrqResult.pensionMensuelle;
+    const selectionRequired = cpp > 0 && rrq > 0 && !data.publicPlan;
+    const selectedPlan = data.publicPlan ?? (selectionRequired ? null : cpp > 0 ? 'cpp' : 'rrq');
+    const pension = selectedPlan === 'cpp' ? cpp : selectedPlan === 'rrq' ? rrq : 0;
+    const totalMonthlyIncome = Math.round((pension + savingsResult.revenuMensuel)*100)/100;
+    const totalAnnualIncome = Math.round(totalMonthlyIncome*1200)/100;
+    if (!Number.isSafeInteger(Math.round(totalAnnualIncome*100))) throw new RangeError('Invalid total');
+
     // Taux de remplacement (basé sur un revenu moyen de 60,000$)
     const revenuMoyenAvantRetraite = 60000;
     const replacementRate = (totalAnnualIncome / revenuMoyenAvantRetraite) * 100;
@@ -36,9 +44,12 @@ export class CombinedPensionService {
     const sustainabilityScore = this.calculateSustainabilityScore(data, totalMonthlyIncome);
     
     // Recommandations
-    const recommendations = this.generateRecommendations(data, totalMonthlyIncome, replacementRate);
+    const recommendations = selectionRequired
+      ? ['Choisissez le RRQ ou le RPC. Seule l’épargne est incluse en attendant.']
+      : this.generateRecommendations(data, totalMonthlyIncome, replacementRate);
     
     return {
+      selectionRequired, selectedPlan, retirementAge: data.retirementAge,
       cpp: cppResult,
       rrq: rrqResult,
       personalSavings: savingsResult,
@@ -53,41 +64,44 @@ export class CombinedPensionService {
   /**
    * Calcule la pension RRQ (logique simplifiée - à adapter)
    */
-  private static calculateRRQPension(rrqData: any): any {
-    // Logique RRQ existante - à adapter selon votre implémentation
-    const pensionBase = rrqData.pensionBase || 0;
-    const facteurAjustement = this.calculateRRQAdjustmentFactor(rrqData.dateNaissance, rrqData.dateRetraite);
-    const pensionAjustee = pensionBase * facteurAjustement;
-    
-    return {
-      pensionMensuelle: pensionAjustee / 12,
-      pensionAnnuelle: pensionAjustee,
-      facteurAjustement,
-      pensionAjustee
-    };
+  private static calculateRRQPension(rrq: CombinedPensionData['rrq']) {
+    if (!Number.isFinite(rrq.pensionBase) || rrq.pensionBase < 0) throw new RangeError('Invalid RRQ base');
+    const facteurAjustement = pensionFactor('rrq', completedMonths(rrq.dateNaissance,rrq.dateRetraite),
+      rrq.earlyMonthlyReduction);
+    const pensionMensuelle = Math.round(rrq.pensionBase / 12 * facteurAjustement * 100)/100;
+    const pensionAnnuelle = Math.round(pensionMensuelle*1200)/100;
+    return { pensionMensuelle, pensionAnnuelle, facteurAjustement, pensionAjustee:pensionAnnuelle };
   }
-  
-  /**
-   * Calcule le facteur d'ajustement RRQ selon l'âge de retraite
-   */
-  private static calculateRRQAdjustmentFactor(dateNaissance: Date, dateRetraite: Date): number {
-    const ageRetraite = this.calculateAge(dateNaissance, dateRetraite);
-    
-    if (ageRetraite >= 65) {
-      return 1.0; // Pension complète à 65 ans
-    } else if (ageRetraite >= 60) {
-      return 0.6 + (ageRetraite - 60) * 0.08; // Réduction de 0.6% par mois avant 65 ans
-    } else {
-      return 0.6; // Minimum à 60 ans
-    }
+
+  static calculateHousehold(people: {personId:string; data:CombinedPensionData}[]) {
+    const seen = new Set<string>();
+    const results = people.map(({personId,data})=>{
+      const id = personId.trim();
+      if (!id || seen.has(id)) throw new RangeError('Duplicate or missing member');
+      seen.add(id);
+      const result = this.calculateCombinedPension(data);
+      if (result.selectionRequired) throw new RangeError('Select one public pension per person');
+      return result;
+    });
+    const cents = results.reduce((n,r)=>n+Math.round(r.totalMonthlyIncome*100),0);
+    if (!Number.isSafeInteger(cents*12)) throw new RangeError('Invalid household total');
+    return { results, totalMonthlyIncome:cents/100, totalAnnualIncome:cents*12/100 };
   }
-  
-  /**
-   * Calcule l'épargne personnelle et le revenu généré
-   */
+
+  static scenarioAtAge(data: CombinedPensionData, age: number) {
+    return { ...data, retirementAge:age,
+      cpp:{...data.cpp, personal:{...data.cpp.personal,dateRetraite:milestone(data.cpp.personal.dateNaissance,age)}},
+      rrq:{...data.rrq,dateRetraite:milestone(data.rrq.dateNaissance,age)} };
+  }
+
   private static calculatePersonalSavings(savingsData: any, ageRetraite: number, esperanceVie: number): any {
+    if (![savingsData.montantInitial, savingsData.contributionMensuelle, savingsData.tauxRendement,
+      ageRetraite, esperanceVie].every(Number.isFinite) || ageRetraite < 0 || ageRetraite > 130 ||
+      savingsData.montantInitial < 0 || savingsData.contributionMensuelle < 0 || savingsData.tauxRendement < -1) {
+      throw new RangeError('Invalid savings input');
+    }
     const anneesEpargne = 65 - ageRetraite; // Supposons retraite à 65 ans
-    const anneesRetrait = esperanceVie - 65;
+
     
     // Calcul du montant accumulé
     let montantAccumule = savingsData.montantInitial;
@@ -99,10 +113,10 @@ export class CombinedPensionService {
     // Calcul du revenu mensuel (retrait de 4% par année)
     const tauxRetrait = 0.04;
     const revenuAnnuel = montantAccumule * tauxRetrait;
-    const revenuMensuel = revenuAnnuel / 12;
+    const revenuMensuel = Math.round(revenuAnnuel / 12 * 100)/100;
     
     // Durée de soutien (montant / revenu annuel)
-    const dureeSoutien = montantAccumule / revenuAnnuel;
+    const dureeSoutien = revenuAnnuel > 0 ? montantAccumule / revenuAnnuel : 0;
     
     return {
       montantRetraite: montantAccumule,
@@ -166,6 +180,7 @@ export class CombinedPensionService {
    * Génère des scénarios de retraite personnalisés
    */
   static generateRetirementScenarios(data: CombinedPensionData): RetirementScenario[] {
+    if (this.calculateCombinedPension(data).selectionRequired) throw new RangeError('Select a pension first');
     const scenarios: RetirementScenario[] = [];
     
     // Scénario conservateur
@@ -180,8 +195,7 @@ export class CombinedPensionService {
         contributionSupplementaire: 0
       },
       resultats: this.calculateCombinedPension({
-        ...data,
-        retirementAge: 65,
+        ...this.scenarioAtAge(data, 65),
         inflationRate: 0.02,
         investmentReturn: 0.04
       }),
@@ -201,8 +215,7 @@ export class CombinedPensionService {
         contributionSupplementaire: 200
       },
       resultats: this.calculateCombinedPension({
-        ...data,
-        retirementAge: 63,
+        ...this.scenarioAtAge(data, 63),
         inflationRate: 0.025,
         investmentReturn: 0.06,
         personalSavings: {
@@ -226,8 +239,7 @@ export class CombinedPensionService {
         contributionSupplementaire: 500
       },
       resultats: this.calculateCombinedPension({
-        ...data,
-        retirementAge: 60,
+        ...this.scenarioAtAge(data, 60),
         inflationRate: 0.03,
         investmentReturn: 0.08,
         personalSavings: {
@@ -246,6 +258,8 @@ export class CombinedPensionService {
    * Exécute une simulation Monte Carlo pour évaluer les risques
    */
   static runMonteCarloSimulation(data: CombinedPensionData, iterations: number = 1000): MonteCarloSimulation {
+    if (!Number.isSafeInteger(iterations) || iterations <= 0) throw new RangeError('Invalid sample size');
+    if (this.calculateCombinedPension(data).selectionRequired) throw new RangeError('Select a pension first');
     const scenarios: RetirementScenario[] = [];
     
     for (let i = 0; i < iterations; i++) {
@@ -255,8 +269,7 @@ export class CombinedPensionService {
       const randomAge = 60 + Math.random() * 10; // 60 à 70 ans
       
       const scenarioData = {
-        ...data,
-        retirementAge: randomAge,
+        ...this.scenarioAtAge(data, randomAge),
         inflationRate: randomInflation,
         investmentReturn: randomReturn
       };
@@ -302,11 +315,12 @@ export class CombinedPensionService {
    * Calcule l'optimisation fiscale pour la retraite
    */
   static calculateTaxOptimization(combinedResult: CombinedCalculationResult): TaxOptimizationData {
+    if (combinedResult.selectionRequired) throw new RangeError('Select a pension first');
     const revenuImposable = combinedResult.totalAnnualIncome;
     let creditsFiscaux = 0;
     
     // Crédit d'impôt pour personnes âgées (65+)
-    if (combinedResult.cpp.ageRetraite >= 65) {
+    if (combinedResult.retirementAge >= 65) {
       creditsFiscaux += 2000;
     }
     
@@ -425,7 +439,7 @@ export class CombinedPensionService {
     }
     
     // Stratégie fractionnement de revenu
-    if (combinedResult.cpp.ageRetraite >= 65) {
+    if (combinedResult.retirementAge >= 65) {
       strategies.push({
         nom: 'Fractionnement de revenu',
         description: 'Partager jusqu\'à 50% de la pension avec le conjoint',

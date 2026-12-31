@@ -22,7 +22,7 @@ export class DataMigrationService {
   /**
    * Migre les données vers la nouvelle structure
    */
-  static migrateUserData(userData: any): MigrationResult {
+  static migrateUserData(userData: any, recordVersion = true): MigrationResult {
     const result: MigrationResult = {
       success: true,
       migratedFields: [],
@@ -83,7 +83,7 @@ export class DataMigrationService {
       }
 
       // Marquer la migration comme terminée
-      localStorage.setItem(this.MIGRATION_KEY, this.VERSION);
+      if (recordVersion) localStorage.setItem(this.MIGRATION_KEY, this.VERSION);
 
     } catch (error) {
       result.success = false;

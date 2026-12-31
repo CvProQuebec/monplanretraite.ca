@@ -1,3 +1,6 @@
+import './sauvegarder-charger.css';
+import { encryptToEnvelope, decryptFromEnvelope, isExportEnvelope } from '@/lib/fileCrypto';
+import { parseRetirementFile } from '@/lib/retirementFile';
 // src/pages/SauvegarderCharger.tsx
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,7 +15,6 @@ import {
   FileText, Lock, Unlock, Eye, EyeOff, Trash2, RefreshCw, 
   HardDrive, Smartphone, Laptop, Server, Key, Settings
 } from 'lucide-react';
-import { useAuth } from '@/hooks/useAuth';
 import { useLanguage } from '@/features/retirement/hooks/useLanguage';
 
 interface BackupData {
@@ -21,6 +23,7 @@ interface BackupData {
   date: Date;
   size: number;
   type: 'local' | 'encrypted';
+  format?: 'json' | 'mpru';
   description: string;
 }
 
@@ -33,12 +36,11 @@ interface SecuritySettings {
 }
 
 export default function SauvegarderCharger() {
-  const { user } = useAuth();
   const { language } = useLanguage();
 
   const [backupProgress, setBackupProgress] = useState(0);
   const [isBackingUp, setIsBackingUp] = useState(false);
-  const [isRestoring, setIsRestoring] = useState(false);
+  const isRestoring = false;
   const [backupName, setBackupName] = useState('');
   const [backups, setBackups] = useState<BackupData[]>([]);
   const [securitySettings, setSecuritySettings] = useState<SecuritySettings>({
@@ -69,7 +71,7 @@ export default function SauvegarderCharger() {
 
   const loadExistingBackups = () => {
     try {
-      const savedBackups = localStorage.getItem('retirement-backups');
+      const savedBackups = sessionStorage.getItem('retirement-backups');
       if (savedBackups) {
         const parsedBackups = JSON.parse(savedBackups);
         setBackups(parsedBackups.map((backup: any) => ({
@@ -78,7 +80,7 @@ export default function SauvegarderCharger() {
         })));
       }
     } catch (error) {
-      console.error('Erreur lors du chargement des sauvegardes:', error);
+      console.error('Erreur lors du chargement des sauvegardes:');
     }
   };
 
@@ -89,7 +91,7 @@ export default function SauvegarderCharger() {
         setSecuritySettings(JSON.parse(savedSettings));
       }
     } catch (error) {
-      console.error('Erreur lors du chargement des paramètres de sécurité:', error);
+      console.error('Erreur lors du chargement des paramètres de sécurité:');
     }
   };
 
@@ -98,7 +100,7 @@ export default function SauvegarderCharger() {
       localStorage.setItem('security-settings', JSON.stringify(newSettings));
       setSecuritySettings(newSettings);
     } catch (error) {
-      console.error('Erreur lors de la sauvegarde des paramètres:', error);
+      console.error('Erreur lors de la sauvegarde des paramètres:');
     }
   };
 
@@ -118,25 +120,19 @@ export default function SauvegarderCharger() {
         await new Promise(resolve => setTimeout(resolve, 80));
       }
 
-      // Récupérer les données réelles de l'application depuis le stockage local
-      let payload: any = {};
-      try {
-        const raw = localStorage.getItem('retirement_data');
-        payload = raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        console.warn('Impossible de lire retirement_data, export par défaut.');
-      }
+      // Exporter uniquement le dossier de cet onglet.
+      const payload = parseRetirementFile(sessionStorage.getItem('retirement-session-data') ?? '');
 
       // Construire un fichier structuré et reconnaissable
       const fileObject = {
         schema: 'monplanretraite.v1',
         savedAt: new Date().toISOString(),
-        user: user?.email || 'local-user',
         language: currentLanguage ? 'fr' : 'en',
         data: payload
       };
 
-      const json = JSON.stringify(fileObject, null, 2);
+      const json = await encodeBackup(fileObject);
+      if (!json) return;
       const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
 
@@ -144,7 +140,7 @@ export default function SauvegarderCharger() {
       const a = document.createElement('a');
       a.href = url;
       const safeName = backupName.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase();
-      a.download = `monplanretraite-${safeName || 'sauvegarde'}-${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `monplanretraite-${safeName || 'sauvegarde'}-${new Date().toISOString().split('T')[0]}.${securitySettings.encryptionEnabled ? 'mpru' : 'json'}`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -156,6 +152,7 @@ export default function SauvegarderCharger() {
         name: backupName,
         date: new Date(),
         size: blob.size,
+        format: securitySettings.encryptionEnabled ? 'mpru' : 'json',
         type: securitySettings.encryptionEnabled ? 'encrypted' : 'local',
         description: currentLanguage 
           ? `Sauvegarde créée et téléchargée`
@@ -164,12 +161,12 @@ export default function SauvegarderCharger() {
 
       const newBackups = [backupData, ...backups];
       setBackups(newBackups);
-      localStorage.setItem('retirement-backups', JSON.stringify(newBackups));
+      sessionStorage.setItem('retirement-backups', JSON.stringify(newBackups));
 
       setBackupName('');
       alert(currentLanguage ? 'Votre fichier de sauvegarde a été téléchargé.' : 'Your backup file has been downloaded.');
     } catch (error) {
-      console.error('Erreur lors de la création de la sauvegarde:', error);
+      console.error('Erreur lors de la création de la sauvegarde:');
       alert(currentLanguage ? 'Erreur lors de la création de la sauvegarde' : 'Error creating backup');
     } finally {
       setIsBackingUp(false);
@@ -177,25 +174,19 @@ export default function SauvegarderCharger() {
     }
   };
 
-  const restoreBackup = async (backup: BackupData) => {
-    if (!confirm(currentLanguage 
-      ? `Êtes-vous sûr de vouloir restaurer la sauvegarde "${backup.name}" ?`
-      : `Are you sure you want to restore backup "${backup.name}"?`
-    )) {
+  const restoreBackup = () => document.getElementById('import-file')?.click();
+
+  const encodeBackup = async (data: object) => {
+    if (!securitySettings.encryptionEnabled) {
+      if (!confirm(currentLanguage ? 'Ce fichier JSON sera lisible sans mot de passe. Continuer ?' : 'Anyone can read this JSON file. Continue?')) return;
+      return JSON.stringify(data, null, 2);
+    }
+    if (!encryptionKey.trim()) {
+      alert(currentLanguage ? 'Entrez votre clé de chiffrement. Conservez-la pour rouvrir le fichier.' : 'Enter your encryption key. Keep it to reopen the file.');
+      document.getElementById('encryption-key')?.focus();
       return;
     }
-
-    setIsRestoring(true);
-    try {
-      // Simuler la restauration
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      alert(currentLanguage ? 'Restauration terminée avec succès !' : 'Restoration completed successfully!');
-    } catch (error) {
-      console.error('Erreur lors de la restauration:', error);
-      alert(currentLanguage ? 'Erreur lors de la restauration' : 'Error during restoration');
-    } finally {
-      setIsRestoring(false);
-    }
+    return JSON.stringify({ ...await encryptToEnvelope(data, encryptionKey), module: 'Retraite' });
   };
 
   const deleteBackup = (backupId: string) => {
@@ -208,7 +199,7 @@ export default function SauvegarderCharger() {
 
     const newBackups = backups.filter(b => b.id !== backupId);
     setBackups(newBackups);
-    localStorage.setItem('retirement-backups', JSON.stringify(newBackups));
+    sessionStorage.setItem('retirement-backups', JSON.stringify(newBackups));
   };
 
   const handleFileImport = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -219,10 +210,10 @@ export default function SauvegarderCharger() {
       setImportMessage(currentLanguage ? 'Aucun fichier sélectionné' : 'No file selected');
       return;
     }
-    const isJson = /\.json$/i.test(file.name);
-    if (!isJson) {
+    const supported = /\.(json|mpru)$/i.test(file.name);
+    if (!supported) {
       setImportFile(null);
-      setImportMessage(currentLanguage ? 'Format invalide. Sélectionnez un fichier .json' : 'Invalid format. Please choose a .json file');
+      setImportMessage(currentLanguage ? 'Format invalide. Sélectionnez un fichier .json ou .mpru' : 'Invalid format. Please choose a .json or .mpru file');
       return;
     }
     setImportFile(file);
@@ -265,17 +256,20 @@ export default function SauvegarderCharger() {
 
       // Lire le contenu du fichier (API moderne, simple pour l’utilisateur)
       const text = await importFile.text();
-      const parsed = JSON.parse(text);
-
-      // Détecter la structure
-      const payload = parsed?.data ?? parsed;
-
-      if (!payload || typeof payload !== 'object') {
-        throw new Error('Invalid content');
+      const decoded = JSON.parse(text);
+      const encrypted = isExportEnvelope(decoded);
+      if (/\.mpru$/i.test(importFile.name) && !encrypted) throw new Error('Invalid envelope');
+      if (encrypted && !encryptionKey.trim()) {
+        setImportSuccess(false);
+        setImportMessage(currentLanguage ? 'Entrez la clé de chiffrement du fichier.' : 'Enter the file encryption key.');
+        document.getElementById('encryption-key')?.focus();
+        return;
       }
-
-      // Sauvegarder dans le stockage local au format attendu par l'application
-      localStorage.setItem('retirement_data', JSON.stringify(payload));
+      const payload = parseRetirementFile(encrypted
+        ? JSON.stringify(await decryptFromEnvelope(decoded, encryptionKey)) : text);
+      if (sessionStorage.getItem('retirement-session-data') !== null &&
+          !confirm(currentLanguage ? 'Remplacer le dossier de cet onglet par le fichier choisi ?' : 'Replace the current tab data with the selected file?')) return;
+      sessionStorage.setItem('retirement-session-data', JSON.stringify(payload));
 
       // Déclencher un événement personnalisé pour notifier les autres composants
       window.dispatchEvent(new CustomEvent('retirementDataImported', { 
@@ -289,58 +283,41 @@ export default function SauvegarderCharger() {
           : 'Import completed. Your personal data has been loaded.'
       );
 
-      // Optionnel: signal visuel clair
-      setTimeout(() => {
-        setImportMessage(
-          currentLanguage
-            ? 'Vous pouvez maintenant retourner dans les sections (ex: Dépenses) – vos champs seront remplis.'
-            : 'You can now return to the sections (e.g., Expenses) – your fields will be filled.'
-        );
-      }, 1200);
-
       // Nettoyer la sélection de fichier
       setImportFile(null);
     } catch (error) {
-      console.error("Erreur d'import:", error);
       setImportSuccess(false);
-      setImportMessage(
-        currentLanguage
-          ? 'Erreur: fichier invalide. Choisissez un fichier .json créé par "Créer la sauvegarde".'
-          : 'Error: invalid file. Please choose a .json file created by "Create Backup".'
-      );
+      setImportMessage(error instanceof DOMException && error.name === 'QuotaExceededError'
+        ? (currentLanguage ? 'Espace insuffisant. Le dossier est inchangé.' : 'Insufficient space. Your data is unchanged.')
+        : (currentLanguage ? 'Impossible d’ouvrir le fichier. Vérifiez le fichier et sa clé de chiffrement.' : 'Cannot open the file. Check the file and its encryption key.'));
     }
   };
 
-  const exportData = () => {
+  const exportData = async () => {
     try {
       // Export direct (raccourci) du même contenu que la sauvegarde
-      let payload: any = {};
-      try {
-        const raw = localStorage.getItem('retirement_data');
-        payload = raw ? JSON.parse(raw) : {};
-      } catch {
-        // ignore
-      }
+      const payload = parseRetirementFile(sessionStorage.getItem('retirement-session-data') ?? '');
       const fileObject = {
         schema: 'monplanretraite.v1',
         savedAt: new Date().toISOString(),
-        user: user?.email || 'local-user',
         language: currentLanguage ? 'fr' : 'en',
         data: payload
       };
-      const blob = new Blob([JSON.stringify(fileObject, null, 2)], { type: 'application/json' });
+      const json = await encodeBackup(fileObject);
+      if (!json) return;
+      const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `monplanretraite-export-${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `monplanretraite-export-${new Date().toISOString().split('T')[0]}.${securitySettings.encryptionEnabled ? 'mpru' : 'json'}`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
 
-      alert(currentLanguage ? 'Votre fichier a été téléchargé.' : 'Your file has been downloaded.');
+      alert(currentLanguage ? 'Téléchargement demandé. Vérifiez le fichier dans vos téléchargements.' : 'Download requested. Check your downloads.');
     } catch (error) {
-      console.error('Erreur lors de l\'exportation:', error);
+      console.error('Erreur lors de l\'exportation:');
       alert(currentLanguage ? 'Erreur lors de l\'exportation' : 'Error during export');
     }
   };
@@ -364,7 +341,7 @@ export default function SauvegarderCharger() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 p-6">
+    <div className="mpr-backup-page min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 p-6">
       <div className="max-w-6xl mx-auto">
         {/* En-tête */}
         <div className="text-center mb-8">
@@ -430,7 +407,7 @@ export default function SauvegarderCharger() {
               {/* Barre de progression */}
               {isBackingUp && (
                 <div className="space-y-2">
-                  <div className="flex justify-between text-sm text-gray-600">
+                  <div className="flex justify-between text-base text-gray-600">
                     <span>{currentLanguage ? 'Progression' : 'Progress'}</span>
                     <span>{backupProgress}%</span>
                   </div>
@@ -452,21 +429,16 @@ export default function SauvegarderCharger() {
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-2">
                                 <h4 className="font-semibold">{backup.name}</h4>
-                                <span className={`px-2 py-1 text-xs rounded-full ${
-                                  backup.type === 'encrypted' 
-                                    ? 'bg-green-100 text-green-700' 
-                                    : 'bg-gray-100 text-gray-700'
-                                }`}>
-                                  {backup.type === 'encrypted' 
-                                    ? (currentLanguage ? 'Chiffré' : 'Encrypted')
-                                    : (currentLanguage ? 'Local' : 'Local')
-                                  }
+                                <span className="text-base">
+                                  {backup.format === 'mpru' ? (currentLanguage ? 'Fichier .mpru chiffré' : 'Encrypted .mpru file')
+                                    : backup.format === 'json' ? (currentLanguage ? 'Fichier JSON non chiffré' : 'Unencrypted JSON file')
+                                    : (currentLanguage ? 'Format non vérifié' : 'Unverified format')}
                                 </span>
                               </div>
-                              <p className="text-sm text-gray-600 mb-1">
+                              <p className="text-base text-gray-600 mb-1">
                                 {formatDate(backup.date)}
                               </p>
-                              <p className="text-sm text-gray-500">
+                              <p className="text-base text-gray-500">
                                 {formatFileSize(backup.size)}
                               </p>
                             </div>
@@ -474,7 +446,8 @@ export default function SauvegarderCharger() {
                               <Button
                                 variant="outline"
                                 size="sm"
-                                onClick={() => restoreBackup(backup)}
+                                aria-label={currentLanguage ? 'Choisir le fichier à restaurer' : 'Choose a file to restore'}
+                                onClick={restoreBackup}
                                 disabled={isRestoring}
                               >
                                 {isRestoring ? (
@@ -552,13 +525,13 @@ export default function SauvegarderCharger() {
                     <input
                       id="import-file"
                       type="file"
-                      accept=".json"
+                      accept=".json,.mpru"
                       onChange={handleFileImport}
                       className="hidden"
                     />
                   </div>
 
-                  <div className="mt-4 text-sm">
+                  <div role="status" className="mt-4 text-base">
                     {importMessage && (
                       <div className={`inline-block px-3 py-2 rounded-lg ${importSuccess === false ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-700'}`}>
                         {importMessage}
@@ -663,12 +636,13 @@ export default function SauvegarderCharger() {
                         <div className="flex items-center justify-between">
                           <div>
                             <h4 className="font-semibold text-green-800">{backup.name}</h4>
-                            <p className="text-sm text-green-600">
+                            <p className="text-base text-green-600">
                               {formatDate(backup.date)} • {formatFileSize(backup.size)}
                             </p>
                           </div>
                           <Button
-                            onClick={() => restoreBackup(backup)}
+                            aria-label={currentLanguage ? 'Choisir le fichier à restaurer' : 'Choose a file to restore'}
+                                onClick={restoreBackup}
                             disabled={isRestoring}
                             className="bg-green-600 hover:bg-green-700"
                           >
@@ -723,10 +697,10 @@ export default function SauvegarderCharger() {
                       <p className="font-medium">
                         {currentLanguage ? 'Chiffrement AES-256' : 'AES-256 Encryption'}
                       </p>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-base text-gray-600">
                         {currentLanguage 
-                          ? 'Vos données sont chiffrées avec un algorithme militaire'
-                          : 'Your data is encrypted with military-grade algorithm'
+                          ? 'Activez cette option et entrez une clé pour créer un fichier .mpru chiffré. Gardez cette clé pour le rouvrir.'
+                          : 'Enable this option and enter a key to create an encrypted .mpru file. Keep that key to reopen it.'
                         }
                       </p>
                     </div>
@@ -753,7 +727,7 @@ export default function SauvegarderCharger() {
                 </div>
 
                 {/* Clé de chiffrement */}
-                {securitySettings.encryptionEnabled && (
+                {(
                   <div className="space-y-3">
                     <Label htmlFor="encryption-key">
                       {currentLanguage ? 'Clé de chiffrement' : 'Encryption Key'}
@@ -778,7 +752,7 @@ export default function SauvegarderCharger() {
                         )}
                       </Button>
                     </div>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-base text-gray-600">
                       {currentLanguage 
                         ? 'Conservez cette clé en lieu sûr. Sans elle, vous ne pourrez pas récupérer vos données.'
                         : 'Keep this key safe. Without it, you won\'t be able to recover your data.'
@@ -788,81 +762,11 @@ export default function SauvegarderCharger() {
                 )}
               </div>
 
-              {/* Sauvegarde automatique */}
-              <div className="space-y-4">
-                <h3 className="text-lg font-semibold">
-                  {currentLanguage ? 'Sauvegarde automatique' : 'Automatic Backup'}
-                </h3>
-                
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <RefreshCw className="w-5 h-5 text-blue-600" />
-                    <div>
-                      <p className="font-medium">
-                        {currentLanguage ? 'Sauvegarde quotidienne' : 'Daily Backup'}
-                      </p>
-                      <p className="text-sm text-gray-600">
-                        {currentLanguage 
-                          ? 'Crée automatiquement une sauvegarde chaque jour'
-                          : 'Automatically create a backup every day'
-                        }
-                      </p>
-                    </div>
-                  </div>
-                  <Button
-                    variant={securitySettings.autoBackup ? "default" : "outline"}
-                    onClick={() => saveSecuritySettings({
-                      ...securitySettings,
-                      autoBackup: !securitySettings.autoBackup
-                    })}
-                  >
-                    {securitySettings.autoBackup ? (
-                      <>
-                        <CheckCircle className="w-4 h-4 mr-2" />
-                        {currentLanguage ? 'Activé' : 'Enabled'}
-                      </>
-                    ) : (
-                      <>
-                        <RefreshCw className="w-4 h-4 mr-2" />
-                        {currentLanguage ? 'Activer' : 'Enable'}
-                      </>
-                    )}
-                  </Button>
-                </div>
-              </div>
-
-
-
-              {/* Timeout de session */}
-              <div className="space-y-4">
-                <h3 className="text-lg font-semibold">
-                  {currentLanguage ? 'Sécurité de session' : 'Session Security'}
-                </h3>
-                
-                <div className="space-y-3">
-                  <Label htmlFor="session-timeout">
-                    {currentLanguage ? 'Délai d\'expiration de session (minutes)' : 'Session timeout (minutes)'}
-                  </Label>
-                  <Input
-                    id="session-timeout"
-                    type="number"
-                    min="5"
-                    max="120"
-                    value={securitySettings.sessionTimeout}
-                    onChange={(e) => saveSecuritySettings({
-                      ...securitySettings,
-                      sessionTimeout: Number(e.target.value)
-                    })}
-                    className="w-32"
-                  />
-                  <p className="text-sm text-gray-600">
-                    {currentLanguage 
-                      ? 'Après ce délai d\'inactivité, vous devrez vous reconnecter'
-                      : 'After this period of inactivity, you will need to reconnect'
-                    }
-                  </p>
-                </div>
-              </div>
+              <p className="text-base">
+                {currentLanguage
+                  ? 'Enregistrez votre fichier avant de fermer cet onglet ou de vous déconnecter. La liste des sauvegardes est temporaire. Cette page ne programme ni sauvegarde automatique ni déconnexion après une période d’inactivité.'
+                  : 'Save your file before closing this tab or signing out. The backup list is temporary. This page does not schedule automatic backups or sign you out after inactivity.'}
+              </p>
             </CardContent>
           </Card>
         </div>

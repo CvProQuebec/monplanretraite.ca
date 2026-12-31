@@ -421,13 +421,13 @@ export interface IncomeEntry {
   salaryStartDate?: string; // Date de début d'emploi
   salaryEndDate?: string; // Date de fin d'emploi
   salaryFirstPaymentDate?: string; // Date du premier versement
-  salaryFrequency?: 'weekly' | 'biweekly' | 'bimonthly' | 'monthly'; // Fréquence de paiement
+  salaryFrequency?: 'weekly' | 'biweekly' | 'every15days' | 'semimonthly' | 'bimonthly' | 'monthly'; // Fréquence de paiement
   salaryNetAmount?: number; // Montant net par période
   
   // Révision salariale
   salaryRevisionDate?: string; // Date effective de la révision salariale
   salaryRevisionAmount?: number; // Nouveau montant après révision
-  salaryRevisionFrequency?: 'weekly' | 'biweekly' | 'bimonthly' | 'monthly'; // Nouvelle fréquence (si différente)
+  salaryRevisionFrequency?: 'weekly' | 'biweekly' | 'every15days' | 'semimonthly' | 'bimonthly' | 'monthly'; // Nouvelle fréquence (si différente)
   salaryRevisionDescription?: string; // Description de la révision (promotion, nouveau rôle, etc.)
   
   // Spécifique à l'assurance emploi

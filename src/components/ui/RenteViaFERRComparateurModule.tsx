@@ -1,3 +1,4 @@
+import { minimumRrif } from '../../domain/retirement/Rrif';
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -24,55 +25,6 @@ const formatPercent = (value: number) => `${value.toFixed(1).replace('.', ',')} 
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
-const getFerrMinimumRate = (age: number) => {
-  if (age <= 54) return 1 / (90 - age);
-
-  const rates: Record<number, number> = {
-    55: 0.029,
-    56: 0.03,
-    57: 0.031,
-    58: 0.032,
-    59: 0.0333,
-    60: 0.0348,
-    61: 0.0357,
-    62: 0.037,
-    63: 0.0385,
-    64: 0.04,
-    65: 0.04,
-    66: 0.0417,
-    67: 0.0435,
-    68: 0.0455,
-    69: 0.0476,
-    70: 0.05,
-    71: 0.0528,
-    72: 0.054,
-    73: 0.0553,
-    74: 0.0567,
-    75: 0.0582,
-    76: 0.0598,
-    77: 0.0617,
-    78: 0.0636,
-    79: 0.0658,
-    80: 0.0682,
-    81: 0.0708,
-    82: 0.0738,
-    83: 0.0771,
-    84: 0.0808,
-    85: 0.0851,
-    86: 0.0899,
-    87: 0.0955,
-    88: 0.1021,
-    89: 0.1099,
-    90: 0.1192,
-    91: 0.1306,
-    92: 0.1449,
-    93: 0.1634,
-    94: 0.1879,
-  };
-
-  return rates[age] ?? 0.2;
-};
-
 const simulateFerr = (
   capital: number,
   currentAge: number,
@@ -80,7 +32,7 @@ const simulateFerr = (
   annualReturnPercent: number
 ): FerrProjection => {
   const annualReturn = annualReturnPercent / 100;
-  const annualWithdrawalNow = capital * getFerrMinimumRate(currentAge);
+  const annualWithdrawalNow = minimumRrif(capital, currentAge);
 
   let balance = capital;
   let totalWithdrawals = 0;
@@ -93,7 +45,7 @@ const simulateFerr = (
       break;
     }
 
-    const minWithdrawal = balance * getFerrMinimumRate(age);
+    const minWithdrawal = minimumRrif(balance, age);
     const withdrawal = Math.min(balance, minWithdrawal);
     totalWithdrawals += withdrawal;
     balance -= withdrawal;
@@ -311,7 +263,7 @@ export const RenteViaFERRComparateurModule: React.FC = () => {
                     className="text-[18px] font-semibold leading-7"
                     style={{ color: 'var(--mpr-text)' }}
                   >
-                    Âge actuel
+                    Âge au 1ᵉʳ janvier (FERR déjà ouvert)
                   </Label>
                   <Input
                     id="age-actuel"
@@ -319,7 +271,7 @@ export const RenteViaFERRComparateurModule: React.FC = () => {
                     min={55}
                     max={95}
                     value={currentAge}
-                    onChange={(event) => setCurrentAge(clamp(Number(event.target.value) || 55, 55, 95))}
+                    onChange={(event) => setCurrentAge(Math.floor(clamp(Number(event.target.value) || 55, 55, 95)))}
                     className="min-h-14 text-[18px] font-semibold"
                   />
                 </div>

@@ -1,10 +1,10 @@
+import { parseRetirementFile } from '@/lib/retirementFile';
 // src/features/retirement/hooks/useRetirementData.ts
 import { useState, useEffect, useMemo } from 'react';
 import { UserData, Calculations } from '../types';
 import { CalculationService } from '../services/CalculationService';
 import { InputSanitizer } from '@/utils/inputSanitizer';
 import { RetirementDataRepository } from '../services/RetirementDataRepository';
-import { DataMigrationService } from '@/services/DataMigrationService';
 
 // Utilisation de sessionStorage pour la persistance temporaire uniquement
 const SESSION_STORAGE_KEY = 'retirement-session-data';
@@ -246,10 +246,9 @@ const validateUserData = (data: any): UserData => {
       }
     } catch {}
 
-    console.log('✅ Données validées et fusionnées:', mergedData);
     return mergedData as UserData;
   } catch (error) {
-    console.error('Erreur de validation des données:', error);
+    console.error('Erreur de validation des données:');
     console.log('🔄 Utilisation des données par défaut');
     return defaultUserData;
   }
@@ -261,84 +260,16 @@ export const useRetirementData = () => {
   const [error, setError] = useState<string | null>(null);
   const [sessionId] = useState(() => `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
 
-  // Charger les données au montage - TOUJOURS commencer avec des données vides
+  // Charger les données au montage - session de cet onglet uniquement
   useEffect(() => {
     const loadData = () => {
       try {
         setIsLoading(true);
         setError(null);
         
-        // Chargement via le repository (persistance + migration centralisées)
-        try {
-          const validated = RetirementDataRepository.loadInitialData(defaultUserData);
-          setUserData(validated);
-          return;
-        } catch {}
-        
-        // Préférer des données importées plus complètes que la session si disponibles
-        const sessionRaw = sessionStorage.getItem(SESSION_STORAGE_KEY);
-        const localRaw = localStorage.getItem('retirement_data');
-
-        const safeParse = (raw: any) => {
-          try { return raw ? JSON.parse(raw) : null; } catch { return null; }
-        };
-
-        const hasMeaningfulData = (d: any) => {
-          if (!d || typeof d !== 'object') return false;
-          const p = d.personal || {};
-          const r = d.retirement || {};
-          const hasIncome =
-            (Array.isArray(p.unifiedIncome1) && p.unifiedIncome1.length > 0) ||
-            (Array.isArray(p.unifiedIncome2) && p.unifiedIncome2.length > 0);
-          const hasInvest =
-            (p.soldeREER1 || 0) > 0 || (p.soldeCELI1 || 0) > 0 || (p.soldeCRI1 || 0) > 0 ||
-            (p.soldeREER2 || 0) > 0 || (p.soldeCELI2 || 0) > 0 || (p.soldeCRI2 || 0) > 0;
-          const hasBenefits =
-            (r.rrqMontantActuel1 || 0) > 0 || (r.rrqMontantActuel2 || 0) > 0 ||
-            !!r.svBiannual1 || !!r.svBiannual2;
-          return hasIncome || hasInvest || hasBenefits;
-        };
-
-        const sessionParsed = safeParse(sessionRaw);
-        const localParsed = safeParse(localRaw);
-
-        let chosen: any = null;
-
-        if (hasMeaningfulData(localParsed) && !hasMeaningfulData(sessionParsed)) {
-          chosen = localParsed;
-          console.log('📥 Préférence donnée aux données importées (plus complètes) depuis localStorage');
-          // Synchroniser la session courante avec l'import pour éviter l'écrasement visuel
-          try { sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(localParsed)); } catch {}
-        } else if (hasMeaningfulData(sessionParsed)) {
-          chosen = sessionParsed;
-          console.log('📊 Données de session chargées');
-        } else if (localParsed) {
-          chosen = localParsed;
-          console.log('📥 Données importées chargées depuis localStorage');
-        } else {
-          chosen = defaultUserData;
-          console.log('🆕 Nouvelle session - données vides initialisées');
-        }
-
-        // Vérifier et effectuer la migration si nécessaire (sur l'objet retenu)
-        try {
-          if (chosen && DataMigrationService.needsMigration()) {
-            console.log('🔄 Migration des données en cours...');
-            const migrationResult = DataMigrationService.migrateUserData(chosen);
-            if (migrationResult.success) {
-              console.log('✅ Migration réussie:', migrationResult.migratedFields);
-              DataMigrationService.saveMigratedData(chosen);
-            } else {
-              console.warn('⚠️ Erreurs lors de la migration:', migrationResult.errors);
-            }
-          }
-        } catch {}
-
-        const validatedData = validateUserData(chosen);
-        console.log('✅ Données validées:', validatedData);
-        setUserData(validatedData);
+        setUserData(RetirementDataRepository.loadInitialData(defaultUserData));
       } catch (error) {
-        console.error('Erreur lors du chargement des données:', error);
+        console.error('Erreur lors du chargement des données:');
         setError('Impossible de charger les données de session');
         setUserData(defaultUserData);
       } finally {
@@ -349,7 +280,7 @@ export const useRetirementData = () => {
     loadData();
   }, []);
 
-  // Sauvegarder automatiquement dans sessionStorage (temporaire) et localStorage
+  // Sauvegarder automatiquement dans sessionStorage (temporaire)
   useEffect(() => {
     if (!isLoading && userData !== defaultUserData) {
       try {
@@ -357,7 +288,7 @@ export const useRetirementData = () => {
         RetirementDataRepository.save(userData);
         console.log('💾 Données sauvegardées (repository)');
       } catch (error) {
-        console.error('Erreur lors de la sauvegarde:', error);
+        console.error('Erreur lors de la sauvegarde:');
         setError('Impossible de sauvegarder les données');
       }
     }
@@ -368,15 +299,11 @@ export const useRetirementData = () => {
     const handleDataImported = (event: CustomEvent) => {
       try {
         const importedData = event.detail.data;
-        console.log('📥 Données importées reçues via événement:', importedData);
-        console.log('📊 unifiedIncome1 importé:', importedData.personal?.unifiedIncome1);
-        console.log('📊 unifiedIncome2 importé:', importedData.personal?.unifiedIncome2);
         const validatedData = validateUserData(importedData);
-        console.log('✅ Données validées après import:', validatedData);
         setUserData(validatedData);
         console.log('📥 Données importées reçues via événement et appliquées');
       } catch (error) {
-        console.error('Erreur lors du traitement des données importées:', error);
+        console.error('Erreur lors du traitement des données importées:');
       }
     };
 
@@ -397,7 +324,7 @@ export const useRetirementData = () => {
           RetirementDataRepository.saveBackupBeforeUnload(sessionId, userData);
         }
       } catch (error) {
-        console.error('Erreur lors de la sauvegarde locale:', error);
+        console.error('Erreur lors de la sauvegarde locale:');
       }
     };
 
@@ -422,7 +349,7 @@ export const useRetirementData = () => {
     try {
       return CalculationService.calculateAll(userData);
     } catch (error) {
-      console.error('Erreur lors des calculs:', error);
+      console.error('Erreur lors des calculs:');
       setError('Erreur dans les calculs financiers');
       return {
         netWorth: 0,
@@ -451,7 +378,7 @@ export const useRetirementData = () => {
         }
       }));
     } catch (error) {
-      console.error('Erreur lors de la mise à jour:', error);
+      console.error('Erreur lors de la mise à jour:');
       setError('Erreur lors de la mise à jour des données');
     }
   };
@@ -464,7 +391,7 @@ export const useRetirementData = () => {
       sessionStorage.removeItem(SESSION_STORAGE_KEY);
       console.log('🔄 Données réinitialisées');
     } catch (error) {
-      console.error('Erreur lors de la réinitialisation:', error);
+      console.error('Erreur lors de la réinitialisation:');
       setError('Erreur lors de la réinitialisation');
     }
   };
@@ -481,7 +408,7 @@ export const useRetirementData = () => {
       }
       return false;
     } catch (error) {
-      console.error('Erreur lors de la restauration:', error);
+      console.error('Erreur lors de la restauration:');
       setError('Impossible de restaurer les données de sauvegarde');
       return false;
     }
@@ -493,7 +420,7 @@ export const useRetirementData = () => {
       RetirementDataRepository.clearBackup();
       console.log('🗑️ Sauvegarde locale supprimée');
     } catch (error) {
-      console.error('Erreur lors de la suppression de la sauvegarde:', error);
+      console.error('Erreur lors de la suppression de la sauvegarde:');
     }
   };
 
@@ -510,7 +437,7 @@ export const useRetirementData = () => {
       URL.revokeObjectURL(url);
       console.log('📤 Données exportées');
     } catch (error) {
-      console.error('Erreur lors de l\'export:', error);
+      console.error('Erreur lors de l\'export:');
       setError('Impossible d\'exporter les données');
     }
   };
@@ -521,15 +448,7 @@ export const useRetirementData = () => {
     reader.onload = (e) => {
       try {
         const content = e.target?.result as string;
-        const importedData = JSON.parse(content);
-        
-        // Détecter la structure (comme dans SauvegarderCharger.tsx)
-        const payload = importedData?.data ?? importedData;
-        
-        if (!payload || typeof payload !== 'object') {
-          throw new Error('Invalid content');
-        }
-        
+        const payload = parseRetirementFile(content);
         const validatedData = validateUserData(payload);
         setUserData(validatedData);
         
@@ -538,7 +457,7 @@ export const useRetirementData = () => {
         setError(null);
         console.log('📥 Données importées avec succès');
       } catch (error) {
-        console.error('Erreur lors de l\'import:', error);
+        console.error('Erreur lors de l\'import:');
         setError('Format de fichier invalide');
       }
     };
@@ -620,7 +539,7 @@ export const useRetirementData = () => {
 
       return totalFields > 0 ? Math.round((completedFields / totalFields) * 100) : 0;
     } catch (error) {
-      console.error('Erreur lors du calcul de progression:', error);
+      console.error('Erreur lors du calcul de progression:');
       return 0;
     }
   };

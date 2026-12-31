@@ -26,7 +26,7 @@ import {
   RefreshCw
 } from 'lucide-react';
 import { UserData } from '../types';
-import IntelligentReportService, { IntelligentReport, CriticalAlert, PriorityAction } from '../services/IntelligentReportService';
+import { IntelligentReportService, IntelligentReport, CriticalAlert, PriorityAction } from '../services/intelligent_report_service';
 
 interface IntelligentReportSectionProps {
   userData: UserData;

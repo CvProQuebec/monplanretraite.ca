@@ -2,7 +2,7 @@
  * TroussePage — Trousse de protection familiale et successorale
  * Page dédiée à la vente de la trousse, avec 8 sections :
  * 1. Hero émotionnel
- * 2. Réalité choc (statistiques)
+ * 2. Guide de démarrage
  * 3. Solution (4 composantes)
  * 4. Options et prix
  * 5. Réassurance
@@ -11,7 +11,7 @@
  * 8. CTA final
  */
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, type Variants } from 'framer-motion';
 import {
   ShieldAlert,
@@ -25,7 +25,7 @@ import {
   ChevronDown,
   ArrowRight,
 } from 'lucide-react';
-import { useLanguage } from '@/features/retirement/hooks/useLanguage';
+
 
 /* ─── DPD Purchase Links (FR links kept temporarily during EN translation) ─── */
 const DPD_FORM_A =
@@ -64,7 +64,7 @@ const containerStyle: React.CSSProperties = {
 
 const sectionLabelStyle: React.CSSProperties = {
   color: '#d97706',
-  fontSize: '13px',
+  fontSize: '16px',
   fontWeight: 700,
   letterSpacing: '0.12em',
   textTransform: 'uppercase',
@@ -88,6 +88,7 @@ function BtnPrimary({
       rel="noopener noreferrer"
       style={{
         display: fullWidth ? 'flex' : 'inline-flex',
+        flexDirection: 'column', textAlign: 'center', maxWidth: '100%',
         width: fullWidth ? '100%' : undefined,
         alignItems: 'center',
         justifyContent: 'center',
@@ -96,7 +97,7 @@ function BtnPrimary({
         color: '#ffffff',
         fontWeight: 700,
         fontSize: '17px',
-        padding: '16px 24px',
+        padding: '16px clamp(12px, 5vw, 24px)',
         borderRadius: '8px',
         textDecoration: 'none',
         minHeight: '56px',
@@ -134,6 +135,7 @@ function BtnSecondary({
       rel="noopener noreferrer"
       style={{
         display: fullWidth ? 'flex' : 'inline-flex',
+        flexDirection: 'column', textAlign: 'center', maxWidth: '100%',
         width: fullWidth ? '100%' : undefined,
         alignItems: 'center',
         justifyContent: 'center',
@@ -142,7 +144,7 @@ function BtnSecondary({
         color: '#4c6ef5',
         fontWeight: 700,
         fontSize: '17px',
-        padding: '16px 24px',
+        padding: '16px clamp(12px, 5vw, 24px)',
         borderRadius: '8px',
         textDecoration: 'none',
         minHeight: '56px',
@@ -227,11 +229,10 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
    MAIN COMPONENT
 ══════════════════════════════════════════════════════════ */
 export default function TroussePage() {
-  const { language } = useLanguage();
-  const isFr = language === 'fr';
+  const isFr = !/^\/kit\/?$/i.test(useLocation().pathname);
 
   return (
-    <div style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", color: '#1a365d' }}>
+    <div className="mpr-editorial mpr-kit" style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", color: '#1a365d' }}>
 
       {/* ════════════════════════════════════════════════════
           SECTION 1 — HERO (impact émotionnel)
@@ -272,7 +273,7 @@ export default function TroussePage() {
             }}
           >
             {isFr
-              ? <>Si quelque chose vous arrivait demain…<br /><span style={{ color: '#fbbf24' }}>votre famille saurait quoi faire ?</span></>
+              ? <><span className="mpr-phrase">Si quelque chose</span>{' '}<span className="mpr-phrase">vous arrivait demain…</span><span className="mpr-phrase" style={{ color: '#fbbf24' }}>votre famille saurait quoi&nbsp;faire&nbsp;?</span></>
               : <>If something happened to you tomorrow…<br /><span style={{ color: '#fbbf24' }}>would your family know what to do?</span></>
             }
           </motion.h1>
@@ -285,39 +286,42 @@ export default function TroussePage() {
             }}
           >
             {isFr
-              ? <>Votre famille mérite mieux que le chaos et les questions sans réponses.<br />En quelques heures, donnez-leur tout ce dont ils auront besoin — au moment où ils en auront le plus besoin.</>
-              : <>Your family deserves better than chaos and unanswered questions.<br />In just a few hours, give them everything they'll need — right when they need it most.</>
+              ? <>Rassemblez vos documents importants et indiquez à vos proches où les trouver.</>
+              : <>Organize your important documents and let your family know where to find them.</>
             }
           </motion.p>
+          <a href="#guide" style={{display:'inline-block',marginTop:24,background:'#fbbf24',color:'#142d50',fontWeight:700,fontSize:18,padding:'14px 20px',borderRadius:10}}>
+            {isFr ? 'J’ai reçu la trousse · Par où commencer ?' : 'I have the kit · Where do I start?'}
+          </a>
         </div>
       </section>
 
       {/* ════════════════════════════════════════════════════
-          SECTION 2 — RÉALITÉ CHOC (statistiques)
+          SECTION 2 — Guide
       ════════════════════════════════════════════════════ */}
-      <section style={{ backgroundColor: '#1a365d', padding: '80px 24px' }}>
+      <section id="guide" tabIndex={-1} style={{ scrollMarginTop:120, backgroundColor: '#1a365d', padding: '80px 24px' }}>
         <div style={containerStyle}>
           <motion.div
             initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
             style={{ textAlign: 'center', marginBottom: '56px' }}
           >
             <p style={{ ...sectionLabelStyle, color: '#fbbf24' }}>
-              {isFr ? 'Statistiques officielles' : 'Official statistics'}
+              {isFr ? 'Votre trousse en trois étapes' : 'Your kit in three steps'}
             </p>
             <h2 style={{ fontSize: 'clamp(24px, 3.5vw, 36px)', fontWeight: 800, color: '#ffffff', lineHeight: 1.25 }}>
-              {isFr ? 'La réalité que peu de familles anticipent' : 'The reality few families anticipate'}
+              {isFr ? 'Commencez par le formulaire A' : 'Start with Form A'}
             </h2>
           </motion.div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '24px' }}>
             {(isFr ? [
-              { stat: '65 %', desc: 'des Canadiens n\'ont pas de mandat de protection à jour', source: 'Chambre des notaires du Québec' },
-              { stat: '6 mois', desc: 'c\'est le temps moyen qu\'un liquidateur passe à chercher les documents essentiels d\'une succession', source: '' },
-              { stat: 'Des milliers de dollars', desc: 'en frais juridiques évitables quand les volontés du défunt ne sont pas documentées', source: '' },
+              { stat: '1. Ouvrez le PDF', desc: 'Retrouvez le fichier reçu et enregistrez une copie dans un dossier privé. Conservez aussi le formulaire vierge.' },
+              { stat: '2. Notez vos contacts', desc: 'Inscrivez un premier contact d’urgence et vérifiez son numéro. Enregistrez la copie et rouvrez-la pour vérifier vos réponses.' },
+              { stat: '3. Prévenez un proche', desc: 'Dites à une personne de confiance où trouver le document. Ne transmettez pas vos renseignements personnels par courriel.' },
             ] : [
-              { stat: '65%', desc: 'of Canadians don\'t have an up-to-date protection mandate', source: 'Chambre des notaires du Québec' },
-              { stat: '6 months', desc: 'is the average time an estate executor spends searching for essential documents', source: '' },
-              { stat: 'Thousands of dollars', desc: 'in avoidable legal fees when the deceased\'s wishes are not documented', source: '' },
+              { stat: '1. Open the PDF', desc: 'Find the file you received and save a copy in a private folder. Keep the blank form too.' },
+              { stat: '2. Add a contact', desc: 'Enter an emergency contact and check their phone number. Save the copy and reopen it to check your answers.' },
+              { stat: '3. Tell someone', desc: 'Tell someone you trust where to find the document. Avoid sending personal details by email.' },
             ]).map((item, i) => (
               <motion.div
                 key={i}
@@ -334,11 +338,11 @@ export default function TroussePage() {
                 <p style={{ fontSize: '17px', color: 'rgba(255,255,255,0.75)', lineHeight: 1.6, margin: '0 0 12px' }}>
                   {item.desc}
                 </p>
-                {item.source && (
-                  <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.4)', fontStyle: 'italic', margin: 0 }}>
-                    {isFr ? 'Source' : 'Source'} : {item.source}
-                  </p>
-                )}
+
+
+
+
+
               </motion.div>
             ))}
           </div>
@@ -362,13 +366,13 @@ export default function TroussePage() {
             </h2>
             <p style={{ fontSize: '18px', color: '#64748b', maxWidth: '680px', margin: '0 auto', lineHeight: 1.6, fontStyle: 'italic' }}>
               {isFr
-                ? 'Quatre documents conçus pour le contexte juridique québécois. Une seule fois à compléter. Une paix d\'esprit pour toute la vie.'
-                : 'Four documents designed for the Quebec legal context. Complete once. Peace of mind for life.'
+                ? 'Quatre documents conçus pour le contexte juridique québécois. Révisez vos réponses lorsque votre situation change.'
+                : 'Four documents designed for the Quebec legal context. Review your answers when your circumstances change.'
               }
             </p>
           </motion.div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '24px' }}>
             {[
               {
                 icon: ShieldAlert, color: '#FF6B35', bgColor: '#fff4f0', borderColor: '#ffd4c2',
@@ -424,7 +428,7 @@ export default function TroussePage() {
                   <Icon size={26} style={{ color }} />
                 </div>
                 <div>
-                  <p style={{ fontSize: '12px', fontWeight: 700, color, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
+                  <p style={{ fontSize: '16px', fontWeight: 700, color, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
                     {isFr ? labelFr : labelEn}
                   </p>
                   <h3 style={{ fontSize: '19px', fontWeight: 700, color: '#1a365d', lineHeight: 1.3, margin: 0 }}>
@@ -436,7 +440,7 @@ export default function TroussePage() {
                 </p>
                 <span style={{
                   display: 'inline-block', backgroundColor: badgeBg, color: badgeColor,
-                  fontSize: '13px', fontWeight: 600, padding: '4px 12px', borderRadius: '20px', alignSelf: 'flex-start',
+                  fontSize: '16px', fontWeight: 600, padding: '4px 12px', borderRadius: '20px', alignSelf: 'flex-start',
                 }}>
                   {isFr ? badgeFr : badgeEn}
                 </span>
@@ -464,7 +468,7 @@ export default function TroussePage() {
           </motion.div>
 
           <div style={{
-            display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
             gap: '24px', maxWidth: '800px', margin: '0 auto',
           }}>
             {/* Option Essentielle */}
@@ -476,14 +480,14 @@ export default function TroussePage() {
               }}
             >
               <div>
-                <p style={{ fontSize: '14px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 8px' }}>
+                <p style={{ fontSize: '16px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 8px' }}>
                   {isFr ? 'L\'Essentiel' : 'The Essentials'}
                 </p>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '6px' }}>
                   <span style={{ fontSize: '44px', fontWeight: 800, color: '#1a365d', lineHeight: 1 }}>
-                    {isFr ? '17 $' : '$17'}
+                    {isFr ? '17 $' : '$17'}
                   </span>
-                  <span style={{ fontSize: '15px', color: '#64748b' }}>
+                  <span style={{ fontSize: '16px', color: '#64748b' }}>
                     {isFr ? 'paiement unique' : 'one-time payment'}
                   </span>
                 </div>
@@ -507,7 +511,8 @@ export default function TroussePage() {
                 ))}
               </ul>
               <BtnSecondary href={DPD_FORM_A} fullWidth>
-                {isFr ? 'Commencer ma protection — 17 $' : 'Start my protection — $17'}
+                <span>{isFr ? 'Commencer ma protection' : 'Start my protection'}</span>
+                <strong className="mpr-price">{isFr ? '17 $' : '$17'}</strong>
               </BtnSecondary>
             </motion.div>
 
@@ -523,20 +528,20 @@ export default function TroussePage() {
               {/* Badge RECOMMANDÉ */}
               <div style={{
                 position: 'absolute', top: '-14px', left: '50%', transform: 'translateX(-50%)',
-                backgroundColor: '#4c6ef5', color: '#ffffff', fontSize: '12px', fontWeight: 700,
-                letterSpacing: '0.1em', padding: '5px 18px', borderRadius: '20px', whiteSpace: 'nowrap',
+                backgroundColor: '#4c6ef5', color: '#ffffff', fontSize: '16px', fontWeight: 700,
+                letterSpacing: '0.1em', padding: '5px 18px', borderRadius: '20px', whiteSpace: 'normal', maxWidth:'95%', textAlign:'center',
               }}>
                 {isFr ? '★ RECOMMANDÉ' : '★ RECOMMENDED'}
               </div>
               <div>
-                <p style={{ fontSize: '14px', fontWeight: 700, color: '#4c6ef5', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 8px' }}>
+                <p style={{ fontSize: '16px', fontWeight: 700, color: '#4c6ef5', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 8px' }}>
                   {isFr ? 'Protection Complète' : 'Complete Protection'}
                 </p>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '6px' }}>
                   <span style={{ fontSize: '44px', fontWeight: 800, color: '#1a365d', lineHeight: 1 }}>
-                    {isFr ? '57 $' : '$57'}
+                    {isFr ? '57 $' : '$57'}
                   </span>
-                  <span style={{ fontSize: '15px', color: '#64748b' }}>
+                  <span style={{ fontSize: '16px', color: '#64748b' }}>
                     {isFr ? 'paiement unique' : 'one-time payment'}
                   </span>
                 </div>
@@ -564,7 +569,8 @@ export default function TroussePage() {
                 ))}
               </ul>
               <BtnPrimary href={DPD_TROUSSE} fullWidth>
-                {isFr ? 'Protéger ma famille au complet — 57 $' : 'Full family protection — $57'}
+                <span>{isFr ? 'Protéger ma famille au complet' : 'Full family protection'}</span>
+                <strong className="mpr-price">{isFr ? '57 $' : '$57'}</strong>
               </BtnPrimary>
             </motion.div>
           </div>
@@ -596,14 +602,14 @@ export default function TroussePage() {
             </h2>
           </motion.div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '24px' }}>
             {[
               {
                 icon: Shield, color: '#4c6ef5',
                 titleFr: 'Vos informations restent chez vous',
                 titleEn: 'Your information stays with you',
-                descFr: 'Ces documents sont des PDF que vous remplissez et conservez vous-même. Aucune information n\'est transmise, stockée ou partagée en ligne.',
-                descEn: 'These documents are PDFs that you fill out and keep yourself. No information is transmitted, stored, or shared online.',
+                descFr: 'Vous remplissez les PDF sur votre appareil. Vérifiez les paramètres de synchronisation du dossier choisi.',
+                descEn: 'Fill out your PDFs on your device. Check the sync settings for your chosen folder.',
               },
               {
                 icon: Scale, color: '#d97706',
@@ -621,8 +627,8 @@ export default function TroussePage() {
               },
               {
                 icon: CheckCircle2, color: '#FF6B35',
-                titleFr: 'Garantie de remboursement 30 jours',
-                titleEn: '30-day money-back guarantee',
+                titleFr: <>Garantie de<br />remboursement<br />30&nbsp;jours</>,
+                titleEn: '30‑day money‑back guarantee',
                 descFr: 'Si vous n\'êtes pas satisfait pour quelque raison que ce soit, nous vous remboursons intégralement. Sans question.',
                 descEn: 'If you are not satisfied for any reason whatsoever, we will refund you in full. No questions asked.',
               },
@@ -680,7 +686,7 @@ export default function TroussePage() {
               },
               {
                 q: 'Mes informations sont-elles en sécurité ?',
-                a: 'Absolument. Ces documents sont des PDF que vous téléchargez et conservez vous-même — sur votre ordinateur, dans un coffre-fort ou chez un notaire. Aucune information n\'est jamais envoyée ni stockée en ligne.',
+                a: 'Absolument. Vous remplissez les PDF sur votre appareil. Vérifiez les paramètres de synchronisation du dossier choisi.',
               },
               {
                 q: 'Dois-je tout remplir en une seule fois ?',
@@ -696,7 +702,7 @@ export default function TroussePage() {
               },
               {
                 q: 'En quoi est-ce différent d\'un simple fichier Word que je ferais moi-même ?',
-                a: 'La Trousse a été structurée pour couvrir exhaustivement toutes les situations d\'urgence et de succession au Québec — des dizaines de sections que vous n\'auriez probablement pas pensé à inclure, avec un langage clair et des instructions pour chaque champ. C\'est des heures de travail évitées et la certitude de n\'avoir rien oublié.',
+                a: 'La trousse propose des rubriques et des consignes pour organiser vos renseignements. Adaptez-les à votre situation.',
               },
             ] : [
               {
@@ -705,7 +711,7 @@ export default function TroussePage() {
               },
               {
                 q: 'Is my information secure?',
-                a: 'Absolutely. These documents are PDFs that you download and keep yourself — on your computer, in a safe, or with a notary. No information is ever sent or stored online.',
+                a: 'Absolutely. Fill out your PDFs on your device. Check the sync settings for your chosen folder.',
               },
               {
                 q: 'Do I have to fill everything out at once?',
@@ -721,7 +727,7 @@ export default function TroussePage() {
               },
               {
                 q: 'How is this different from a Word file I could make myself?',
-                a: 'The Kit was structured to exhaustively cover all emergency and estate situations in Quebec — dozens of sections you probably would not have thought to include, with clear language and instructions for each field. It saves hours of work and gives you the certainty of having forgotten nothing.',
+                a: 'The kit includes prompts and sections to organize your information. Adapt them to your circumstances.',
               },
             ]).map(({ q, a }) => (
               <FaqItem key={q} question={q} answer={a} />
@@ -741,12 +747,12 @@ export default function TroussePage() {
             </h2>
             <p style={{ fontSize: '18px', color: '#1e3a8a', lineHeight: 1.7, marginBottom: '32px' }}>
               {isFr
-                ? <>Une fois votre famille protégée en cas d'imprévu, la prochaine étape est de planifier sereinement votre retraite : revenus, dépenses, investissements, REER, FERR, rentes.<br /><br />MonPlanRetraite.ca est la seule plateforme québécoise qui réunit tous ces outils dans un seul endroit — et vos informations restent toujours privées, stockées localement sur votre appareil.</>
-                : <>Once your family is protected in case of the unexpected, the next step is to plan your retirement with confidence: income, expenses, investments, RRSP, RRIF, annuities.<br /><br />MonPlanRetraite.ca is the only Quebec platform that brings all these tools together in one place — and your information always remains private, stored locally on your device.</>
+                ? <>Pour préparer votre retraite, commencez par comparer vos revenus et vos dépenses mensuelles.</>
+                : <>To plan your retirement, start by comparing your monthly income and expenses.</>
               }
             </p>
             <Link
-              to="/"
+              to={isFr ? "/" : "/en"}
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: '8px',
                 color: '#4c6ef5', fontWeight: 700, fontSize: '17px',
@@ -777,16 +783,18 @@ export default function TroussePage() {
             </h2>
             <p style={{ fontSize: '19px', color: 'rgba(255,255,255,0.65)', fontStyle: 'italic', marginBottom: '48px' }}>
               {isFr
-                ? 'Quelques heures aujourd\'hui. Une tranquillité d\'esprit pour toute la vie.'
-                : 'A few hours today. Peace of mind for life.'
+                ? 'Choisissez les documents qui vous conviennent.'
+                : 'Choose the documents you need.'
               }
             </p>
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <BtnPrimary href={DPD_TROUSSE}>
-                {isFr ? 'Protéger ma famille au complet — 57 $' : 'Full family protection — $57'}
+                <span>{isFr ? 'Protéger ma famille au complet' : 'Full family protection'}</span>
+                <strong className="mpr-price">{isFr ? '57 $' : '$57'}</strong>
               </BtnPrimary>
               <BtnSecondary href={DPD_FORM_A}>
-                {isFr ? 'Commencer par l\'essentiel — 17 $' : 'Start with the essentials — $17'}
+                <span>{isFr ? 'Commencer par l\'essentiel' : 'Start with the essentials'}</span>
+                <strong className="mpr-price">{isFr ? '17 $' : '$17'}</strong>
               </BtnSecondary>
             </div>
           </motion.div>

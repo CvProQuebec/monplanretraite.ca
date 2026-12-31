@@ -8,6 +8,8 @@ import { Route } from "react-router-dom";
  */
 const Accueil = React.lazy(() => import("@/pages/Accueil"));
 
+const Prices = React.lazy(() => import('@/pages/Prices'));
+
 export function MainRoutesHome() {
   return (
     <>
@@ -17,6 +19,8 @@ export function MainRoutesHome() {
       <Route path="/fr" element={<Accueil />} />
       <Route path="/home" element={<Accueil />} />
       <Route path="/en" element={<Accueil />} />
+      <Route path="/tarifs" element={<Prices english={false} />} />
+      <Route path="/en/pricing" element={<Prices english />} />
     </>
   );
 }

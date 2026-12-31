@@ -1,3 +1,5 @@
+import { gcm } from '@noble/ciphers/aes.js';
+import { bytesToHex, hexToBytes, randomBytes } from '@noble/ciphers/utils.js';
 import CryptoJS from 'crypto-js';
 
 export interface SecureStorageConfig {
@@ -16,103 +18,44 @@ export interface EncryptedData {
 
 export class SecureStorage {
   private static readonly DEFAULT_PREFIX = 'secure_';
-  private static readonly VERSION = '1.0.0';
+  private static readonly VERSION = '2.0.0';
   private static readonly PBKDF2_ITERATIONS = 100000;
   private static readonly KEY_SIZE = 256;
   
   private key: string;
+  private explicitKey: boolean;
+  // Without a recoverable key, keep the working copy in memory only.
+  private temporary = new Map<string, string>();
   private prefix: string;
   private version: string;
 
   constructor(config: SecureStorageConfig = {}) {
-    this.key = config.key || this.generateSecureKey();
+    this.explicitKey = !!config.key;
+    this.key = config.key || bytesToHex(randomBytes(32));
     this.prefix = config.prefix || SecureStorage.DEFAULT_PREFIX;
     this.version = config.version || SecureStorage.VERSION;
   }
 
-  /**
-   * Génère une clé sécurisée basée sur des entropies multiples
-   */
-  private generateSecureKey(): string {
-    const timestamp = Date.now().toString();
-    const random = Math.random().toString();
-    const userAgent = navigator.userAgent;
-    const screenInfo = `${screen.width}x${screen.height}`;
-    
-    // Combinaison de plusieurs sources d'entropie
-    const entropy = `${timestamp}-${random}-${userAgent}-${screenInfo}`;
-    return CryptoJS.SHA256(entropy).toString();
-  }
-
-  /**
-   * Génère un salt cryptographiquement sécurisé
-   */
-  private generateSalt(): string {
-    const array = new Uint8Array(16);
-    crypto.getRandomValues(array);
-    return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
-  }
-
-  /**
-   * Génère un vecteur d'initialisation sécurisé
-   */
-  private generateIV(): string {
-    const array = new Uint8Array(12); // 96 bits pour GCM
-    crypto.getRandomValues(array);
-    return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
-  }
-
-  /**
-   * Dérive une clé à partir du mot de passe et du salt
-   */
-  private deriveKey(password: string, salt: string): string {
-    return CryptoJS.PBKDF2(password, salt, {
+  private deriveKey(password: string, salt: string) {
+    return hexToBytes(CryptoJS.PBKDF2(password, salt, {
       keySize: SecureStorage.KEY_SIZE / 32,
-      iterations: SecureStorage.PBKDF2_ITERATIONS
-    }).toString();
+      iterations: SecureStorage.PBKDF2_ITERATIONS,
+      hasher: CryptoJS.algo.SHA256
+    }).toString());
   }
 
-  /**
-   * Chiffre les données avec AES-256-GCM
-   */
   private encrypt(data: string, key: string): EncryptedData {
-    const salt = this.generateSalt();
-    const iv = this.generateIV();
-    const derivedKey = this.deriveKey(key, salt);
-
-    // Utilisation d'AES-256-GCM pour une sécurité maximale
-    const encrypted = CryptoJS.AES.encrypt(data, derivedKey, {
-      iv: CryptoJS.enc.Hex.parse(iv),
-      mode: CryptoJS.mode.GCM,
-      padding: CryptoJS.pad.NoPadding
-    });
-
-    return {
-      data: encrypted.toString(),
-      iv,
-      salt,
-      version: this.version,
-      timestamp: Date.now()
-    };
+    const salt = bytesToHex(randomBytes(16));
+    const nonce = randomBytes(12);
+    const encrypted = gcm(this.deriveKey(key, salt), nonce).encrypt(new TextEncoder().encode(data));
+    return { data: bytesToHex(encrypted), iv: bytesToHex(nonce), salt,
+      version: this.version, timestamp: Date.now() };
   }
 
-  /**
-   * Déchiffre les données
-   */
-  private decrypt(encryptedData: EncryptedData, key: string): string {
-    try {
-      const derivedKey = this.deriveKey(key, encryptedData.salt);
-      
-      const decrypted = CryptoJS.AES.decrypt(encryptedData.data, derivedKey, {
-        iv: CryptoJS.enc.Hex.parse(encryptedData.iv),
-        mode: CryptoJS.mode.GCM,
-        padding: CryptoJS.pad.NoPadding
-      });
-
-      return decrypted.toString(CryptoJS.enc.Utf8);
-    } catch (error) {
-      throw new Error('Échec du déchiffrement: données corrompues ou clé incorrecte');
-    }
+  private decrypt(item: EncryptedData, key: string): string {
+    if (item.version !== this.version) throw new Error('Unsupported storage version');
+    const cipher = gcm(this.deriveKey(key, item.salt), hexToBytes(item.iv));
+    return new TextDecoder().decode(cipher.decrypt(hexToBytes(item.data)));
   }
 
   /**
@@ -121,6 +64,13 @@ export class SecureStorage {
   setItem(key: string, value: any): void {
     try {
       const jsonValue = JSON.stringify(value);
+      if (jsonValue === undefined) throw new Error('Invalid value');
+      if (!this.explicitKey) {
+        this.temporary.set(this.prefix + key, JSON.stringify(this.encrypt(jsonValue, this.key)));
+        return;
+      }
+      const previous = localStorage.getItem(this.prefix + key);
+      if (previous !== null) this.decrypt(JSON.parse(previous), this.key);
       const encrypted = this.encrypt(jsonValue, this.key);
       const storageKey = this.prefix + key;
       
@@ -137,6 +87,10 @@ export class SecureStorage {
   getItem<T = any>(key: string): T | null {
     try {
       const storageKey = this.prefix + key;
+      if (!this.explicitKey) {
+        const raw = this.temporary.get(storageKey);
+        return raw ? JSON.parse(this.decrypt(JSON.parse(raw), this.key)) : null;
+      }
       const encryptedString = localStorage.getItem(storageKey);
       
       if (!encryptedString) {
@@ -163,6 +117,7 @@ export class SecureStorage {
    */
   removeItem(key: string): void {
     const storageKey = this.prefix + key;
+    if (!this.explicitKey) { this.temporary.delete(storageKey); return; }
     localStorage.removeItem(storageKey);
   }
 
@@ -171,13 +126,19 @@ export class SecureStorage {
    */
   hasItem(key: string): boolean {
     const storageKey = this.prefix + key;
+    if (!this.explicitKey) return this.temporary.has(storageKey);
     return localStorage.getItem(storageKey) !== null;
   }
 
   /**
    * Nettoie toutes les données sécurisées
    */
+  clearTemporary(): void {
+    this.temporary.clear();
+  }
+
   clear(): void {
+    if (!this.explicitKey) { this.temporary.clear(); return; }
     const keys = Object.keys(localStorage);
     keys.forEach(key => {
       if (key.startsWith(this.prefix)) {
@@ -190,6 +151,7 @@ export class SecureStorage {
    * Liste toutes les clés sécurisées
    */
   keys(): string[] {
+    if (!this.explicitKey) return Array.from(this.temporary.keys(), key => key.slice(this.prefix.length));
     const keys = Object.keys(localStorage);
     return keys
       .filter(key => key.startsWith(this.prefix))
@@ -201,7 +163,7 @@ export class SecureStorage {
    */
   migrateUnsecureData(key: string): boolean {
     const unsecureKey = key;
-    const secureKey = this.prefix + key;
+    if (!this.explicitKey || this.hasItem(key)) return false;
     
     const unsecureData = localStorage.getItem(unsecureKey);
     if (!unsecureData) {
@@ -215,10 +177,8 @@ export class SecureStorage {
       // Stocke en version sécurisée
       this.setItem(key, parsedData);
       
-      // Supprime l'ancienne version
-      localStorage.removeItem(unsecureKey);
-      
-      return true;
+      // Keep the source until explicit confirmation of the migration.
+      return JSON.stringify(this.getItem(key)) === JSON.stringify(parsedData);
     } catch (error) {
       console.error('Erreur lors de la migration:', error);
       return false;
@@ -236,12 +196,11 @@ export class SecureStorage {
    * Définit une nouvelle clé de chiffrement
    */
   setKey(newKey: string): void {
+    if (!newKey || this.temporary.size) throw new Error('Cannot switch storage key');
     this.key = newKey;
+    this.explicitKey = true;
   }
 }
 
 // Instance par défaut pour une utilisation simple
 export const secureStorage = new SecureStorage();
-
-// Export des types pour utilisation externe
-export type { SecureStorageConfig, EncryptedData }; 

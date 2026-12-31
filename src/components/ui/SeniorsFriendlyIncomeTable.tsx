@@ -1,3 +1,4 @@
+import './payroll.css';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   DollarSign,
@@ -15,7 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import MoneyInput from '@/components/ui/MoneyInput';
-import { CriticalDataFix } from '@/services/CriticalDataFix';
+
 export interface IncomeEntry {
   id: string;
   type: 'salaire' | 'emploi-saisonnier' | 'rentes' | 'assurance-emploi' | 'dividendes' | 'revenus-location' | 'travail-autonome' | 'autres';
@@ -31,13 +32,15 @@ export interface IncomeEntry {
   salaryEndDate?: string; // Date de fin d'emploi
   salaryFirstPaymentDate?: string; // Date du premier versement
   salaryFirstPayDateOfYear?: string; // Date du premier versement de l'année courante (ex: "2025-01-02")
-  salaryFrequency?: 'weekly' | 'biweekly' | 'bimonthly' | 'monthly'; // Fréquence de paiement
+  salaryFrequency?: 'weekly' | 'biweekly' | 'every15days' | 'semimonthly' | 'bimonthly' | 'monthly'; // Fréquence de paiement
   salaryNetAmount?: number; // Montant net par période
   
   // Révision salariale
   salaryRevisionDate?: string; // Date effective de la révision salariale
   salaryRevisionAmount?: number; // Nouveau montant après révision
-  salaryRevisionFrequency?: 'weekly' | 'biweekly' | 'bimonthly' | 'monthly'; // Nouvelle fréquence (si différente)
+  salaryRevisionFrequency?: 'weekly' | 'biweekly' | 'every15days' | 'semimonthly' | 'bimonthly' | 'monthly'; // Nouvelle fréquence (si différente)
+  legacySalaryFrequency?: 'bimonthly';
+  legacyRevisionFrequency?: 'bimonthly';
   salaryRevisionDescription?: string; // Description de la révision (promotion, nouveau rôle, etc.)
   
   // Spécifique à l'assurance emploi
@@ -94,8 +97,7 @@ const SeniorsFriendlyIncomeTable: React.FC<SeniorsFriendlyIncomeTableProps> = ({
   personName,
   data = [],
   onDataChange,
-  isFrench,
-  userData
+  isFrench
 }) => {
   
   const [incomeEntries, setIncomeEntries] = useState<IncomeEntry[]>(data);
@@ -103,23 +105,9 @@ const SeniorsFriendlyIncomeTable: React.FC<SeniorsFriendlyIncomeTableProps> = ({
   const [showHelp, setShowHelp] = useState(false);
   const entryRefs = useRef<Record<string, HTMLDivElement | null>>({});
   
-  // Log de débogage
-  useEffect(() => {
-    console.log(`🔍 SeniorsFriendlyIncomeTable Personne ${personNumber} - Données reçues:`, data);
-    console.log(`🔍 SeniorsFriendlyIncomeTable Personne ${personNumber} - incomeEntries:`, incomeEntries);
-    
-    // Debug spécifique pour Personne 2
-    if (personNumber === 2) {
-      console.log(`🚨 DEBUG PERSONNE 2 - Données:`, data);
-      console.log(`🚨 DEBUG PERSONNE 2 - incomeEntries:`, incomeEntries);
-      console.log(`🚨 DEBUG PERSONNE 2 - onDataChange:`, onDataChange);
-    }
-  }, [data, personNumber, incomeEntries, onDataChange]);
-  
   // Synchroniser les données quand elles changent
   useEffect(() => {
-    if (data && data.length > 0) {
-      console.log(`🔄 SeniorsFriendlyIncomeTable Personne ${personNumber} - Synchronisation des données:`, data);
+    if (data) {
       setIncomeEntries(data);
     }
   }, [data, personNumber]);
@@ -132,10 +120,11 @@ const SeniorsFriendlyIncomeTable: React.FC<SeniorsFriendlyIncomeTableProps> = ({
   
   // Options de fréquence de paiement pour le salaire
   const salaryFrequencies = [
-    { value: 'weekly', label: isFrench ? 'Hebdomadaire (52x/an)' : 'Weekly (52x/year)' },
-    { value: 'biweekly', label: isFrench ? 'Aux 2 semaines (26x/an)' : 'Bi-weekly (26x/year)' },
-    { value: 'bimonthly', label: isFrench ? '2x par mois (24x/an)' : '2x per month (24x/year)' },
-    { value: 'monthly', label: isFrench ? 'Mensuel (12x/an)' : 'Monthly (12x/year)' }
+    { value: 'weekly', label: isFrench ? 'Chaque semaine' : 'Every week' },
+    { value: 'biweekly', label: isFrench ? 'Toutes les 2 semaines (14 jours)' : 'Every 2 weeks (14 days)' },
+    { value: 'every15days', label: isFrench ? 'Tous les 15 jours' : 'Every 15 days' },
+    { value: 'semimonthly', label: isFrench ? 'Deux fois par mois (1er et 15)' : 'Twice a month (1st and 15th)' },
+    { value: 'monthly', label: isFrench ? 'Une fois par mois' : 'Once a month' }
   ];
   
   // Options de fréquence de versement pour l'assurance emploi
@@ -271,6 +260,8 @@ const SeniorsFriendlyIncomeTable: React.FC<SeniorsFriendlyIncomeTableProps> = ({
     const updated = incomeEntries.map(entry => {
       if (entry.id === id) {
         const updatedEntry = { ...entry, ...updates };
+        if (entry.salaryFrequency === 'bimonthly' && updates.salaryFrequency) updatedEntry.legacySalaryFrequency = 'bimonthly';
+        if (entry.salaryRevisionFrequency === 'bimonthly' && updates.salaryRevisionFrequency) updatedEntry.legacyRevisionFrequency = 'bimonthly';
         
         // Si on change le type de revenu, s'assurer que les valeurs par défaut sont définies
         if (updates.type && updates.type !== entry.type) {
@@ -309,17 +300,9 @@ const SeniorsFriendlyIncomeTable: React.FC<SeniorsFriendlyIncomeTableProps> = ({
     setIncomeEntries(updated);
     onDataChange(updated);
 
-    // Sauvegarde critique immédiate
-    const updatedUserData = {
-      ...userData,
-      personal: {
-        ...userData?.personal,
-        [`unifiedIncome${personNumber}`]: updated
-      }
-    };
-    CriticalDataFix.saveCriticalData(updatedUserData);
-  }, [incomeEntries, onDataChange, personNumber, userData]);
-  
+    // The parent persists the updated session through useRetirementData.
+  }, [incomeEntries, onDataChange]);
+
   const removeIncomeEntry = (id: string) => {
     if (window.confirm(isFrench ? 'Êtes-vous sûr de vouloir supprimer ce revenu ?' : 'Are you sure you want to delete this income?')) {
       const updated = incomeEntries.filter(entry => entry.id !== id);
@@ -352,7 +335,7 @@ const SeniorsFriendlyIncomeTable: React.FC<SeniorsFriendlyIncomeTableProps> = ({
   return (
     <>
       <TooltipProvider>
-      <Card className="bg-white border-4 border-blue-200 shadow-xl">
+      <Card className="mpr-payroll bg-white border-4 border-blue-200 shadow-xl">
         <CardHeader className="border-b-4 border-blue-100 bg-blue-50">
           <CardTitle className="text-3xl font-bold text-blue-800 flex items-center gap-4">
             <div className={`w-12 h-12 ${personNumber === 1 ? 'bg-blue-600' : 'bg-green-600'} rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg`}>
@@ -437,7 +420,7 @@ const SeniorsFriendlyIncomeTable: React.FC<SeniorsFriendlyIncomeTableProps> = ({
                 const frequencyLabel = (() => {
                   if (isSalary) {
                     const freq = salaryFrequencies.find(f => f.value === entry.salaryFrequency);
-                    return freq ? freq.label : '-';
+                    return freq ? freq.label : (isFrench ? 'À confirmer' : 'Confirm frequency');
                   }
                   if (entry.type === 'assurance-emploi') {
                     const freq = eiPaymentFrequencies.find(f => f.value === entry.eiPaymentFrequency);
@@ -564,21 +547,39 @@ const SeniorsFriendlyIncomeTable: React.FC<SeniorsFriendlyIncomeTableProps> = ({
                             <div className={fieldWrapperClasses}>
                               <span className={fieldLabelClasses}>{isFrench ? 'Fréquence' : 'Frequency'}</span>
                               {isSalary && (
-                                <Select
-                                  value={entry.salaryFrequency || 'monthly'}
-                                  onValueChange={(value) => updateIncomeEntry(entry.id, { salaryFrequency: value as IncomeEntry['salaryFrequency'] })}
-                                >
-                                  <SelectTrigger className={`${inputClasses} justify-between`}>
-                                    <SelectValue placeholder={isFrench ? 'Choisir une fréquence' : 'Select a frequency'} />
-                                  </SelectTrigger>
-                                  <SelectContent className="bg-white" align="start" position="popper" sideOffset={12} collisionPadding={16}>
-                                    {salaryFrequencies.map(freq => (
-                                      <SelectItem key={freq.value} value={freq.value} className="text-lg py-3">
-                                        {freq.label}
-                                      </SelectItem>
-                                    ))}
-                                  </SelectContent>
-                                </Select>
+                                <div className="space-y-3">
+                                  {(['salaryFrequency', 'salaryRevisionFrequency'] as const).map(field => {
+                                    const revision = field === 'salaryRevisionFrequency';
+                                    if (revision && !entry.salaryRevisionDate && !entry[field]) return null;
+                                    const pending = entry[field] === 'bimonthly';
+                                    return <label key={field} className="block text-lg">
+                                      {revision && (isFrench ? 'Fréquence après la révision' : 'Frequency after the change')}
+                                      {pending && <span role="alert" className="block">
+                                        {isFrench ? 'Confirmez la fréquence de cet ancien dossier avant le calcul.' : 'Confirm this older entry’s pay frequency before calculation.'}
+                                      </span>}
+                                      <select className={inputClasses} aria-label={revision
+                                        ? (isFrench ? 'Fréquence après la révision' : 'Frequency after the change')
+                                        : (isFrench ? 'Fréquence de paie' : 'Pay frequency')}
+                                        value={pending ? '' : entry[field] ?? ''}
+                                        onChange={e=>updateIncomeEntry(entry.id,{[field]:e.target.value || undefined})}>
+                                        <option value="" disabled={!revision || pending}>{revision && !pending
+                                          ? (isFrench ? 'Même fréquence' : 'Same frequency')
+                                          : (isFrench ? 'Choisissez la fréquence' : 'Choose frequency')}</option>
+                                        {salaryFrequencies.map(f=><option value={f.value} key={f.value}>{f.label}</option>)}
+                                      </select>
+                                      <span className="block text-base">{salaryFrequencies.find(f=>f.value===entry[field])?.label}</span>
+                                    </label>;
+                                  })}
+                                  <label className="block text-lg">
+                                    {isFrench ? 'Date de la première paie' : 'First payday'}
+                                    <input type="date" className={inputClasses}
+                                      value={entry.salaryFirstPayDateOfYear || entry.salaryFirstPaymentDate || ''}
+                                      onChange={e=>updateIncomeEntry(entry.id,{salaryFirstPaymentDate:e.target.value,salaryFirstPayDateOfYear:undefined})} />
+                                  </label>
+                                  <p className="text-base">{isFrench
+                                    ? 'Sans date de première paie, le calcul utilise la date de début. Pour deux paies par mois, indiquez le 1er ou le 15.'
+                                    : 'Without a first payday, the calculation uses the start date. For two payments a month, enter the 1st or 15th.'}</p>
+                                </div>
                               )}
                               {isPension && (
                                 <Select

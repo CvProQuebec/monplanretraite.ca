@@ -376,3 +376,6 @@ const TaxEducationCenter: React.FC = () => {
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-4">
+<p>{strategy.description}</p></CardContent></Card>))}</div></CardContent></Card></TabsContent></Tabs></div>);
+};
+export default TaxEducationCenter;

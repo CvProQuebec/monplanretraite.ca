@@ -207,8 +207,8 @@ const MobileNav = ({ isEnglish, isHomePage, toggleMenu }: MobileNavProps) => {
             </Link>
             
             <Link
-              to={isEnglish ? "/celiapp" : "/celiapp"}
-              className={getMobileLinkClasses("/celiapp")}
+              to={isEnglish ? "/en/fhsa" : "/celiapp"}
+              className={getMobileLinkClasses(isEnglish ? "/en/fhsa" : "/celiapp")}
               onClick={toggleMenu}
             >
               CELIAPP
@@ -329,7 +329,7 @@ const MobileNav = ({ isEnglish, isHomePage, toggleMenu }: MobileNavProps) => {
             </Link>
             
             <Link
-              to={isEnglish ? "/rvdaa" : "/rvdaa"}
+              to={isEnglish ? "/en/alda" : "/rvdaa"}
               className={getMobileLinkClasses("/rvdaa")}
               onClick={toggleMenu}
             >

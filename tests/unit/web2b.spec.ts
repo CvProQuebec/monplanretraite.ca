@@ -75,12 +75,16 @@ it('separates two accounts and clears access on sign-out and history restore', a
   mount('/MULTI-SOURCE-TAX-OPTIMIZATION/');
   await account('A','expert');
   expect(screen.getByText('protected-content')).toBeTruthy();
+  sessionStorage.setItem('retirement-session-data', 'fiction-A');
   await account('B','professional');
+  expect(sessionStorage.getItem('retirement-session-data')).toBeNull();
+  sessionStorage.setItem('retirement-session-data', 'fiction-B');
   expect(session.user?.id).toBe('B');
   expect(screen.getByText('Plan required')).toBeTruthy();
   await act(async () => { await session.signOut(); });
   act(() => { window.dispatchEvent(new Event('pageshow')); });
   expect(state.logout).toHaveBeenCalledOnce();
+  expect(sessionStorage.getItem('retirement-session-data')).toBeNull();
   expect(session.user).toBeNull();
   expect(screen.queryByText('protected-content')).toBeNull();
 });

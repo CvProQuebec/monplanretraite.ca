@@ -336,9 +336,9 @@ const OverviewTab: React.FC<any> = ({ calculations, monteCarloResults, userData 
             </div>
             
             <div className="flex justify-between items-center">
-              <span>Sécurité de la vieillesse + SRG</span>
+              <span>Sécurité de la vieillesse inscrite (sans SRG)</span>
               <span className="font-medium">
-                {formatCurrency((calculations.oasGisProjection?.householdTotal?.monthlyOAS || 0) * 12)}
+                {formatCurrency((calculations.oasGisProjection?.householdTotal?.annualOAS ?? 0))}
               </span>
             </div>
             
@@ -356,7 +356,7 @@ const OverviewTab: React.FC<any> = ({ calculations, monteCarloResults, userData 
               <span>
                 {formatCurrency(
                   ((calculations.rrqOptimization?.person1?.montantMensuelActuel || 0) * 12) +
-                  ((calculations.oasGisProjection?.householdTotal?.monthlyOAS || 0) * 12) +
+                  ((calculations.oasGisProjection?.householdTotal?.annualOAS ?? 0)) +
                   (calculations.retirementCapital * 0.04)
                 )}
               </span>

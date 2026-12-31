@@ -93,7 +93,7 @@ const UnifiedRetirementEntry: React.FC<UnifiedRetirementEntryProps> = ({
       <div className="min-h-screen bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white">
         <div className="container mx-auto px-6 py-16">
           <div className="text-center mb-16">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 drop-shadow-lg">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold mb-6 drop-shadow-lg">
               {t.title}
             </h1>
             <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto drop-shadow-md">
@@ -188,11 +188,11 @@ const UnifiedRetirementEntry: React.FC<UnifiedRetirementEntryProps> = ({
               </p>
               
               <div className="max-w-md mx-auto">
-                <div className="flex gap-4">
+                <div className="flex flex-col gap-4 sm:flex-row">
                   <input
                     type="text"
                     placeholder={t.promoPlaceholder}
-                    className="flex-1 px-4 py-3 rounded-lg border-0 focus:ring-2 focus:ring-white focus:ring-opacity-50 text-gray-900"
+                    className="min-w-0 w-full sm:flex-1 px-4 py-3 rounded-lg border-0 focus:ring-2 focus:ring-white focus:ring-opacity-50 text-gray-900"
                   />
                   <button className="bg-white text-green-600 px-6 py-3 rounded-lg font-semibold hover:bg-green-50 transition-colors">
                     {t.apply}

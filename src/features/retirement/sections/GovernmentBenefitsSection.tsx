@@ -102,7 +102,7 @@ export default function GovernmentBenefitsSection({ userData, onDataChange }: Go
               
               <div className="text-center p-4 bg-green-50 rounded-lg">
                 <div className="text-2xl font-bold text-green-600">
-                  {governmentResults.srg?.eligible ? 'Oui' : 'Non'}
+                  {governmentResults.srg == null ? 'À vérifier' : governmentResults.srg.eligible ? 'Oui' : 'Non'}
                 </div>
                 <div className="text-sm text-gray-600">Éligible SRG</div>
               </div>
@@ -208,7 +208,7 @@ export default function GovernmentBenefitsSection({ userData, onDataChange }: Go
                     <div className="text-sm">
                       <span className="font-medium">Éligible:</span> 
                       <Badge variant={governmentResults.srg?.eligible ? "default" : "secondary"} className="ml-2">
-                        {governmentResults.srg?.eligible ? 'Oui' : 'Non'}
+                        {governmentResults.srg == null ? 'À vérifier' : governmentResults.srg.eligible ? 'Oui' : 'Non'}
                       </Badge>
                     </div>
                     {governmentResults.srg?.eligible && (
@@ -291,7 +291,7 @@ export default function GovernmentBenefitsSection({ userData, onDataChange }: Go
                   </div>
                   <div className="flex justify-between">
                     <span>SRG (si éligible):</span>
-                    <span className="font-medium">${governmentResults?.srg?.montantTotal?.toLocaleString('fr-CA') || '0'}/an</span>
+                    <span className="font-medium">{governmentResults?.srg == null ? 'À vérifier' : governmentResults.srg.montantTotal.toLocaleString('fr-CA') + ' $/an'}</span>
                   </div>
                   <Separator />
                   <div className="flex justify-between font-semibold">

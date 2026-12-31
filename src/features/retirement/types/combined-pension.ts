@@ -1,4 +1,7 @@
+import type { CPPData, CPPCalculationResult } from './cpp';
 export interface CombinedPensionData {
+  // Alternative statements for one person. Select exactly one when both exist.
+  publicPlan?: 'cpp' | 'rrq';
   cpp: CPPData;
   rrq: RRQData;
   personalSavings: PersonalSavingsData;
@@ -14,7 +17,8 @@ export interface RRQData {
   dateRetraite: Date;
   gainsAnnuels: number[];
   anneesContribution: number;
-  pensionBase: number;
+  pensionBase: number; // Annual amount at 65, in dollars
+  earlyMonthlyReduction?: number;
   pensionAjustee: number;
 }
 
@@ -26,6 +30,9 @@ export interface PersonalSavingsData {
 }
 
 export interface CombinedCalculationResult {
+  selectionRequired: boolean;
+  selectedPlan: 'cpp' | 'rrq' | null;
+  retirementAge: number;
   cpp: CPPCalculationResult;
   rrq: RRQCalculationResult;
   personalSavings: PersonalSavingsResult;

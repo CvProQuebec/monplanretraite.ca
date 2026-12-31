@@ -1,45 +1,17 @@
-// src/features/retirement/components/RREGOPTestComponent.tsx
-// Composant de test avec données réelles CARRA pour validation
-
-import React, { useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
-import { 
-  TestTube, 
-  CheckCircle, 
-  AlertCircle, 
-  Users, 
-  Calculator,
-  FileCheck,
-  TrendingUp,
-  Building2
-} from 'lucide-react';
-
-import { RREGOPService, RREGOPData, RREGOPCalculationResult } from '../services/RREGOPService';
-import { CalculationService } from '../services/CalculationService';
-import { UserDataRREGOPExtended } from '../types/rregop-types';
+import React from 'react';
 
 interface TestScenario {
-  id: string;
-  nom: string;
-  description: string;
-  userData: UserDataRREGOPExtended;
+  id: string; nom: string; description: string;
+  userData: { personal: object; retirement: object; rregopData: object; savings: { reer1:number; celi1:number; other1:number }; cashflow: object };
   expectedResults?: {
     pensionMensuelleMin: number;
     pensionMensuelleMax: number;
     tauxRemplacementMin: number;
-    tauxRemplacementMax: number;
+    tauxRemplacementMax?: number;
   };
 }
 
 export const RREGOPTestComponent: React.FC = () => {
-  const [activeTest, setActiveTest] = useState<string>('');
-  const [testResults, setTestResults] = useState<{[key: string]: any}>({});
-  const [isRunning, setIsRunning] = useState(false);
-
   // Scénarios de test basés sur des profils réels CARRA
   const testScenarios: TestScenario[] = [
     {
@@ -159,8 +131,12 @@ export const RREGOPTestComponent: React.FC = () => {
           totalIncome: 6500 
         }
       },
-      expectedResults: {
-        pensionMensuelleMin: 1750,
-        pensionMensuelleMax: 2050,
-        tauxRemplacementMin: 0.60,
-        taux
+      // Limite supérieure du taux absente du scénario source.
+      expectedResults: { pensionMensuelleMin: 1750, pensionMensuelleMax: 2050, tauxRemplacementMin: 0.60 }
+    }
+  ];
+  return <section><h2>Scénarios RREGOP à vérifier</h2>
+    {testScenarios.map(s => <p key={s.id}>{s.nom}</p>)}</section>;
+};
+
+export default RREGOPTestComponent;

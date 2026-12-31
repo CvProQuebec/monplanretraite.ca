@@ -89,24 +89,24 @@ export interface TaxPolicy {
 }
 
 /**
- * 2025 Federal brackets (approx; indexation TBD)
- * Based on recent ranges; adjust with official 2025 thresholds when available.
+ * 2025 Federal brackets
+ * Annual first bracket uses 14.5% for 2025. See WEB-3D/Rapport.md.
  */
 export const FEDERAL_BRACKETS_2025: TaxBracket[] = [
-  { upTo: 55867, rate: 0.15 },
-  { upTo: 111733, rate: 0.205 },
-  { upTo: 173205, rate: 0.26 },
-  { upTo: 246752, rate: 0.29 },
+  { upTo: 57375, rate: 0.145 },
+  { upTo: 114750, rate: 0.205 },
+  { upTo: 177882, rate: 0.26 },
+  { upTo: 253414, rate: 0.29 },
   { upTo: Infinity, rate: 0.33 }
 ];
 
 /**
- * 2025 Québec brackets (approx; indexation TBD)
+ * 2025 Québec brackets
  */
 export const QUEBEC_BRACKETS_2025: TaxBracket[] = [
-  { upTo: 51780, rate: 0.14 },
-  { upTo: 103545, rate: 0.19 },
-  { upTo: 126000, rate: 0.24 },
+  { upTo: 53255, rate: 0.14 },
+  { upTo: 106495, rate: 0.19 },
+  { upTo: 129590, rate: 0.24 },
   { upTo: Infinity, rate: 0.2575 }
 ];
 
@@ -115,17 +115,17 @@ export const QUEBEC_BRACKETS_2025: TaxBracket[] = [
  * Update when official values are published.
  */
 export const CREDITS_2025: NonRefundableCredits = {
-  basicPersonalFederal: 15700, // approx
-  basicPersonalQuebec: 17800,  // approx
-  ageAmountFederal: 8200,      // approx, subject to phase-out
-  ageAmountQuebec: 3200,       // approx, subject to phase-out
+  basicPersonalFederal: 16129, // approx
+  basicPersonalQuebec: 18571,  // approx
+  ageAmountFederal: 9028,      // approx, subject to phase-out
+  ageAmountQuebec: 3906,       // approx, subject to phase-out
   pensionAmountFederal: 2000,
-  pensionAmountQuebec: 2000,
+  pensionAmountQuebec: 3470,
   spouseAmountFederal: 15000,  // approx
   spouseAmountQuebec: 17000,   // approx
   disabilityAmountFederal: 9300, // approx
   disabilityAmountQuebec: 3500,  // approx
-  federalCreditRate: 0.15,
+  federalCreditRate: 0.145,
   quebecCreditRate: 0.15
 };
 
@@ -142,7 +142,7 @@ export const DIVIDENDS_2025: DividendParams = {
  */
 export const OAS_2025: OasParams = {
   annualBenefitMax: 8400,  // approx annual OAS at full
-  recoveryStart: 95323,    // approx 2025 threshold
+  recoveryStart: 93454,    // approx 2025 threshold
   recoveryRate: 0.15
 };
 
@@ -151,8 +151,8 @@ export const OAS_2025: OasParams = {
  * Real GIS depends on marital status, OAS, other income. Keep simple baseline here.
  */
 export const GIS_2025: GisParams = {
-  enabled: true,
-  baseAnnual: 12000,      // baseline for single, no other income (approx)
+  enabled: false,
+  baseAnnual: 0,      // baseline for single, no other income (approx)
   reductionRate: 0.5      // 50% reduction per dollar of income (very rough proxy)
 };
 
@@ -181,24 +181,46 @@ export const TAX_POLICY_2025_QC: TaxPolicy = {
   capitalGainsInclusion: 0.5
 };
 
-export function getBrackets(province: ProvinceCode | string = 'QC', year: number = 2025) {
-  if (province !== 'QC' || year !== 2025) {
-    return {
-      federal: FEDERAL_BRACKETS_2025,
-      provincial: QUEBEC_BRACKETS_2025
-    };
-  }
+// Annual tax assumptions only. Monthly OAS and GIS have separate dated tables.
+export const TAX_POLICY_2026_QC: TaxPolicy = {
+  ...TAX_POLICY_2025_QC, year: 2026,
+  federalBrackets: [
+    {upTo:58523,rate:0.14}, {upTo:117045,rate:0.205}, {upTo:181440,rate:0.26},
+    {upTo:258482,rate:0.29}, {upTo:Infinity,rate:0.33}
+  ],
+  quebecBrackets: [
+    {upTo:54345,rate:0.14}, {upTo:108680,rate:0.19},
+    {upTo:132245,rate:0.24}, {upTo:Infinity,rate:0.2575}
+  ],
+  credits: {...CREDITS_2025, basicPersonalFederal:16452, basicPersonalQuebec:18952,
+    ageAmountFederal:9208,ageAmountQuebec:3986,pensionAmountQuebec:3541,federalCreditRate:0.14},
+  oas: {...OAS_2025,recoveryStart:95323}
+};
 
-  return {
-    federal: TAX_POLICY_2025_QC.federalBrackets,
-    provincial: TAX_POLICY_2025_QC.quebecBrackets
-  };
+export function policyFor(year=2025): TaxPolicy {
+  if (year===2025) return TAX_POLICY_2025_QC;
+  if (year===2026) return TAX_POLICY_2026_QC;
+  throw new RangeError('Unsupported tax year');
 }
 
-export function getCredits(year: number = 2025): NonRefundableCredits {
-  if (year !== 2025) {
-    return CREDITS_2025;
-  }
+export function getBrackets(province: string = 'QC', year=2025) {
+  if (province !== 'QC') throw new RangeError('Unsupported province');
+  // T4127, édition 124, et Finances Québec, paramètres 2027.
+  // Les tranches ne constituent pas une politique complète de prestations.
+  if (year === 2027) return {
+    federal: [
+      {upTo:60044,rate:0.14}, {upTo:120088,rate:0.205}, {upTo:186157,rate:0.26},
+      {upTo:265203,rate:0.29}, {upTo:Infinity,rate:0.33}
+    ],
+    provincial: [
+      {upTo:56055,rate:0.14}, {upTo:112105,rate:0.19},
+      {upTo:136410,rate:0.24}, {upTo:Infinity,rate:0.2575}
+    ]
+  };
+  const p=policyFor(year);
+  return {federal:p.federalBrackets, provincial:p.quebecBrackets};
+}
 
-  return TAX_POLICY_2025_QC.credits;
+export function getCredits(year=2025) {
+  return policyFor(year).credits;
 }

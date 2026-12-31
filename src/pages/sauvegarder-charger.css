@@ -1,0 +1,28 @@
+/* Keep labels legible when text zoom reduces available space. */
+.mpr-backup-page {
+  overflow-wrap: anywhere;
+}
+.mpr-backup-page :is(input, button, label, p) {
+  font-size: max(1rem, 16px);
+}
+.mpr-backup-page button {
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+}
+@media (max-width: 480px) {
+  .mpr-backup-page {
+    padding-inline: 0.5rem;
+  }
+  .mpr-backup-page :is(div, input, button) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .mpr-backup-page .justify-between {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .mpr-backup-page .p-6 {
+    padding: 0.875rem;
+  }
+}

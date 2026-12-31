@@ -19,22 +19,6 @@ function safeParse(raw: string | null) {
   }
 }
 
-function hasMeaningfulData(d: AnyUserData) {
-  if (!d || typeof d !== 'object') return false;
-  const p = d.personal || {};
-  const r = d.retirement || {};
-  const hasIncome =
-    (Array.isArray(p.unifiedIncome1) && p.unifiedIncome1.length > 0) ||
-    (Array.isArray(p.unifiedIncome2) && p.unifiedIncome2.length > 0);
-  const hasInvest =
-    (p.soldeREER1 || 0) > 0 || (p.soldeCELI1 || 0) > 0 || (p.soldeCRI1 || 0) > 0 ||
-    (p.soldeREER2 || 0) > 0 || (p.soldeCELI2 || 0) > 0 || (p.soldeCRI2 || 0) > 0;
-  const hasBenefits =
-    (r.rrqMontantActuel1 || 0) > 0 || (r.rrqMontantActuel2 || 0) > 0 ||
-    !!r.svBiannual1 || !!r.svBiannual2;
-  return hasIncome || hasInvest || hasBenefits;
-}
-
 /**
  * Fusionne data ← defaults, et applique quelques validations simples.
  */
@@ -140,18 +124,15 @@ export const RetirementDataRepository = {
       const sessionParsed = safeParse(sessionStorage.getItem(SESSION_STORAGE_KEY));
       // Politique « aucune donnée conservée »: ne jamais recharger automatiquement
       // depuis localStorage; n'utiliser que la session courante ou des valeurs par défaut.
-      let chosen: AnyUserData = hasMeaningfulData(sessionParsed) ? sessionParsed : defaults;
-
-      // Migration si nécessaire
-      try {
-        if (chosen && DataMigrationService.needsMigration()) {
-          const migrationResult = DataMigrationService.migrateUserData(chosen);
-          if (migrationResult?.success) {
-            DataMigrationService.saveMigratedData(chosen);
-          }
-        }
-      } catch {}
-
+      if (!sessionParsed?.personal || typeof sessionParsed.personal !== 'object' ||
+          Array.isArray(sessionParsed.personal)) return defaults;
+      const chosen = sessionParsed;
+      // Migrate only the in-memory copy, never overwrite the persistent legacy file.
+      if (!Array.isArray(chosen.personal.unifiedIncome1) || !Array.isArray(chosen.personal.unifiedIncome2)) {
+        const copy = structuredClone(chosen);
+        const result = DataMigrationService.migrateUserData(copy, false);
+        if (result.success && !result.errors.length) return mergeAndValidate(defaults, copy);
+      }
       return mergeAndValidate(defaults, chosen);
     } catch {
       return defaults;
@@ -163,9 +144,7 @@ export const RetirementDataRepository = {
    */
   save(data: AnyUserData) {
     // Sauvegarde éphémère uniquement dans la session en cours
-    try {
-      sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(data));
-    } catch {}
+    sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(data));
   },
 
   /**

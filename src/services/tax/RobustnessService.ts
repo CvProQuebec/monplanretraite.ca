@@ -112,7 +112,7 @@ function simulateWithScenario(
     bal = yr.closingBalances;
 
     totalTax += Math.max(0, yr.tax.totalTax || 0);
-    if (yr.tax.netIncome < targetNetAnnual - 50) shortfallYears += 1;
+    if (yr.netCash < targetNetAnnual - 50) shortfallYears += 1;
     if ((yr.tax.oasClawback || 0) > 0) clawbackYears += 1;
     if ((yr.mtrApprox || 0) >= 0.45) highMTRYears += 1;
   }

@@ -440,7 +440,6 @@ const CashWedgeBucketModule: React.FC = () => {
                       </span>
                     </div>
                   </div>
-
-                  <div className="pt-3 border-t">
-                    <h4 className="font-medium mb-2">Investissements suggérés:</h4>
-                    <ul className="text-sm space-y-1 text-gray-600">
+</CardContent></Card></div>)} </TabsContent></Tabs></div>);
+};
+export default CashWedgeBucketModule;

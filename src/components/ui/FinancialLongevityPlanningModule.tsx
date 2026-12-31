@@ -1,3 +1,4 @@
+import { useCalculatorCopy } from '@/features/retirement/translations/calculatorCopy';
 ﻿import React, { useState, useCallback } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -47,6 +48,7 @@ interface LongevityProjection {
 }
 
 const FinancialLongevityPlanningModule: React.FC = () => {
+  const copy = useCalculatorCopy();
   const [data, setData] = useState<LongevityPlanningData>({
     currentAge: 60,
     retirementAge: 65,
@@ -66,17 +68,17 @@ const FinancialLongevityPlanningModule: React.FC = () => {
   const [projection, setProjection] = useState<LongevityProjection | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
 
-  // Calcul de l'espÃ©rance de vie selon les donnÃ©es de Statistique Canada
+  // Calcul de l'espérance de vie selon les données de Statistique Canada
   const calculateLongevityProjection = useCallback(() => {
     setIsCalculating(true);
     
-    // EspÃ©rance de vie de base selon Statistique Canada (2025)
+    // Espérance de vie de base selon Statistique Canada (2025)
     const baseLifeExpectancy = {
       male: 81,
       female: 85
     };
     
-    // Ajustements selon les facteurs de santÃ© et mode de vie
+    // Ajustements selon les facteurs de santé et mode de vie
     const healthAdjustment = {
       excellent: 3,
       good: 0,
@@ -96,7 +98,7 @@ const FinancialLongevityPlanningModule: React.FC = () => {
       'very-active': 3
     };
     
-    // Calcul de l'espÃ©rance de vie ajustÃ©e
+    // Calcul de l'espérance de vie ajustée
     const adjustedLifeExpectancy = baseLifeExpectancy[data.gender] +
       healthAdjustment[data.healthStatus] +
       familyAdjustment[data.familyLongevity] +
@@ -104,10 +106,10 @@ const FinancialLongevityPlanningModule: React.FC = () => {
     
     const retirementDuration = adjustedLifeExpectancy - data.retirementAge;
     
-    // ProbabilitÃ©s de survie selon les tables actuarielles canadiennes
+    // Probabilités de survie selon les tables actuarielles canadiennes
     const calculateSurvivalProbability = (targetAge: number): number => {
       const yearsToTarget = targetAge - data.currentAge;
-      const baseProbability = Math.exp(-yearsToTarget * 0.02); // ModÃ¨le exponentiel simplifiÃ©
+      const baseProbability = Math.exp(-yearsToTarget * 0.02); // Modèle exponentiel simplifié
       
       // Ajustements selon les facteurs personnels
       let adjustment = 1.0;
@@ -122,7 +124,7 @@ const FinancialLongevityPlanningModule: React.FC = () => {
     const probabilityAge95 = calculateSurvivalProbability(95);
     const probabilityAge100 = calculateSurvivalProbability(100);
     
-    // Projection annÃ©e par annÃ©e
+    // Projection année par année
     const yearByYearProjection = [];
     let currentAssets = data.totalAssets;
     const annualExpenses = data.monthlyExpenses * 12;
@@ -149,7 +151,7 @@ const FinancialLongevityPlanningModule: React.FC = () => {
         survivalProbability
       });
       
-      // ArrÃªter si les actifs sont Ã©puisÃ©s
+      // Arrêter si les actifs sont épuisés
       if (currentAssets <= 0) break;
     }
     
@@ -157,7 +159,7 @@ const FinancialLongevityPlanningModule: React.FC = () => {
     const totalRetirementNeeds = annualExpenses * retirementDuration * 
       Math.pow(1 + data.inflationRate / 100, retirementDuration / 2); // Inflation moyenne
     
-    // Ã‰valuation de la suffisance des actifs
+    // Évaluation de la suffisance des actifs
     let assetSufficiency: 'sufficient' | 'marginal' | 'insufficient';
     const assetToNeedsRatio = data.totalAssets / totalRetirementNeeds;
     
@@ -169,49 +171,49 @@ const FinancialLongevityPlanningModule: React.FC = () => {
       assetSufficiency = 'insufficient';
     }
     
-    // Recommandations basÃ©es sur l'analyse
+    // Recommandations basées sur l'analyse
     const recommendations = [];
     const riskFactors = [];
     
     if (adjustedLifeExpectancy > 85) {
       recommendations.push('Planifiez pour une retraite de 25-30 ans minimum');
-      recommendations.push('ConsidÃ©rez une rente viagÃ¨re pour garantir un revenu Ã  vie');
+      recommendations.push('Considérez une rente viagère pour garantir un revenu à vie');
     }
     
     if (probabilityAge90 > 50) {
-      recommendations.push('Forte probabilitÃ© de vivre au-delÃ  de 90 ans - planifiez en consÃ©quence');
-      riskFactors.push('Risque de longÃ©vitÃ© Ã©levÃ©');
+      recommendations.push('Forte probabilité de vivre au-delà de 90 ans - planifiez en conséquence');
+      riskFactors.push('Risque de longévité élevé');
     }
     
     if (assetSufficiency === 'insufficient') {
-      recommendations.push('Vos actifs actuels sont insuffisants - augmentez votre Ã©pargne');
-      recommendations.push('ConsidÃ©rez reporter votre retraite de 2-3 ans');
-      riskFactors.push('Actifs insuffisants pour la durÃ©e de retraite projetÃ©e');
+      recommendations.push('Vos actifs actuels sont insuffisants - augmentez votre épargne');
+      recommendations.push('Considérez reporter votre retraite de 2-3 ans');
+      riskFactors.push('Actifs insuffisants pour la durée de retraite projetée');
     } else if (assetSufficiency === 'marginal') {
-      recommendations.push('Vos actifs sont marginaux - surveillez vos dÃ©penses');
-      recommendations.push('Optimisez votre stratÃ©gie de retrait');
-      riskFactors.push('Marge de sÃ©curitÃ© financiÃ¨re limitÃ©e');
+      recommendations.push('Vos actifs sont marginaux - surveillez vos dépenses');
+      recommendations.push('Optimisez votre stratégie de retrait');
+      riskFactors.push('Marge de sécurité financière limitée');
     }
     
-    // VÃ©rification de la rÃ¨gle des 4 %
+    // Vérification de la règle des 4 %
     const safeWithdrawalRate = (data.monthlyExpenses * 12) / data.totalAssets * 100;
     if (safeWithdrawalRate > 4) {
-      recommendations.push('Votre taux de retrait dÃ©passe la rÃ¨gle des 4 % - risque d\'Ã©puisement');
+      recommendations.push('Votre taux de retrait dépasse la règle des 4 % - risque d\'épuisement');
       riskFactors.push(`Taux de retrait initial de ${safeWithdrawalRate.toFixed(1)} % (>4%)`);
     }
     
     if (data.expectedReturn < data.inflationRate + 2) {
-      recommendations.push('Votre rendement attendu est trop faible face Ã  l\'inflation');
+      recommendations.push('Votre rendement attendu est trop faible face à l\'inflation');
       riskFactors.push('Rendement insuffisant pour maintenir le pouvoir d\'achat');
     }
     
     if (data.hasSpouse) {
-      recommendations.push('Planifiez pour le conjoint survivant - besoins diffÃ©rents');
-      recommendations.push('ConsidÃ©rez l\'assurance vie pour protÃ©ger le conjoint survivant');
+      recommendations.push('Planifiez pour le conjoint survivant - besoins différents');
+      recommendations.push('Considérez l\'assurance vie pour protéger le conjoint survivant');
     }
     
-    recommendations.push('RÃ©visez votre plan tous les 3-5 ans');
-    recommendations.push('Maintenez un fonds d\'urgence sÃ©parÃ© pour les imprÃ©vus');
+    recommendations.push('Révisez votre plan tous les 3-5 ans');
+    recommendations.push('Maintenez un fonds d\'urgence séparé pour les imprévus');
     
     setProjection({
       lifeExpectancy: adjustedLifeExpectancy,
@@ -272,33 +274,33 @@ const FinancialLongevityPlanningModule: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto p-6 space-y-6">
       <GuidedPageIntro
-        eyebrow="LongÃ©vitÃ© financiÃ¨re"
-        title="VÃ©rifier si votre argent peut durer aussi longtemps que vous"
-        description="Cette page estime la durÃ©e possible de votre retraite selon votre Ã¢ge, votre santÃ©, votre mode de vie, vos dÃ©penses et vos actifs. Lâ€™objectif nâ€™est pas de prÃ©dire parfaitement lâ€™avenir, mais de vous donner une marge de sÃ©curitÃ© rÃ©aliste."
+        eyebrow={copy("Longévité financière")}
+        title={copy("Vérifier si votre argent peut durer aussi longtemps que vous")}
+        description={copy("Cette page estime la durée possible de votre retraite selon votre âge, votre santé, votre mode de vie, vos dépenses et vos actifs. L’objectif n’est pas de prédire parfaitement l’avenir, mais de vous donner une marge de sécurité réaliste.")}
         bullets={[
-          'Commencez par votre Ã¢ge de retraite et vos dÃ©penses mensuelles.',
-          'Ajoutez ensuite vos actifs et un rendement prudent.',
-          'Regardez enfin la durÃ©e projetÃ©e et les recommandations de prudence.',
+          copy("Commencez par votre âge de retraite et vos dépenses mensuelles."),
+          copy("Ajoutez ensuite vos actifs et un rendement prudent."),
+          copy("Regardez enfin la durée projetée et les recommandations de prudence."),
         ]}
-        primaryLink={{ label: 'PrÃ©parer mon dossier', href: '/mon-dossier' }}
-        secondaryLink={{ label: 'Voir les outils de revenus', href: '/outils#revenus' }}
+        primaryLink={{ label: copy("Préparer mon dossier"), href: copy("/mon-dossier") }}
+        secondaryLink={{ label: copy("Voir les outils de revenus"), href: copy("/outils#revenus") }}
       />
 
       <div className="text-center space-y-4">
         <div className="flex items-center justify-center gap-2">
           <Clock className="h-8 w-8 text-blue-600" />
           <h1 className="text-3xl font-bold text-gray-900">
-            Faire durer votre argent
+            {copy("Faire durer votre argent")}
           </h1>
         </div>
         <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-          Estimez combien de temps votre argent pourrait durer si votre retraite s'étend sur 25, 30 ou même 35 ans.
+          {copy("Estimez combien de temps votre argent pourrait durer si votre retraite s'étend sur 25, 30 ou même 35 ans.")}
         </p>
         
         <Alert className="max-w-2xl mx-auto">
           <Info className="h-4 w-4" />
           <AlertDescription>
-            <strong>Repère utile :</strong> Une retraite dure souvent plus longtemps qu'on le croit. Pour un couple de 65 ans, il est courant qu'au moins un conjoint vive au-delà de 90 ans.
+            <strong>{copy("Repère utile :")}</strong> {copy("Une retraite dure souvent plus longtemps qu'on le croit. Pour un couple de 65 ans, il est courant qu'au moins un conjoint vive au-delà de 90 ans.")}
           </AlertDescription>
         </Alert>
       </div>
@@ -307,19 +309,19 @@ const FinancialLongevityPlanningModule: React.FC = () => {
         <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="calculator" className="flex items-center gap-2">
             <Target className="h-4 w-4" />
-            Mes chiffres
+            {copy("Mes chiffres")}
           </TabsTrigger>
           <TabsTrigger value="projection" className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4" />
-            Projection
+            {copy("Projection")}
           </TabsTrigger>
           <TabsTrigger value="risks" className="flex items-center gap-2">
             <Shield className="h-4 w-4" />
-            Risques à surveiller
+            {copy("Risques à surveiller")}
           </TabsTrigger>
           <TabsTrigger value="education" className="flex items-center gap-2">
             <Info className="h-4 w-4" />
-            À retenir
+            {copy("À retenir")}
           </TabsTrigger>
         </TabsList>
 
@@ -328,146 +330,146 @@ const FinancialLongevityPlanningModule: React.FC = () => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Calendar className="h-5 w-5" />
-                Vos informations
+                {copy("Vos informations")}
               </CardTitle>
               <CardDescription>
-                Entrez vos renseignements pour voir si votre capital semble suffisant pour une retraite qui peut durer longtemps.
+                {copy("Entrez vos renseignements pour voir si votre capital semble suffisant pour une retraite qui peut durer longtemps.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
-                  <h4 className="font-semibold">Votre profil</h4>
+                  <h4 className="font-semibold">{copy("Votre profil")}</h4>
                   
                   <div>
-                    <Label htmlFor="currentAge">Ã‚ge Actuel</Label>
+                    <Label htmlFor="currentAge">{copy("Âge Actuel")}</Label>
                     <Input
                       id="currentAge"
                       type="number"
                       value={data.currentAge || ''}
                       onChange={(e) => handleInputChange('currentAge', e.target.value)}
-                      placeholder="Ex: 60"
+                      placeholder={copy("Ex: 60")}
                     />
                   </div>
                   
                   <div>
-                    <Label htmlFor="retirementAge">Ã‚ge de Retraite PrÃ©vu</Label>
+                    <Label htmlFor="retirementAge">{copy("Âge de Retraite Prévu")}</Label>
                     <Input
                       id="retirementAge"
                       type="number"
                       value={data.retirementAge || ''}
                       onChange={(e) => handleInputChange('retirementAge', e.target.value)}
-                      placeholder="Ex: 65"
+                      placeholder={copy("Ex: 65")}
                     />
                   </div>
                   
                   <div>
-                    <Label htmlFor="gender">Sexe</Label>
+                    <Label htmlFor="gender">{copy("Sexe")}</Label>
                     <select
                       id="gender"
                       value={data.gender}
                       onChange={(e) => handleSelectChange('gender', e.target.value)}
-                      title="Sexe"
+                      title={copy("Sexe")}
                       className="w-full p-2 border border-gray-300 rounded-md"
                     >
-                      <option value="male">Homme</option>
-                      <option value="female">Femme</option>
+                      <option value="male">{copy("Homme")}</option>
+                      <option value="female">{copy("Femme")}</option>
                     </select>
                   </div>
                   
                   <div>
-                    <Label htmlFor="healthStatus">Ã‰tat de SantÃ©</Label>
+                    <Label htmlFor="healthStatus">{copy("État de Santé")}</Label>
                     <select
                       id="healthStatus"
                       value={data.healthStatus}
                       onChange={(e) => handleSelectChange('healthStatus', e.target.value)}
-                      title="Ã‰tat de santÃ©"
+                      title={copy("État de santé")}
                       className="w-full p-2 border border-gray-300 rounded-md"
                     >
-                      <option value="excellent">Excellent</option>
-                      <option value="good">Bon</option>
-                      <option value="fair">Moyen</option>
-                      <option value="poor">Pauvre</option>
+                      <option value="excellent">{copy("Excellent")}</option>
+                      <option value="good">{copy("Bon")}</option>
+                      <option value="fair">{copy("Moyen")}</option>
+                      <option value="poor">{copy("Pauvre")}</option>
                     </select>
                   </div>
                   
                   <div>
-                    <Label htmlFor="familyLongevity">LongÃ©vitÃ© Familiale</Label>
+                    <Label htmlFor="familyLongevity">{copy("Longévité Familiale")}</Label>
                     <select
                       id="familyLongevity"
                       value={data.familyLongevity}
                       onChange={(e) => handleSelectChange('familyLongevity', e.target.value)}
-                      title="LongÃ©vitÃ© familiale"
+                      title={copy("Longévité familiale")}
                       className="w-full p-2 border border-gray-300 rounded-md"
                     >
-                      <option value="low">Faible (parents dÃ©cÃ©dÃ©s avant 75 ans)</option>
-                      <option value="average">Moyenne (parents dÃ©cÃ©dÃ©s 75-85 ans)</option>
-                      <option value="high">Ã‰levÃ©e (parents dÃ©cÃ©dÃ©s aprÃ¨s 85 ans)</option>
+                      <option value="low">{copy("Faible (parents décédés avant 75 ans)")}</option>
+                      <option value="average">{copy("Moyenne (parents décédés 75-85 ans)")}</option>
+                      <option value="high">{copy("Élevée (parents décédés après 85 ans)")}</option>
                     </select>
                   </div>
                   
                   <div>
-                    <Label htmlFor="lifestyle">Mode de Vie</Label>
+                    <Label htmlFor="lifestyle">{copy("Mode de Vie")}</Label>
                     <select
                       id="lifestyle"
                       value={data.lifestyle}
                       onChange={(e) => handleSelectChange('lifestyle', e.target.value)}
-                      title="Mode de vie"
+                      title={copy("Mode de vie")}
                       className="w-full p-2 border border-gray-300 rounded-md"
                     >
-                      <option value="sedentary">SÃ©dentaire</option>
-                      <option value="active">Actif</option>
-                      <option value="very-active">TrÃ¨s Actif</option>
+                      <option value="sedentary">{copy("Sédentaire")}</option>
+                      <option value="active">{copy("Actif")}</option>
+                      <option value="very-active">{copy("Très Actif")}</option>
                     </select>
                   </div>
                 </div>
                 
                 <div className="space-y-4">
-                  <h4 className="font-semibold">Votre situation financière</h4>
+                  <h4 className="font-semibold">{copy("Votre situation financière")}</h4>
                   
                   <div>
-                    <Label htmlFor="totalAssets">Total des Actifs ($)</Label>
+                    <Label htmlFor="totalAssets">{copy("Total des Actifs ($)")}</Label>
                     <Input
                       id="totalAssets"
                       type="number"
                       value={data.totalAssets || ''}
                       onChange={(e) => handleInputChange('totalAssets', e.target.value)}
-                      placeholder="Ex: 750 000"
+                      placeholder={copy("Ex: 750 000")}
                     />
                   </div>
                   
                   <div>
-                    <Label htmlFor="monthlyExpenses">DÃ©penses Mensuelles PrÃ©vues ($)</Label>
+                    <Label htmlFor="monthlyExpenses">{copy("Dépenses Mensuelles Prévues ($)")}</Label>
                     <Input
                       id="monthlyExpenses"
                       type="number"
                       value={data.monthlyExpenses || ''}
                       onChange={(e) => handleInputChange('monthlyExpenses', e.target.value)}
-                      placeholder="Ex: 4 000"
+                      placeholder={copy("Ex: 4 000")}
                     />
                   </div>
                   
                   <div>
-                    <Label htmlFor="inflationRate">Taux d'Inflation (%)</Label>
+                    <Label htmlFor="inflationRate">{copy("Taux d'Inflation (%)")}</Label>
                     <Input
                       id="inflationRate"
                       type="number"
                       step="0.1"
                       value={data.inflationRate || ''}
                       onChange={(e) => handleInputChange('inflationRate', e.target.value)}
-                      placeholder="Ex: 2.5"
+                      placeholder={copy("Ex: 2.5")}
                     />
                   </div>
                   
                   <div>
-                    <Label htmlFor="expectedReturn">Rendement Attendu (%)</Label>
+                    <Label htmlFor="expectedReturn">{copy("Rendement Attendu (%)")}</Label>
                     <Input
                       id="expectedReturn"
                       type="number"
                       step="0.1"
                       value={data.expectedReturn || ''}
                       onChange={(e) => handleInputChange('expectedReturn', e.target.value)}
-                      placeholder="Ex: 5.0"
+                      placeholder={copy("Ex: 5.0")}
                     />
                   </div>
                   
@@ -477,36 +479,36 @@ const FinancialLongevityPlanningModule: React.FC = () => {
                       id="hasSpouse"
                       checked={data.hasSpouse}
                       onChange={(e) => handleInputChange('hasSpouse', e.target.checked)}
-                      title="J'ai un conjoint"
+                      title={copy("J'ai un conjoint")}
                       className="rounded"
                     />
-                    <Label htmlFor="hasSpouse">J'ai un conjoint</Label>
+                    <Label htmlFor="hasSpouse">{copy("J'ai un conjoint")}</Label>
                   </div>
                   
                   {data.hasSpouse && (
                     <>
                       <div>
-                        <Label htmlFor="spouseAge">Ã‚ge du Conjoint</Label>
+                        <Label htmlFor="spouseAge">{copy("Âge du Conjoint")}</Label>
                         <Input
                           id="spouseAge"
                           type="number"
                           value={data.spouseAge || ''}
                           onChange={(e) => handleInputChange('spouseAge', e.target.value)}
-                          placeholder="Ex: 58"
+                          placeholder={copy("Ex: 58")}
                         />
                       </div>
                       
                       <div>
-                        <Label htmlFor="spouseGender">Sexe du Conjoint</Label>
+                        <Label htmlFor="spouseGender">{copy("Sexe du Conjoint")}</Label>
                         <select
                           id="spouseGender"
                           value={data.spouseGender}
                           onChange={(e) => handleSelectChange('spouseGender', e.target.value)}
-                          title="Sexe du conjoint"
+                          title={copy("Sexe du conjoint")}
                           className="w-full p-2 border border-gray-300 rounded-md"
                         >
-                          <option value="male">Homme</option>
-                          <option value="female">Femme</option>
+                          <option value="male">{copy("Homme")}</option>
+                          <option value="female">{copy("Femme")}</option>
                         </select>
                       </div>
                     </>
@@ -520,7 +522,7 @@ const FinancialLongevityPlanningModule: React.FC = () => {
                 className="w-full"
                 size="lg"
               >
-                {isCalculating ? 'Calcul en cours...' : 'Voir combien de temps votre argent pourrait durer'}
+                {isCalculating ? copy("Calcul en cours...") : copy("Voir combien de temps votre argent pourrait durer")}
               </Button>
             </CardContent>
           </Card>
@@ -530,38 +532,38 @@ const FinancialLongevityPlanningModule: React.FC = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Clock className="h-5 w-5 text-blue-600" />
-                  RÃ©sultats de la Projection
+                  {copy("Résultats de la Projection")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div className="text-center p-4 bg-blue-50 rounded-lg">
                     <div className="text-2xl font-bold text-blue-600">
-                      {projection.lifeExpectancy} ans
+                      {copy(projection.lifeExpectancy)} {copy("ans")}
                     </div>
-                    <div className="text-sm text-gray-600">EspÃ©rance de Vie AjustÃ©e</div>
+                    <div className="text-sm text-gray-600">{copy("Espérance de Vie Ajustée")}</div>
                   </div>
                   
                   <div className="text-center p-4 bg-purple-50 rounded-lg">
                     <div className="text-2xl font-bold text-purple-600">
-                      {projection.retirementDuration} ans
+                      {copy(projection.retirementDuration)} {copy("ans")}
                     </div>
-                    <div className="text-sm text-gray-600">DurÃ©e de Retraite</div>
+                    <div className="text-sm text-gray-600">{copy("Durée de Retraite")}</div>
                   </div>
                   
                   <div className="text-center p-4 bg-orange-50 rounded-lg">
                     <div className="text-2xl font-bold text-orange-600">
                       {projection.probabilityAge90.toFixed(0)} %
                     </div>
-                    <div className="text-sm text-gray-600">ProbabilitÃ© 90 ans</div>
+                    <div className="text-sm text-gray-600">{copy("Probabilité 90 ans")}</div>
                   </div>
                   
                   <div className={`text-center p-4 rounded-lg border ${getSufficiencyBgColor(projection.assetSufficiency)}`}>
                     <div className={`text-2xl font-bold ${getSufficiencyColor(projection.assetSufficiency)}`}>
-                      {projection.assetSufficiency === 'sufficient' ? 'Suffisant' :
-                       projection.assetSufficiency === 'marginal' ? 'Marginal' : 'Insuffisant'}
+                      {projection.assetSufficiency === 'sufficient' ? copy("Suffisant") :
+                       projection.assetSufficiency === 'marginal' ? copy("Marginal") : copy("Insuffisant")}
                     </div>
-                    <div className="text-sm text-gray-600">Suffisance des Actifs</div>
+                    <div className="text-sm text-gray-600">{copy("Suffisance des Actifs")}</div>
                   </div>
                 </div>
                 
@@ -569,7 +571,7 @@ const FinancialLongevityPlanningModule: React.FC = () => {
                   <div className="text-3xl font-bold text-blue-600">
                     {formatCurrency(projection.totalRetirementNeeds)}
                   </div>
-                  <div className="text-sm text-gray-600">Besoins Totaux de Retraite EstimÃ©s</div>
+                  <div className="text-sm text-gray-600">{copy("Besoins Totaux de Retraite Estimés")}</div>
                 </div>
               </CardContent>
             </Card>
@@ -580,9 +582,9 @@ const FinancialLongevityPlanningModule: React.FC = () => {
           {projection && (
             <Card>
               <CardHeader>
-                <CardTitle>Projection AnnÃ©e par AnnÃ©e</CardTitle>
+                <CardTitle>{copy("Projection Année par Année")}</CardTitle>
                 <CardDescription>
-                  Ã‰volution de vos actifs et probabilitÃ©s de survie
+                  {copy("Évolution de vos actifs et probabilités de survie")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -590,19 +592,19 @@ const FinancialLongevityPlanningModule: React.FC = () => {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b">
-                        <th className="text-left p-2">AnnÃ©e</th>
-                        <th className="text-left p-2">Ã‚ge</th>
-                        <th className="text-left p-2">DÃ©penses</th>
-                        <th className="text-left p-2">Valeur Actifs</th>
-                        <th className="text-left p-2">Taux Retrait</th>
-                        <th className="text-left p-2">Prob. Survie</th>
+                        <th className="text-left p-2">{copy("Année")}</th>
+                        <th className="text-left p-2">{copy("Âge")}</th>
+                        <th className="text-left p-2">{copy("Dépenses")}</th>
+                        <th className="text-left p-2">{copy("Valeur Actifs")}</th>
+                        <th className="text-left p-2">{copy("Taux Retrait")}</th>
+                        <th className="text-left p-2">{copy("Prob. Survie")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {projection.yearByYearProjection.slice(0, 15).map((year) => (
                         <tr key={year.year} className="border-b hover:bg-gray-50">
-                          <td className="p-2">{year.year}</td>
-                          <td className="p-2">{year.age}</td>
+                          <td className="p-2">{copy(year.year)}</td>
+                          <td className="p-2">{copy(year.age)}</td>
                           <td className="p-2">{formatCurrency(year.expenses)}</td>
                           <td className="p-2 font-medium">{formatCurrency(year.assetValue)}</td>
                           <td className="p-2">
@@ -626,9 +628,9 @@ const FinancialLongevityPlanningModule: React.FC = () => {
             <>
               <Card>
                 <CardHeader>
-                  <CardTitle>Facteurs de Risque IdentifiÃ©s</CardTitle>
+                  <CardTitle>{copy("Facteurs de Risque Identifiés")}</CardTitle>
                   <CardDescription>
-                    Risques potentiels pour votre sÃ©curitÃ© financiÃ¨re Ã  long terme
+                    {copy("Risques potentiels pour votre sécurité financière à long terme")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -636,7 +638,7 @@ const FinancialLongevityPlanningModule: React.FC = () => {
                     {projection.riskFactors.map((risk, index) => (
                       <div key={index} className="flex items-start gap-2 p-3 bg-red-50 rounded-lg">
                         <Shield className="h-4 w-4 text-red-600 mt-0.5 flex-shrink-0" />
-                        <span className="text-sm">{risk}</span>
+                        <span className="text-sm">{copy(risk)}</span>
                       </div>
                     ))}
                   </div>
@@ -645,9 +647,9 @@ const FinancialLongevityPlanningModule: React.FC = () => {
               
               <Card>
                 <CardHeader>
-                  <CardTitle>Actions à envisager</CardTitle>
+                  <CardTitle>{copy("Actions à envisager")}</CardTitle>
                   <CardDescription>
-                    Quelques pistes concrètes si votre marge de sécurité semble mince.
+                    {copy("Quelques pistes concrètes si votre marge de sécurité semble mince.")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -655,7 +657,7 @@ const FinancialLongevityPlanningModule: React.FC = () => {
                     {projection.recommendations.map((rec, index) => (
                       <div key={index} className="flex items-start gap-2 p-3 bg-blue-50 rounded-lg">
                         <Target className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                        <span className="text-sm">{rec}</span>
+                        <span className="text-sm">{copy(rec)}</span>
                       </div>
                     ))}
                   </div>
@@ -668,81 +670,73 @@ const FinancialLongevityPlanningModule: React.FC = () => {
         <TabsContent value="education" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>À retenir</CardTitle>
+              <CardTitle>{copy("À retenir")}</CardTitle>
               <CardDescription>
-                Les repères les plus utiles pour planifier une retraite qui peut durer longtemps.
+                {copy("Les repères les plus utiles pour planifier une retraite qui peut durer longtemps.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-4">
-                <h4 className="font-semibold text-lg">DonnÃ©es de Statistique Canada</h4>
+                <h4 className="font-semibold text-lg">{copy("Données de Statistique Canada")}</h4>
                 
                 <div className="p-4 bg-blue-50 rounded-lg">
-                  <h5 className="font-medium">EspÃ©rance de Vie Actuelle</h5>
+                  <h5 className="font-medium">{copy("Espérance de Vie Actuelle")}</h5>
                   <p className="text-sm text-gray-600 mt-2">
-                    Hommes : 81 ans | Femmes : 85 ans. Ces chiffres continuent d'augmenter 
-                    grÃ¢ce aux progrÃ¨s mÃ©dicaux et aux meilleures habitudes de vie.
+                    {copy("Hommes : 81 ans | Femmes : 85 ans. Ces chiffres continuent d'augmenter grâce aux progrès médicaux et aux meilleures habitudes de vie.")}
                   </p>
                 </div>
                 
                 <div className="p-4 bg-green-50 rounded-lg">
-                  <h5 className="font-medium">ProbabilitÃ©s de LongÃ©vitÃ©</h5>
+                  <h5 className="font-medium">{copy("Probabilités de Longévité")}</h5>
                   <p className="text-sm text-gray-600 mt-2">
-                    Pour un couple de 65 ans : 50% de chance qu'un conjoint vive au-delÃ  de 90 ans, 
-                    25% de chance qu'un conjoint vive au-delÃ  de 95 ans.
+                    {copy("Pour un couple de 65 ans : 50% de chance qu'un conjoint vive au-delà de 90 ans, 25% de chance qu'un conjoint vive au-delà de 95 ans.")}
                   </p>
                 </div>
                 
                 <div className="p-4 bg-yellow-50 rounded-lg">
-                  <h5 className="font-medium">Impact sur la Planification</h5>
+                  <h5 className="font-medium">{copy("Impact sur la Planification")}</h5>
                   <p className="text-sm text-gray-600 mt-2">
-                    Une retraite peut durer 25-35 ans. Vos actifs doivent Ãªtre suffisants 
-                    pour maintenir votre niveau de vie pendant toute cette pÃ©riode.
+                    {copy("Une retraite peut durer 25-35 ans. Vos actifs doivent être suffisants pour maintenir votre niveau de vie pendant toute cette période.")}
                   </p>
                 </div>
                 
                 <div className="p-4 bg-red-50 rounded-lg">
-                  <h5 className="font-medium">RÃ¨gle des 4%</h5>
+                  <h5 className="font-medium">{copy("Règle des 4%")}</h5>
                   <p className="text-sm text-gray-600 mt-2">
-                    La rÃ¨gle des 4 % suggÃ¨re qu'un taux de retrait initial de 4% de vos actifs 
-                    devrait permettre de maintenir votre capital pendant 30 ans.
+                    {copy("La règle des 4 % suggère qu'un taux de retrait initial de 4% de vos actifs devrait permettre de maintenir votre capital pendant 30 ans.")}
                   </p>
                 </div>
               </div>
               
               <div className="space-y-4">
-                <h4 className="font-semibold text-lg">StratÃ©gies de Protection</h4>
+                <h4 className="font-semibold text-lg">{copy("Stratégies de Protection")}</h4>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 border rounded-lg">
-                    <h5 className="font-medium text-blue-600">Rente ViagÃ¨re</h5>
+                    <h5 className="font-medium text-blue-600">{copy("Rente Viagère")}</h5>
                     <p className="text-sm text-gray-600 mt-2">
-                      Garantit un revenu Ã  vie, Ã©limine le risque de longÃ©vitÃ©. 
-                      ConsidÃ©rez pour 25-30% de vos actifs.
+                      {copy("Garantit un revenu à vie, élimine le risque de longévité. Considérez pour 25-30% de vos actifs.")}
                     </p>
                   </div>
                   
                   <div className="p-4 border rounded-lg">
-                    <h5 className="font-medium text-blue-600">Diversification Temporelle</h5>
+                    <h5 className="font-medium text-blue-600">{copy("Diversification Temporelle")}</h5>
                     <p className="text-sm text-gray-600 mt-2">
-                      RÃ©partissez vos actifs selon diffÃ©rents horizons : court terme (liquiditÃ©s), 
-                      moyen terme (obligations), long terme (actions).
+                      {copy("Répartissez vos actifs selon différents horizons : court terme (liquidités), moyen terme (obligations), long terme (actions).")}
                     </p>
                   </div>
                   
                   <div className="p-4 border rounded-lg">
-                    <h5 className="font-medium text-blue-600">Assurance Vie</h5>
+                    <h5 className="font-medium text-blue-600">{copy("Assurance Vie")}</h5>
                     <p className="text-sm text-gray-600 mt-2">
-                      ProtÃ¨ge le conjoint survivant en cas de dÃ©cÃ¨s prÃ©maturÃ©. 
-                      ParticuliÃ¨rement important si un conjoint a une pension rÃ©duite.
+                      {copy("Protège le conjoint survivant en cas de décès prématuré. Particulièrement important si un conjoint a une pension réduite.")}
                     </p>
                   </div>
                   
                   <div className="p-4 border rounded-lg">
-                    <h5 className="font-medium text-blue-600">FlexibilitÃ© des DÃ©penses</h5>
+                    <h5 className="font-medium text-blue-600">{copy("Flexibilité des Dépenses")}</h5>
                     <p className="text-sm text-gray-600 mt-2">
-                      Planifiez des dÃ©penses variables : plus Ã©levÃ©es en dÃ©but de retraite, 
-                      rÃ©duites en fin de vie.
+                      {copy("Planifiez des dépenses variables : plus élevées en début de retraite, réduites en fin de vie.")}
                     </p>
                   </div>
                 </div>
@@ -751,7 +745,7 @@ const FinancialLongevityPlanningModule: React.FC = () => {
               <Alert>
                 <Info className="h-4 w-4" />
                 <AlertDescription>
-                  <strong>À retenir :</strong> Personne ne sait combien d'années durera sa retraite. Mieux vaut prévoir large, puis revoir le plan régulièrement selon votre santé, vos dépenses et vos revenus.
+                  <strong>{copy("À retenir :")}</strong> {copy("Personne ne sait combien d'années durera sa retraite. Mieux vaut prévoir large, puis revoir le plan régulièrement selon votre santé, vos dépenses et vos revenus.")}
                 </AlertDescription>
               </Alert>
             </CardContent>
@@ -759,12 +753,12 @@ const FinancialLongevityPlanningModule: React.FC = () => {
         </TabsContent>
       </Tabs>
       <NextStepPanel
-        title="Prochaine Ã©tape"
-        text="Si votre marge de sÃ©curitÃ© semble faible, reliez maintenant cette projection Ã  votre budget, Ã  vos retraits et Ã  votre dossier pour voir quelles dÃ©cisions peuvent amÃ©liorer la situation."
-        primaryLabel="PrÃ©parer mon dossier"
-        primaryHref="/mon-dossier"
-        secondaryLabel="Voir mon budget"
-        secondaryHref="/mon-budget"
+        title={copy("Prochaine étape")}
+        text={copy("Si votre marge de sécurité semble faible, reliez maintenant cette projection à votre budget, à vos retraits et à votre dossier pour voir quelles décisions peuvent améliorer la situation.")}
+        primaryLabel={copy("Préparer mon dossier")}
+        primaryHref={copy("/mon-dossier")}
+        secondaryLabel={copy("Voir mon budget")}
+        secondaryHref={copy("/mon-budget")}
       />
     </div>
   );

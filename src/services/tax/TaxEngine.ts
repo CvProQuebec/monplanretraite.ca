@@ -5,7 +5,7 @@
  * Responsibilities:
  * - Compute annual tax for a household (single or couple simplified later)
  * - Handle: ordinary income, eligible/non-eligible dividends, capital gains inclusion,
- *          basic non-refundable credits (basic, age, pension), OAS clawback, GIS proxy,
+ *          basic non-refundable credits (basic, age, pension), OAS clawback, confirmed GIS,
  *          Quebec + Federal brackets
  * - Provide a simple MTR approximation by delta (+$100 ordinary income)
  *
@@ -14,7 +14,7 @@
  */
 
 import {
-  TAX_POLICY_2025_QC,
+  policyFor, getBrackets,
   type TaxPolicy,
   type TaxBracket,
   type ProvinceCode
@@ -22,7 +22,33 @@ import {
 
 export type FilingStatus = 'single' | 'couple'; // v1 focuses on 'single'; couple support can extend later
 
+// Public numeric inputs are annual CAD. Convert monthly amounts at the boundary.
+export function annualAmount(value: number, period: 'monthly' | 'annual'): number {
+  if (!Number.isFinite(value) || value < 0 || !['monthly', 'annual'].includes(period)) {
+    throw new RangeError('Expected a non-negative CAD amount and a period');
+  }
+  const result = period === 'monthly' ? value * 12 : value;
+  if (!Number.isFinite(result)) throw new RangeError('Annual amount out of range');
+  return result;
+}
+
+export function rateFraction(value: number, unit: 'fraction' | 'percent'): number {
+  const rate = unit === 'percent' ? value / 100 : value;
+  if (!Number.isFinite(value) || rate < 0 || rate > 1 || !['percent', 'fraction'].includes(unit)) {
+    throw new RangeError('Invalid tax bracket rate');
+  }
+  return rate;
+}
+
+function optionalAnnual(value?: number): number {
+  return value === undefined ? 0 : annualAmount(value, 'annual');
+}
+
 export interface IncomeInputs {
+  taxYear?: number;
+  // Recorded annual non-taxable supplement only, never infer it from taxable income.
+  confirmedGIS?: number;
+  spouseNetIncome?: number;
   // Ordinary income (employment, interest, pensions not specially treated below)
   ordinaryIncome: number;
 
@@ -53,6 +79,8 @@ export interface IncomeInputs {
 }
 
 export interface TaxResult {
+  taxYear: number;
+  quebecAbatement: number;
   taxableFederal: number;
   taxableQuebec: number;
 
@@ -66,10 +94,10 @@ export interface TaxResult {
   quebecTaxAfterCredits: number;
 
   oasClawback: number; // recovered from OAS
-  gisBenefit: number;  // positive if eligible (proxy)
+  gisBenefit: number;  // confirmed annual amount
 
   totalTax: number;    // fed + qc + oasClawback - gis (GIS reduces net tax effect)
-  netIncome: number;   // gross income + gis - oasClawback - totalTax
+  netIncome: number;   // gross income - totalTax (already includes GIS and recovery)
 
   breakdown: {
     grossIncome: number;
@@ -89,18 +117,33 @@ export interface MTRApprox {
   marginalRate: number; // (tax(withDelta) - tax(base)) / delta
 }
 
-const policy: TaxPolicy = TAX_POLICY_2025_QC;
+
 
 /**
  * Compute federal/provincial (QC) tax on a taxable base using brackets.
  */
+/** Independent taxable bases. No credits, abatement, recovery or benefits. */
+export function compareTaxBrackets(year: number, federalBase: number, quebecBase: number, netIncome?: number) {
+  const { federal, provincial } = getBrackets('QC', year);
+  const fed = annualAmount(federalBase, 'annual');
+  const qc = annualAmount(quebecBase, 'annual');
+  const basicFederal = year === 2027 && netIncome !== undefined
+    ? 16879 - 1665 * clamp((annualAmount(netIncome, 'annual') - 186157) / 79046, 0, 1) : undefined;
+  return {
+    year, scope: 'beforeCredits' as const,
+    federal: Math.round(taxFromBrackets(fed, federal) * 100) / 100,
+    quebec: Math.round(taxFromBrackets(qc, provincial) * 100) / 100,
+    basicFederal, basicQuebec: year === 2027 ? 19549 : undefined
+  };
+}
+
 function taxFromBrackets(taxable: number, brackets: TaxBracket[]): number {
   let tax = 0;
   let prev = 0;
   for (const b of brackets) {
     const upper = b.upTo;
     const slice = Math.max(0, Math.min(taxable, upper) - prev);
-    tax += slice * b.rate;
+    tax += slice * rateFraction(b.rate, 'fraction');
     prev = upper;
     if (taxable <= upper) break;
   }
@@ -128,7 +171,7 @@ function clamp(x: number, lo: number, hi: number): number {
 /**
  * Build taxable incomes per system (federal/provincial) including gross-ups/partial inclusion rules.
  */
-function buildTaxableAmounts(input: IncomeInputs): {
+function buildTaxableAmounts(input: IncomeInputs, policy: TaxPolicy): {
   grossIncome: number;
   ordinary: number;
   eligibleDivGrossed: number;
@@ -138,21 +181,21 @@ function buildTaxableAmounts(input: IncomeInputs): {
   oas: number;
 } {
   const p = policy;
-  const ordinary = Math.max(0, Number(input.ordinaryIncome) || 0)
-    + Math.max(0, Number(input.rrspWithdrawals) || 0)
-    + Math.max(0, Number(input.rrifWithdrawals) || 0)
-    + Math.max(0, Number(input.eligiblePensionIncome) || 0);
+  const ordinary = annualAmount(input.ordinaryIncome, 'annual')
+    + optionalAnnual(input.rrspWithdrawals)
+    + optionalAnnual(input.rrifWithdrawals)
+    + optionalAnnual(input.eligiblePensionIncome);
 
-  const cpp = Math.max(0, Number(input.cpp) || 0);
-  const oas = Math.max(0, Number(input.oas) || 0);
+  const cpp = optionalAnnual(input.cpp);
+  const oas = optionalAnnual(input.oas);
 
-  const eligDiv = Math.max(0, Number(input.eligibleDividends) || 0);
-  const nonEligDiv = Math.max(0, Number(input.nonEligibleDividends) || 0);
+  const eligDiv = optionalAnnual(input.eligibleDividends);
+  const nonEligDiv = optionalAnnual(input.nonEligibleDividends);
 
   const eligGrossed = eligDiv * (1 + p.dividends.eligible.grossUp);
   const nonEligGrossed = nonEligDiv * (1 + p.dividends.nonEligible.grossUp);
 
-  const capG = Math.max(0, Number(input.capitalGains) || 0);
+  const capG = optionalAnnual(input.capitalGains);
   const capGTaxable = capG * p.capitalGainsInclusion;
 
   const grossIncome =
@@ -176,30 +219,30 @@ function buildTaxableAmounts(input: IncomeInputs): {
  */
 function computeCreditBase(
   taxableForCredits: number,
-  age?: number,
-  eligiblePensionIncome?: number,
-  which: 'federal' | 'qc' = 'federal'
+  age: number,
+  eligiblePensionIncome: number | undefined,
+  which: 'federal' | 'qc',
+  policy: TaxPolicy, spouseNet?: number
 ): number {
   const c = policy.credits;
-  const base =
-    (which === 'federal' ? c.basicPersonalFederal : c.basicPersonalQuebec) +
-    (age && age >= 65 ? (which === 'federal' ? c.ageAmountFederal : c.ageAmountQuebec) : 0) +
-    (eligiblePensionIncome && eligiblePensionIncome > 0
-      ? (which === 'federal' ? c.pensionAmountFederal : c.pensionAmountQuebec)
-      : 0);
-
-  // Simple phase-out for federal age amount starting at ~$42k (approx), eliminate by ~$100k.
-  if (age && age >= 65 && which === 'federal') {
-    const start = 42000;
-    const end = 100000;
-    if (taxableForCredits > start) {
-      const factor = clamp(1 - (taxableForCredits - start) / (end - start), 0, 1);
-      const reduction = c.ageAmountFederal * (1 - factor);
-      return Math.max(0, base - reduction);
-    }
+  const senior = age !== undefined && age >= 65;
+  const pension = eligiblePensionIncome ?? 0;
+  const historical = policy.year === 2025;
+  if (which === 'federal') {
+    const lower = historical ? 177882 : 181440;
+    const upper = historical ? 253414 : 258482;
+    const minimum = historical ? 14538 : 14829;
+    const basic = c.basicPersonalFederal - (c.basicPersonalFederal-minimum)
+      * clamp((taxableForCredits-lower)/(upper-lower),0,1);
+    const reduction = Math.max(0,taxableForCredits-(historical?45522:46432))*0.15;
+    return basic + (senior ? Math.max(0,c.ageAmountFederal-reduction) : 0)
+      + Math.min(pension,c.pensionAmountFederal);
   }
-
-  return Math.max(0, base);
+  // Only this person's age and eligible pension, with no interspousal transfer.
+  if (spouseNet === undefined) return c.basicPersonalQuebec;
+  const family = taxableForCredits + spouseNet;
+  const amount = (senior ? c.ageAmountQuebec : 0) + Math.min(pension*1.25,c.pensionAmountQuebec);
+  return c.basicPersonalQuebec + Math.max(0,amount - Math.max(0,family-(historical?42090:42955))*0.1875);
 }
 
 /**
@@ -207,7 +250,7 @@ function computeCreditBase(
  */
 function computeDividendCredits(
   eligibleGrossed: number,
-  nonEligibleGrossed: number
+  nonEligibleGrossed: number, policy: TaxPolicy
 ): { federal: number; qc: number } {
   const d = policy.dividends;
   const fed = eligibleGrossed * d.eligible.fedCredit + nonEligibleGrossed * d.nonEligible.fedCredit;
@@ -220,6 +263,7 @@ function computeDividendCredits(
  * Uses 'net income for OAS' proxy = ordinary + grossed dividends + taxable CG + CPP + OAS.
  */
 function computeOasClawback(
+  policy: TaxPolicy,
   taxableComponents: ReturnType<typeof buildTaxableAmounts>
 ): number {
   const oasParams = policy.oas;
@@ -238,38 +282,22 @@ function computeOasClawback(
 }
 
 /**
- * GIS proxy: baseline minus reductionRate * other income (excluding OAS itself ideally).
- * Very approximate. Floor at 0.
- */
-function computeGisProxy(
-  taxableComponents: ReturnType<typeof buildTaxableAmounts>
-): number {
-  const g = policy.gis;
-  if (!g.enabled) return 0;
-  const otherIncome =
-    taxableComponents.ordinary +
-    taxableComponents.eligibleDivGrossed +
-    taxableComponents.nonEligibleDivGrossed +
-    taxableComponents.capGainsTaxable +
-    taxableComponents.cpp; // exclude OAS for reduction baseline
-  const reduced = Math.max(0, g.baseAnnual - g.reductionRate * otherIncome);
-  return reduced;
-}
-
-/**
  * Compute full tax result for the year for a single filer in QC.
  * Couple support to extend later (splitting etc.).
  */
 export function computeTaxYear(input: IncomeInputs): TaxResult {
-  const age = input.age ?? 70;
-  const status = input.status ?? 'single';
+  const policy = policyFor(input.taxYear);
+  const age = input.age === undefined ? 0 : input.age;
+  if (!Number.isFinite(age) || age < 0) throw new RangeError('Invalid age');
+  const spouse = input.status === 'couple' ? input.spouseNetIncome : 0;
+  if (spouse !== undefined) annualAmount(spouse,'annual');
   const province = input.province ?? 'QC';
 
   if (province !== 'QC') {
     throw new Error('Only QC policy is configured in v1.');
   }
 
-  const comp = buildTaxableAmounts(input);
+  const comp = buildTaxableAmounts(input, policy);
 
   // Taxable income (federal/provincial) base:
   const taxableFed =
@@ -282,38 +310,36 @@ export function computeTaxYear(input: IncomeInputs): TaxResult {
   const quebecBefore = taxFromBrackets(taxableQc, policy.quebecBrackets);
 
   // Non-refundable credits bases and application
-  const creditBaseFed = computeCreditBase(taxableFed, age, input.eligiblePensionIncome, 'federal');
-  const creditBaseQc = computeCreditBase(taxableQc, age, input.eligiblePensionIncome, 'qc');
+  const creditBaseFed = computeCreditBase(taxableFed, age, input.eligiblePensionIncome, 'federal', policy);
+  const creditBaseQc = computeCreditBase(taxableQc, age, input.eligiblePensionIncome, 'qc', policy, spouse);
 
   const crFed = applyNonRefundableCredits(federalBefore, creditBaseFed, policy.credits.federalCreditRate);
   const crQc = applyNonRefundableCredits(quebecBefore, creditBaseQc, policy.credits.quebecCreditRate);
 
   // Dividend credits reduce tax further (post non-refundable credits)
-  const divCred = computeDividendCredits(comp.eligibleDivGrossed, comp.nonEligibleDivGrossed);
+  const divCred = computeDividendCredits(comp.eligibleDivGrossed, comp.nonEligibleDivGrossed, policy);
 
-  const federalAfter = Math.max(0, crFed.taxAfter - divCred.federal);
+  const federalBasic = Math.max(0, crFed.taxAfter - divCred.federal);
+  const quebecAbatement = federalBasic * 0.165;
+  const federalAfter = federalBasic - quebecAbatement;
   const quebecAfter = Math.max(0, crQc.taxAfter - divCred.qc);
 
   // OAS clawback
-  const oasClawback = computeOasClawback(comp);
+  const oasClawback = computeOasClawback(policy,comp);
 
-  // GIS proxy
-  const gis = computeGisProxy(comp);
+  const gis = optionalAnnual(input.confirmedGIS);
+  if (gis > 0 && (age < 65 || comp.oas <= 0)) throw new RangeError('GIS requires OAS and age 65+');
 
   const totalTax = federalAfter + quebecAfter + oasClawback - gis;
 
-  const netIncome =
-    comp.ordinary +
-    input.eligiblePensionIncome! +
-    comp.cpp +
-    (comp.oas - oasClawback) +
-    (input.eligibleDividends || 0) +
-    (input.nonEligibleDividends || 0) +
-    (input.capitalGains || 0) -
-    (federalAfter + quebecAfter) +
-    gis;
+  // The gross amount already includes eligible pensions and both withdrawals.
+  const netIncome = comp.grossIncome - totalTax;
+  if (![taxableFed, taxableQc, totalTax, netIncome].every(Number.isFinite)) {
+    throw new RangeError('Non-finite annual result');
+  }
 
   return {
+    taxYear: policy.year, quebecAbatement,
     taxableFederal: taxableFed,
     taxableQuebec: taxableQc,
     federalTaxBeforeCredits: federalBefore,
@@ -343,12 +369,16 @@ export function computeTaxYear(input: IncomeInputs): TaxResult {
  * Approximate MTR by adding +delta to ordinary income and recomputing taxes.
  */
 export function approxMTR(input: IncomeInputs, delta: number = 100): MTRApprox {
+  if (!Number.isFinite(delta) || delta <= 0 || input.ordinaryIncome + delta === input.ordinaryIncome) {
+    throw new RangeError('Expected a positive annual increment');
+  }
   const base = computeTaxYear(input);
   const withDelta = computeTaxYear({
     ...input,
-    ordinaryIncome: Math.max(0, (input.ordinaryIncome || 0) + delta)
+    ordinaryIncome: input.ordinaryIncome + delta
   });
   const dTax = withDelta.totalTax - base.totalTax;
+  if (!Number.isFinite(dTax / delta)) throw new RangeError('Invalid marginal rate');
   return {
     base,
     withDelta,

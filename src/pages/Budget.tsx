@@ -1,3 +1,4 @@
+import { Link as PayrollLink } from 'react-router-dom';
 ﻿import React, { useState, useEffect, lazy, Suspense } from 'react';
 
 /* CSS pour disposition 3 colonnes des dÃ©penses */
@@ -511,7 +512,6 @@ const Budget: React.FC = () => {
         // Appliquer Ã  userData.cashflow[key]
         try {
           updateUserData('cashflow', { [key]: Math.max(0, Math.round(monthly)) } as any);
-          console.log('💾 Budget sauvegardé avec succès:', result.filename);
         } catch (e) {
           console.error('âŒ Erreur de propagation vers cashflow:', e);
         }
@@ -569,7 +569,6 @@ const Budget: React.FC = () => {
       const result = await EnhancedSaveManager.saveWithDialog({...userData, personal: {...userData.personal, budgetData, budgetSettings, budgetLinks, netWorth, netWorthSnapshots}}, { includeTimestamp: true });
       
       if (result.success) {
-        console.log('💾 Budget sauvegardé avec succès:', result.filename);
         // Gamification: journaliser et rÃ©compenser l'action
         try {
           const g = GamificationService.getInstance();
@@ -672,11 +671,11 @@ const Budget: React.FC = () => {
         const dueISO = (f as any)?.dueDate?.slice(0, 10);
         if (!dueISO) continue;
         try {
-          NotificationSchedulerService.scheduleWithdrawalNotice(scenarioId, dueISO, {
+          NotificationSchedulerService.scheduleSeries({
+            type: 'WITHDRAWAL_NOTICE', scenarioId, targetDateISO: dueISO,
             leads: [90, 60, 30],
-            channels: ['inapp'],
-            titleOverride: isFrench ? 'Rappel objectif planifiÃ©' : 'Planned goal reminder',
-            messageOverride: isFrench ? `PrÃ©parez: ${f.name} (Ã©chÃ©ance ${dueISO})` : `Prepare: ${f.name} (due ${dueISO})`
+            title: isFrench ? 'Rappel objectif planifiÃ©' : 'Planned goal reminder',
+            message: isFrench ? `PrÃ©parez: ${f.name} (Ã©chÃ©ance ${dueISO})` : `Prepare: ${f.name} (due ${dueISO})`
           });
           scheduled++;
         } catch (err) {
@@ -703,13 +702,10 @@ const Budget: React.FC = () => {
       NotificationSchedulerService.scheduleSeries({
         type: 'WITHDRAWAL_NOTICE',
         scenarioId,
-        targetDate: targetISO,
-        options: {
+        targetDateISO: targetISO,
           leads: [7, 1],
-          channels: ['inapp'],
-          titleOverride: isFrench ? 'Rappel fin de mois (Budget)' : 'Month-end reminder (Budget)',
-          messageOverride: isFrench ? 'RÃ©visez vos dÃ©penses et sauvegardez votre budget.' : 'Review expenses and save your budget.'
-        }
+          title: isFrench ? 'Rappel fin de mois (Budget)' : 'Month-end reminder (Budget)',
+          message: isFrench ? 'RÃ©visez vos dÃ©penses et sauvegardez votre budget.' : 'Review expenses and save your budget.'
       });
       alert(isFrench ? 'Rappels fin de mois programmÃ©s (J-7 et J-1).' : 'Month-end reminders scheduled (D-7 and D-1).');
     } catch (e) {
@@ -844,6 +840,12 @@ const Budget: React.FC = () => {
       </>
     );
   }
+
+  if (incomeData.payrollPending) return <div role="alert" className="p-6 text-lg">
+    <p>{isFrench ? 'Budget en attente. Vérifiez les dates, les montants et les fréquences de paie avant le calcul.'
+      : 'Budget pending. Check pay dates, amounts and frequencies before calculating.'}</p>
+    <PayrollLink className="underline" to={isFrench ? "/mes-revenus" : "/my-income"}>{isFrench ? 'Vérifier mes revenus' : 'Review my income'}</PayrollLink>
+  </div>;
 
   return (
     <div className="senior-layout min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 text-gray-900">
@@ -1476,10 +1478,8 @@ const Budget: React.FC = () => {
             <LearningModule 
               moduleId="budget-fundamentals"
               onComplete={() => {
-                console.log('💾 Budget sauvegardé avec succès:', result.filename);
               }}
               onClose={() => {
-                console.log('💾 Budget sauvegardé avec succès:', result.filename);
               }}
             />
           </TabsContent>

@@ -1,3 +1,4 @@
+import { ageInMonths, estimateRRQ } from '../services/PensionTiming';
 // src/features/retirement/components/RRQQuickCompare.tsx
 import React, { useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -14,41 +15,12 @@ const formatCurrencyEN = (value: number) =>
     isFinite(value) ? value : 0
   );
 
-function calcAge(dateISO?: string): number {
-  if (!dateISO) return 0;
-  const birth = new Date(dateISO);
-  const today = new Date();
-  let age = today.getFullYear() - birth.getFullYear();
-  const m = today.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
-  return Math.max(0, age);
+function calcAge(dateISO?: string) {
+  return ageInMonths(dateISO)/12;
 }
 
-// Approximate CPP/RRQ uplift rules used in prior service logic (educational quick compare)
-// - Reduction: 0.6% per month before 65
-// - Uplift: 0.7% per month after 65 (up to 72 here as per project spec)
-function estimateAtAgeFromKnown(currentAge: number, knownMonthlyAtCurrent: number, targetAge: number): number {
-  if (!knownMonthlyAtCurrent || currentAge <= 0 || targetAge <= 0) return 0;
-
-  let baseAt65 = knownMonthlyAtCurrent;
-  if (currentAge < 65) {
-    const monthsTo65 = (65 - currentAge) * 12;
-    const reduction = monthsTo65 * 0.006; // 0.6%/mo before 65
-    baseAt65 = knownMonthlyAtCurrent / (1 - reduction);
-  } else if (currentAge > 65) {
-    const monthsAfter65 = (currentAge - 65) * 12;
-    const uplift = monthsAfter65 * 0.007; // 0.7%/mo after 65
-    baseAt65 = knownMonthlyAtCurrent / (1 + uplift);
-  }
-
-  if (targetAge === 65) return baseAt65;
-  if (targetAge > 65) {
-    const months = (targetAge - 65) * 12;
-    return baseAt65 * (1 + 0.007 * months);
-  } else {
-    const months = (65 - targetAge) * 12;
-    return baseAt65 * (1 - 0.006 * months);
-  }
+function estimateAtAgeFromKnown(currentAge: number, knownMonthlyAtCurrent: number, targetAge: number) {
+  return estimateRRQ(currentAge, knownMonthlyAtCurrent, targetAge);
 }
 
 export default function RRQQuickCompare() {
@@ -59,8 +31,8 @@ export default function RRQQuickCompare() {
   const age1 = useMemo(() => calcAge(userData?.personal?.naissance1), [userData?.personal?.naissance1]);
   const age2 = useMemo(() => calcAge(userData?.personal?.naissance2), [userData?.personal?.naissance2]);
 
-  const now1 = userData?.retirement?.rrqMontantActuel1 || 0; // monthly
-  const now2 = userData?.retirement?.rrqMontantActuel2 || 0;
+  const now1 = userData?.retirement?.rrqMontantActuel1 ?? 0; // monthly
+  const now2 = userData?.retirement?.rrqMontantActuel2 ?? 0;
   const nowTotal = now1 + now2;
 
   // Prefer provided 70 amounts if present, else estimate
@@ -76,13 +48,26 @@ export default function RRQQuickCompare() {
   // Simple break-even (years) based on monthly differences (educational)
   const delta70 = at70 - nowTotal;
   const delta72 = at72 - nowTotal;
-  // Assume 12 months per year, rough threshold of "foregone months until 70/72"
-  const monthsForegone70 = Math.max(0, (70 - Math.max(age1, age2)) * 12);
-  const monthsForegone72 = Math.max(0, (72 - Math.max(age1, age2)) * 12);
-  const beYears70 = delta70 > 0 ? Math.ceil((nowTotal * monthsForegone70) / (delta70 * 12)) : null;
-  const beYears72 = delta72 > 0 ? Math.ceil((nowTotal * monthsForegone72) / (delta72 * 12)) : null;
+  // Different start dates do not imply one household break-even date.
+  const comparable = !now1 || !now2 || age1 === age2;
+  const age = now1 ? age1 : age2;
+  const years = (target:number, delta:number) => comparable && delta>0 && age<target
+    ? Math.ceil(nowTotal * Math.round((target-age)*12) / (delta*12)) : null;
+  const beYears70 = years(70,delta70);
+  const beYears72 = years(72,delta72);
 
   const fmt = (v: number) => (isFrench ? formatCurrencyOQLF(v) : formatCurrencyEN(v));
+
+  if (![now1, now2].every(n => Number.isFinite(n) && n >= 0 && Number.isSafeInteger(Math.round(n * 100)))) {
+    return <p className="text-lg" role="alert">{isFrench
+      ? 'Vérifiez les montants mensuels du RRQ avant la comparaison.'
+      : 'Check the monthly QPP amounts before comparing.'}</p>;
+  }
+  if ((now1 > 0 && age1 < 60) || (now2 > 0 && age2 < 60)) {
+    return <p className="text-lg" role="status">{isFrench
+      ? 'Pour comparer les rentes, vérifiez la date de naissance de chaque personne. La comparaison commence à 60 ans.'
+      : 'Check each person’s date of birth. Comparisons start at age 60.'}</p>;
+  }
 
   return (
     <div className="space-y-6">
@@ -90,17 +75,17 @@ export default function RRQQuickCompare() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Flag className="w-5 h-5 text-blue-600" />
-            {isFrench ? 'Comparateur RRQ/CPP — maintenant vs 70/72' : 'RRQ/CPP Quick Compare — now vs 70/72'}
+            {isFrench ? 'Rente du RRQ à 70 ou 72 ans' : 'QPP pension at 70 or 72'}
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="text-base">
             {isFrench
-              ? 'Outil éducatif pour visualiser l’impact d’un report des prestations (montants mensuels).'
-              : 'Educational tool to visualize the impact of deferring benefits (monthly amounts).'}
+              ? 'Estimation du RRQ sans indexation. Avant 65 ans, le calcul suppose une réduction de 0,6 % par mois. Votre taux réel peut être inférieur. Après 65 ans, la hausse cesse à 72 ans.'
+              : 'QPP estimate without indexation. Before age 65, this assumes a monthly reduction of 0.6%. Your actual reduction may be smaller. Increases stop at age 72.'}
           </CardDescription>
         </CardHeader>
         <CardContent className="grid md:grid-cols-3 gap-4">
           <div className="p-4 border rounded-lg bg-white">
-            <div className="text-sm text-gray-600">{isFrench ? 'Commencer maintenant' : 'Start now'}</div>
+            <div className="text-base text-gray-600">{isFrench ? 'Commencer maintenant' : 'Start now'}</div>
             <div className="text-2xl font-bold text-blue-700">{fmt(nowTotal)}</div>
             <Badge variant="outline" className="mt-2">
               {isFrench ? 'Mensuel (ménage)' : 'Monthly (household)'}
@@ -108,16 +93,16 @@ export default function RRQQuickCompare() {
           </div>
 
           <div className="p-4 border rounded-lg bg-white">
-            <div className="text-sm text-gray-600">{isFrench ? 'Reporter à 70 ans' : 'Defer to 70'}</div>
+            <div className="text-base text-gray-600">{isFrench ? 'À 70 ans' : 'At age 70'}</div>
             <div className="text-2xl font-bold text-emerald-700">{fmt(at70)}</div>
-            <div className="text-xs text-gray-600 mt-1">
+            <div className="text-base text-gray-600 mt-1">
               {isFrench ? 'Différence vs maintenant' : 'Difference vs now'} :{' '}
               <span className={delta70 >= 0 ? 'text-emerald-700 font-semibold' : 'text-red-700 font-semibold'}>
                 {fmt(delta70)}
               </span>
             </div>
             {beYears70 !== null && beYears70 !== Infinity && (
-              <div className="text-xs text-gray-600">
+              <div className="text-base text-gray-600">
                 {isFrench ? 'Années seuil de rentabilité' : 'Break-even years'} :{' '}
                 <span className="font-semibold">{beYears70}</span>
               </div>
@@ -125,16 +110,16 @@ export default function RRQQuickCompare() {
           </div>
 
           <div className="p-4 border rounded-lg bg-white">
-            <div className="text-sm text-gray-600">{isFrench ? 'Reporter à 72 ans' : 'Defer to 72'}</div>
+            <div className="text-base text-gray-600">{isFrench ? 'À 72 ans' : 'At age 72'}</div>
             <div className="text-2xl font-bold text-emerald-700">{fmt(at72)}</div>
-            <div className="text-xs text-gray-600 mt-1">
+            <div className="text-base text-gray-600 mt-1">
               {isFrench ? 'Différence vs maintenant' : 'Difference vs now'} :{' '}
               <span className={delta72 >= 0 ? 'text-emerald-700 font-semibold' : 'text-red-700 font-semibold'}>
                 {fmt(delta72)}
               </span>
             </div>
             {beYears72 !== null && beYears72 !== Infinity && (
-              <div className="text-xs text-gray-600">
+              <div className="text-base text-gray-600">
                 {isFrench ? 'Années seuil de rentabilité' : 'Break-even years'} :{' '}
                 <span className="font-semibold">{beYears72}</span>
               </div>
@@ -147,8 +132,8 @@ export default function RRQQuickCompare() {
         <Info className="h-4 w-4 text-blue-600" />
         <AlertDescription className="text-blue-800">
           {isFrench
-            ? 'Information éducative seulement : ces montants sont estimatifs et n’incluent pas tous les paramètres officiels. Utilisez l’analyse détaillée RRQ/CPP pour une décision.'
-            : 'Educational information only: these amounts are estimates and may not reflect all official parameters. Use the detailed RRQ/CPP analysis before deciding.'}
+            ? 'Vérifiez vos montants dans votre relevé de participation de Retraite Québec avant de prendre une décision.'
+              : 'Check your Retraite Québec statement of participation before making a decision.'}
         </AlertDescription>
       </Alert>
 
@@ -157,8 +142,8 @@ export default function RRQQuickCompare() {
           <AlertTriangle className="h-4 w-4 text-amber-600" />
           <AlertDescription className="text-amber-800">
             {isFrench
-              ? 'Aucun montant RRQ/CPP courant détecté. Ajoutez vos montants pour une comparaison plus précise.'
-              : 'No current RRQ/CPP amount detected. Add your amounts for a more accurate comparison.'}
+              ? 'Aucun montant du RRQ courant détecté. Ajoutez vos montants pour une comparaison plus précise.'
+              : 'No current QPP amount detected. Add your amounts for a more accurate comparison.'}
           </AlertDescription>
         </Alert>
       )}
@@ -170,7 +155,7 @@ export default function RRQQuickCompare() {
             {isFrench ? 'Recommandation pédagogique' : 'Educational recommendation'}
           </CardTitle>
         </CardHeader>
-        <CardContent className="text-sm text-gray-700">
+        <CardContent className="text-base text-gray-700">
           {isFrench ? (
             <ul className="list-disc pl-5 space-y-1">
               <li>Testez votre plan avec un coussin de liquidités (3–5 ans) pour réduire le risque de séquence.</li>

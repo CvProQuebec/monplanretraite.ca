@@ -107,7 +107,7 @@ function buildDecision(
     withdrawTFSA: tfsa,
     withdrawNonReg: non,
     withdrawRRSP: rrsp,
-    withdrawRRIF: 0,
+    withdrawRRIF: Math.min(Math.max(0, wRRSP - rrsp), balances.rrif),
     startCPP,
     startOAS
   };
@@ -159,7 +159,7 @@ export class DPBeamOptimizer {
               // Score: tax + penalty if net misses target
               let score = plan.score;
               score += Math.max(0, yr.tax.totalTax);
-              score += penaltyTargetMiss(yr.tax.netIncome, targetNetAnnual, weightTargetMiss);
+              score += penaltyTargetMiss(yr.netCash, targetNetAnnual, weightTargetMiss);
 
               // Optional volatility penalty on MTR (off in v2 baseline)
               if (weightVolatility > 0 && plan.lastResult) {
@@ -221,7 +221,7 @@ export class DPBeamOptimizer {
         const age = assumptions.startAge + i;
         const yr = simulateYear(i, age, bal, decisions[i], assumptions);
         score += Math.max(0, yr.tax.totalTax);
-        score += penaltyTargetMiss(yr.tax.netIncome, targetNetAnnual, weightTargetMiss);
+        score += penaltyTargetMiss(yr.netCash, targetNetAnnual, weightTargetMiss);
         bal = yr.closingBalances;
       }
       return score;
@@ -256,7 +256,7 @@ export class DPBeamOptimizer {
     }
 
     return {
-      decisions: refinedDecisions,
+      decisions: finalResults.map(y=>({yearIndex:y.yearIndex, ...y.decisions})),
       results: finalResults,
       score: bestScore
     };
