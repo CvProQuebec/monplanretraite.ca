@@ -1,3 +1,4 @@
+import SchoolBanner from '@/components/SchoolBanner';
 import React, { useMemo, useRef, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useLanguage } from '@/features/retirement/hooks/useLanguage';
@@ -174,6 +175,7 @@ const BlogHome: React.FC<{ language?: 'fr' | 'en' }> = ({ language }) => {
                 ? 'Commencez par une question simple, puis passez à l’outil associé quand vous êtes prêt.'
                 : 'Start with one simple question, then move to the related tool when you are ready.'}
             </p>
+            <SchoolBanner en={lang === 'en'} />
             <div className="mt-6 flex flex-col sm:flex-row gap-4">
               <Button onClick={() => navigate(lang === 'fr' ? '/commencer' : '/start-here')} className="min-h-[56px] text-base font-semibold">
                 {lang === 'fr' ? 'Commencer simplement' : 'Start simply'}

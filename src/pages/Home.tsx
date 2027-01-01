@@ -1,3 +1,4 @@
+import SchoolBanner from '@/components/SchoolBanner';
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, FolderOpen, TrendingUp, Wallet } from 'lucide-react';
@@ -64,6 +65,7 @@ export default function Home() {
     <div className="paths">{cards.map(({Icon,url,title,text})=><Link className="path" key={url} to={url}>
       <span className="icon"><Icon aria-hidden/></span><span><strong>{title}</strong>{text}</span><ArrowRight aria-hidden/>
     </Link>)}</div>
+    <SchoolBanner en={en} />
     <div className="area"><div><div className="label">{t('Vos projets','Your plans')}</div>
       <h2>{t('Quelle place reste‑t‑il pour vos envies?','What’s left for the things you love?')}</h2>
       <p>{t('Un voyage, un nouveau loisir ou une visite aux petits‑enfants? Commencez par le montant disponible chaque mois.','A trip, a new hobby or a visit with the grandchildren? Start with what’s available each month.')}</p>
