@@ -1,0 +1,426 @@
+{
+  "reer-vs-celi-lequel-choisir-a-55-ans-et-plus": {
+    "q": "Lucie a 500 $. Les lunettes coûtent 350 $. Elle verse 50 $ dans son REER. Combien lui reste-t-il pour un imprévu ?",
+    "opts": [
+      "100 $",
+      "150 $"
+    ],
+    "ok": 0,
+    "why": "Il reste 100 $. Les 50 $ de son employeur vont dans le REER. Lucie ne peut pas les compter dans son argent de poche.",
+    "links": [
+      [
+        "ARC · Retraits du CELI",
+        "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/compte-epargne-libre-impot/retirer.html"
+      ],
+      [
+        "ARC · Déductions du REER",
+        "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/reer-regimes-connexes/cotiser-a-reer-a-rpac-a/effet-vos-cotisations-maximum-deductible-votre-reer-rpac.html"
+      ],
+      [
+        "ARC · Retraits du REER",
+        "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/reer-regimes-connexes/faire-retrait.html"
+      ],
+      [
+        "3 décembre · Jessica Moorhouse · Retirer de l’argent du CELI",
+        "https://www.youtube.com/watch?v=ZWAyP_LAIAM"
+      ]
+    ]
+  },
+  "reer-vs-celi-le-guide-decisionnel-complet-pour-maximiser-votre-epargne-retraite": {
+    "q": "Marc veut moins dépendre d’une seule entreprise. Quelle piste devrait-il examiner ?",
+    "opts": [
+      "Acheter la même action dans un troisième compte",
+      "Répartir son argent entre plusieurs entreprises de secteurs différents"
+    ],
+    "ok": 1,
+    "why": "Répartir son argent réduit le risque lié à une seule entreprise. On appelle cela diversifier. Il reste possible de perdre de l’argent.",
+    "links": [
+      [
+        "AMF · Répartir ses placements",
+        "https://lautorite.qc.ca/grand-public/investissements/conseils-cles-avant-dinvestir/diversifier-ses-placements"
+      ],
+      [
+        "26 décembre · Becker Orr · Le risque de tout miser sur une action",
+        "https://www.youtube.com/watch?v=gbko85kOros"
+      ]
+    ]
+  },
+  "strategie-degel-reer-retraite-anticipee-efficacite-fiscale": {
+    "q": "Combien manque-t-il à André pour les 12 prochains mois ?",
+    "opts": [
+      "300 $ pour toute l’année",
+      "3 600 $ pour toute l’année"
+    ],
+    "ok": 1,
+    "why": "Il manque 300 $ par mois. Sur 12 mois, cela donne 3 600 $. Si André utilise son REER, il doit aussi prévoir l’impôt.",
+    "links": [
+      [
+        "ARC · Retraits du REER",
+        "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/reer-regimes-connexes/faire-retrait.html"
+      ],
+      [
+        "21 décembre · adviice · Quand un retrait anticipé est moins utile",
+        "https://www.youtube.com/watch?v=XWA5Bfz21jA"
+      ]
+    ]
+  },
+  "ferr-pourquoi-retirer-plus-que-le-minimum": {
+    "q": "Combien Denise doit-elle encore retirer cette année pour atteindre le minimum ?",
+    "opts": [
+      "1 000 $",
+      "5 000 $"
+    ],
+    "ok": 0,
+    "why": "Elle a déjà reçu 4 000 $. Il manque donc 1 000 $. Le divan est un choix à part. Denise vérifie les paiements déjà prévus avant de demander un autre retrait.",
+    "links": [
+      [
+        "ARC · Minimum du FERR",
+        "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/remplir-feuillets-sommaires/declaration-renseignements-t4rsp-t4rif/paiements/montant-minimum-ferr.html"
+      ],
+      [
+        "Canada · Soins dentaires",
+        "https://www.canada.ca/fr/services/prestations/dentaire/regime-soins-dentaires/admissibilite.html"
+      ],
+      [
+        "ARC · Revenus du FERR",
+        "https://www.canada.ca/fr/agence-revenu/services/impot/administrateurs-regimes-enregistres/regimes-enregistres-epargne-retraite-fonds-enregistres-revenu-retraite-reer-ferr/a-propos-regimes-enregistres-epargne-retraite-fonds-enregistres-revenu-retraite-reer-ferr.html"
+      ],
+      [
+        "12 décembre · Becker Orr · Retraits et soins dentaires",
+        "https://www.youtube.com/watch?v=Ndbq30uRDWU"
+      ]
+    ]
+  },
+  "l-ordre-intelligent-pour-retirer-son-argent-a-la-retraite": {
+    "q": "Quand le retrait de mai lui redonne-t-il le droit de verser ces 1 200 $ ?",
+    "opts": [
+      "Dès le mois d’août",
+      "Le 1ᵉʳ janvier de l’année suivante"
+    ],
+    "ok": 1,
+    "why": "Le montant retiré revient dans ses droits le 1ᵉʳ janvier suivant. Les droits sont les sommes qu’elle peut encore verser. Si elle avait eu des droits inutilisés, elle aurait pu s’en servir en août.",
+    "links": [
+      [
+        "ARC · Retraits du CELI",
+        "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/compte-epargne-libre-impot/retirer.html"
+      ],
+      [
+        "ARC · Retraits du REER",
+        "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/reer-regimes-connexes/faire-retrait.html"
+      ],
+      [
+        "19 décembre · Becker Orr · Une dépense imprévue",
+        "https://www.youtube.com/watch?v=M1nMEyoq1_o"
+      ],
+      [
+        "3 décembre · Jessica Moorhouse · Droits de cotisation",
+        "https://www.youtube.com/watch?v=ZWAyP_LAIAM"
+      ]
+    ]
+  },
+  "les-trois-piliers-de-votre-retraite-rrq-rpc-regimes-d-employeur-et-epargne-personnelle-expliques-simplement": {
+    "q": "Combien manque-t-il à Lise chaque mois ?",
+    "opts": [
+      "400 $",
+      "1 100 $"
+    ],
+    "ok": 0,
+    "why": "Les deux dépôts font 2 000 $. Il manque donc 400 $ pour payer les dépenses du mois. Le montant de 1 100 $ oublie la pension de son emploi.",
+    "links": [
+      [
+        "Retraite Québec · Sources de revenu",
+        "https://www.retraitequebec.gouv.qc.ca/fr/citoyens/retraite-et-planification/planifiez-retraite/planifier-5-etapes/determinez-revenus/sources-revenu"
+      ],
+      [
+        "11 décembre · Stefano Francescut · La pension d’un employeur",
+        "https://www.youtube.com/watch?v=3DOQeegJd1w"
+      ]
+    ]
+  },
+  "quand-puis-je-prendre-ma-retraite-les-differents-ages-et-ce-que-cela-change-dans-votre-portefeuille": {
+    "q": "Quelle somme doit-il prévoir pour ces trois mois ?",
+    "opts": [
+      "600 $",
+      "1 800 $"
+    ],
+    "ok": 1,
+    "why": "Il faut prévoir 600 $ en juillet, 600 $ en août et 600 $ en septembre. Cela donne 1 800 $.",
+    "links": [
+      [
+        "Retraite Québec · Sources de revenu",
+        "https://www.retraitequebec.gouv.qc.ca/fr/citoyens/retraite-et-planification/planifiez-retraite/planifier-5-etapes/determinez-revenus/sources-revenu"
+      ],
+      [
+        "Retraite Québec · Calcul du RRQ",
+        "https://www.retraitequebec.gouv.qc.ca/fr/citoyens/retraite-et-planification/demandez-rente-retraite/rente-retraite-regime-rentes-quebec/calcul-rente-retraite"
+      ],
+      [
+        "12 décembre · Retire with Miro · Les dépenses à couvrir avant la retraite",
+        "https://www.youtube.com/watch?v=7sMxm7hkGOo"
+      ]
+    ]
+  },
+  "rrq-et-rpc-quand-les-demander-pour-en-avoir-le-maximum": {
+    "q": "Pour Nicole, attendre un an de plus peut-il encore augmenter sa rente du RRQ ?",
+    "opts": [
+      "Oui, elle aura moins de 72 ans.",
+      "Non, la limite est de 70 ans."
+    ],
+    "ok": 0,
+    "why": "La limite de 70 ans concerne le RPC. Pour le RRQ, le montant peut encore monter. Mais Nicole renonce à 12 paiements si elle attend un an.",
+    "links": [
+      [
+        "Retraite Québec · Calcul du RRQ",
+        "https://www.retraitequebec.gouv.qc.ca/fr/citoyens/retraite-et-planification/demandez-rente-retraite/rente-retraite-regime-rentes-quebec/calcul-rente-retraite"
+      ],
+      [
+        "Canada · Âge de départ du RPC",
+        "https://www.canada.ca/fr/services/prestations/pensionspubliques/rpc/quand-debut.html"
+      ],
+      [
+        "5 décembre · Shaun Humphries · Choisir une date pour le RPC",
+        "https://www.youtube.com/watch?v=xMpPoWF6968"
+      ]
+    ]
+  },
+  "pourquoi-reporter-ses-pensions-gouvernementales-peut-etre-payant": {
+    "q": "Que devrait vérifier Aline avant de suivre le conseil de son ami ?",
+    "opts": [
+      "Seulement le montant de sa SV à 70 ans",
+      "Son droit au SRG et le total qu’elle pourrait recevoir dès 65 ans"
+    ],
+    "ok": 1,
+    "why": "Aline a besoin de savoir ce qu’elle recevrait aujourd’hui. Si elle a droit au SRG, reporter la SV la prive aussi de cette aide pendant l’attente.",
+    "links": [
+      [
+        "Canada · Sécurité de la vieillesse et supplément",
+        "https://www.canada.ca/fr/emploi-developpement-social/programmes/securite-vieillesse/rapports/sv-boite-outils.html"
+      ],
+      [
+        "12 décembre · Retire with Miro · Le coût de l’attente",
+        "https://www.youtube.com/watch?v=7sMxm7hkGOo"
+      ]
+    ]
+  },
+  "un-million-suffit-il-pour-prendre-sa-retraite-au-canada": {
+    "q": "Sur une année, combien Manon et Paul doivent-ils trouver de plus que Louise et Jean ?",
+    "opts": [
+      "12 000 $ de plus",
+      "24 000 $ de plus"
+    ],
+    "ok": 0,
+    "why": "Manon et Paul doivent trouver 24 000 $ par an. Louise et Jean ont besoin de 12 000 $. La différence entre les deux couples est de 12 000 $.",
+    "links": [
+      [
+        "Retraite Québec · Sources de revenu",
+        "https://www.retraitequebec.gouv.qc.ca/fr/citoyens/retraite-et-planification/planifiez-retraite/planifier-5-etapes/determinez-revenus/sources-revenu"
+      ],
+      [
+        "26 décembre · Retire with Miro · Une épargne d’un million de dollars",
+        "https://www.youtube.com/watch?v=HFuNiUOIlHY"
+      ]
+    ]
+  },
+  "l-impot-a-la-retraite-ce-qui-change": {
+    "q": "Combien reste-t-il à payer ?",
+    "opts": [
+      "600 $",
+      "2 400 $"
+    ],
+    "ok": 0,
+    "why": "Jeanne a déjà payé 1 800 $. Il reste 600 $. Une retenue plus élevée aurait réduit son solde au printemps, sans réduire son impôt total.",
+    "links": [
+      [
+        "Retraite Québec · Modifier une retenue",
+        "https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils/demande-retenue-impot"
+      ],
+      [
+        "Canada · Impôts après 65 ans",
+        "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/segments/changements-a-vos-impots-quand-vous-prenez-votre-retraite-lorsque-vous-atteignez-65-ans.html"
+      ]
+    ]
+  },
+  "preparer-sa-declaration-de-revenus-de-retraite": {
+    "q": "Quelle vérification lui reste-t-il à faire ?",
+    "opts": [
+      "Additionner les deux montants de la rente",
+      "Vérifier les documents de son ancien régime de retraite"
+    ],
+    "ok": 1,
+    "why": "Les deux papiers décrivent le même revenu. Marcel doit encore retrouver les documents de son ancien régime. Le nombre de papiers peut être trompeur.",
+    "links": [
+      [
+        "Retraite Québec · Obtenir un relevé",
+        "https://www.retraitequebec.gouv.qc.ca/fr/services-ligne-et-outils/releves-impot-et-commande-duplicatas"
+      ],
+      [
+        "Revenu Québec · Conserver les pièces justificatives",
+        "https://www.revenuquebec.ca/fr/citoyens/declaration-de-revenus/transmettre-votre-declaration-de-revenus/transmission-de-vos-releves-de-vos-recus-et-de-vos-autres-pieces-justificatives/"
+      ]
+    ]
+  },
+  "comment-economiser-sur-vos-impots-de-retraite": {
+    "q": "Quel montant reste-t-il à inclure dans ses frais médicaux ?",
+    "opts": [
+      "300 $",
+      "800 $"
+    ],
+    "ok": 0,
+    "why": "Francine a payé 300 $ de sa poche. Cette somme entre dans le calcul du crédit. Elle ne recevra pas forcément 300 $. Le résultat dépend aussi de son revenu et de ses autres frais.",
+    "links": [
+      [
+        "Canada · Liste des frais médicaux et conditions",
+        "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/tout-votre-declaration-revenus/declaration-revenus/remplir-declaration-revenus/deductions-credits-depenses/lignes-33099-33199-frais-medicaux-admissibles-vous-pouvez-demander-votre-declaration-revenus.html"
+      ]
+    ]
+  },
+  "le-fractionnement-de-revenus-explique-simplement": {
+    "q": "Quelle pension devraient-ils examiner pour ce choix au fédéral ?",
+    "opts": [
+      "La Sécurité de la vieillesse",
+      "La pension de son ancien employeur"
+    ],
+    "ok": 1,
+    "why": "La pension de son ancien employeur peut être admissible. La Sécurité de la vieillesse est exclue, même si Robert a plus de 65 ans.",
+    "links": [
+      [
+        "Canada · Fractionnement du revenu de pension",
+        "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/fractionnement-revenu-pension.html"
+      ],
+      [
+        "Canada · Formulaire T1032",
+        "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/formulaires/t1032.html"
+      ],
+      [
+        "Revenu Québec · Revenus transférés par le conjoint",
+        "https://www.revenuquebec.ca/fr/citoyens/declaration-de-revenus/produire-votre-declaration-de-revenus/aide-par-ligne/96-a-164-revenu-total/ligne-123/"
+      ],
+      [
+        "1ᵉʳ juillet 2026 · Retirement Planning Simplified",
+        "https://www.youtube.com/watch?v=5AZViafVo4Y"
+      ]
+    ]
+  },
+  "comment-partager-les-revenus-de-retraite-et-economiser-des-impots": {
+    "q": "Quel essai leur laisse le plus d’argent ?",
+    "opts": [
+      "Partager un quart",
+      "Partager la moitié"
+    ],
+    "ok": 0,
+    "why": "Avec un quart, elles paient 300 $ de moins que sans partage et 100 $ de moins qu’avec la moitié. Ces résultats sont inventés pour l’exercice. Le bon choix peut changer chaque année.",
+    "links": [
+      [
+        "Canada · Fractionnement du revenu de pension",
+        "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/fractionnement-revenu-pension.html"
+      ],
+      [
+        "Revenu Québec · Revenus transférés par le conjoint",
+        "https://www.revenuquebec.ca/fr/citoyens/declaration-de-revenus/produire-votre-declaration-de-revenus/aide-par-ligne/96-a-164-revenu-total/ligne-123/"
+      ],
+      [
+        "11 décembre 2026 · Beaches Financial Group",
+        "https://www.youtube.com/watch?v=w0_bYrsDFRY"
+      ]
+    ]
+  },
+  "retraite-en-solo-au-canada-les-vrais-chiffres-et-defis": {
+    "q": "Combien reste-t-il à Luc pour ses autres projets ?",
+    "opts": [
+      "125 $",
+      "250 $"
+    ],
+    "ok": 0,
+    "why": "Après les dépenses du mois, il reste 250 $. Luc réserve déjà 125 $ pour son assurance et les imprévus. Il peut donc consacrer 125 $ à ses projets.",
+    "links": [
+      [
+        "Canada · Préparer son budget",
+        "https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/faire-budget.html"
+      ],
+      [
+        "Marc Sabourin · 12 juillet 2026",
+        "https://www.youtube.com/watch?v=Sx0Vx_RME9k"
+      ]
+    ]
+  },
+  "la-securite-de-la-vieillesse-sv-ce-que-vous-devez-savoir": {
+    "q": "Que peut-elle faire dès maintenant ?",
+    "opts": [
+      "Attendre son 65ᵉ anniversaire",
+      "Vérifier son inscription auprès de Service Canada"
+    ],
+    "ok": 1,
+    "why": "Plus d’un mois a passé. La lettre du Québec concerne une autre rente. Hélène peut déjà vérifier si elle doit faire une demande au Canada.",
+    "links": [
+      [
+        "Service Canada · Inscription à la pension",
+        "https://www.canada.ca/fr/services/prestations/pensionspubliques/securite-vieillesse/demande.html"
+      ]
+    ]
+  },
+  "le-supplement-de-revenu-garanti-etes-vous-admissible": {
+    "q": "Quelle question pourrait-elle poser à Service Canada ?",
+    "opts": [
+      "Pouvez-vous refaire le calcul avec mon revenu prévu cette année ?",
+      "Est-ce que vivre seule me donne automatiquement le supplément ?"
+    ],
+    "ok": 0,
+    "why": "La fin de son emploi change le revenu de Pauline. Une nouvelle estimation peut changer le résultat. Service Canada doit vérifier ses revenus et les autres conditions.",
+    "links": [
+      [
+        "Service Canada · Conditions du supplément",
+        "https://www.canada.ca/fr/services/prestations/pensionspubliques/securite-vieillesse/supplement-revenu-garanti/admissibilite.html"
+      ],
+      [
+        "Service Canada · Signaler une baisse de revenu",
+        "https://www.canada.ca/fr/services/prestations/pensionspubliques/securite-vieillesse/supplement-revenu-garanti/pendant-que-vous-recevez.html"
+      ],
+      [
+        "adviice · 24 juillet 2026",
+        "https://www.youtube.com/watch?v=FzK3n7gtG7s"
+      ]
+    ]
+  },
+  "veuvage-gerer-ses-finances-apres-le-deces-du-conjoint": {
+    "q": "Quel chiffre peut-elle retenir pour préparer son budget ?",
+    "opts": [
+      "La somme des deux anciennes rentes",
+      "Le montant que Retraite Québec lui confirmera"
+    ],
+    "ok": 1,
+    "why": "La rente de sa conjointe ne passe pas automatiquement à Diane. En attendant la réponse, Diane peut inscrire les revenus confirmés et garder une ligne « à vérifier » pour la rente de survivant.",
+    "links": [
+      [
+        "Retraite Québec · Rente de conjoint survivant",
+        "https://www.retraitequebec.gouv.qc.ca/fr/citoyens/deces/rentes-et-prestations-conjoints-enfants-et-heritiers/rente-conjoint-survivant"
+      ],
+      [
+        "Aaron Wealth Management · 2 juillet 2026",
+        "https://www.youtube.com/watch?v=FVRBl1bJeNs"
+      ]
+    ]
+  },
+  "ou-trouver-de-l-aide-gratuite-pour-planifier-sa-retraite": {
+    "q": "Par où commencer ?",
+    "opts": [
+      "Appeler un comptoir d’impôts gratuit",
+      "Faire une simulation de retraite"
+    ],
+    "ok": 0,
+    "why": "Le comptoir pourra vérifier si André peut recevoir cette aide et lui dire quoi apporter. SimulRetraite sert à estimer des revenus futurs.",
+    "links": [
+      [
+        "Canada · Trouver un comptoir gratuit",
+        "https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/programme-communautaire-benevoles-matiere-impot/besoin-coup-main-remplir-votre-declaration-revenus.html"
+      ],
+      [
+        "Retraite Québec · SimulRetraite",
+        "https://simulretraite.svc.retraitequebec.gouv.qc.ca/"
+      ],
+      [
+        "Service Canada · Conditions du supplément",
+        "https://www.canada.ca/fr/services/prestations/pensionspubliques/securite-vieillesse/supplement-revenu-garanti/admissibilite.html"
+      ]
+    ]
+  }
+}

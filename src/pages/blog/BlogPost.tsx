@@ -1,3 +1,4 @@
+import LecturePratique, { lectures } from './LecturePratique';
 import Lesson, {routes} from './Lessons';
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -93,7 +94,7 @@ export default function BlogPost({
           )}
         </div>
       </header>
-      {routes.map((pair,i)=>pair[+en]===post.slug ? <Lesson key={i} en={en} i={i}/> : null)}
+      {(en || !lectures[post.slug]) && routes.map((pair,i)=>pair[+en]===post.slug ? <Lesson key={i} en={en} i={i}/> : null)}
       <div className="j-body">
         {!!post.keyPoints?.length && (
           <aside className="j-guide">
@@ -106,6 +107,10 @@ export default function BlogPost({
           </aside>
         )}
         <div className="j-prose" dangerouslySetInnerHTML={{ __html: html }} />
+        {!en && lectures[post.slug] && <>
+          <LecturePratique key={post.slug} item={lectures[post.slug]} />
+          {routes.map((pair,i)=>pair[+en]===post.slug ? <Lesson key={i} en={en} i={i}/> : null)}
+        </>}
         <aside className="j-guide">
           <h2>
             {en ? 'How about your situation?' : 'Et dans votre situation?'}
