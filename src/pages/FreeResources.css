@@ -1,0 +1,78 @@
+.k-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 12px;
+  border-top: 1px solid #759b93;
+  padding: 14px 0;
+  min-width: 0;
+  align-items: end;
+}
+.k-row :is(input, select) {
+  width: 100%;
+  display: block;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #547c76;
+  background: white;
+}
+.k-check {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid #aec6bd;
+}
+.k-check input {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: #12665f;
+}
+.k-free .j-story {
+  border-top: 6px solid #12665f;
+}
+.k-free .j-story:nth-child(3n + 2) {
+  border-color: #d79c32;
+}
+.k-free .j-story:nth-child(3n) {
+  border-color: #112f54;
+}
+.k-free .j-story p {
+  display: block;
+}
+.k-free button {
+  min-height: 44px;
+}
+@media (max-width: 850px) {
+  .k-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .k-row {
+    grid-template-columns: 100%;
+  }
+}
+@media print {
+  body:has(.k-free) :is(nav, footer, button, .j-links, .lake-nav) {
+    display: none !important;
+  }
+  .k-free .j-budget {
+    display: block;
+  }
+  .k-free .j-total,
+  .k-free .j-total :is(h2, output) {
+    background: white;
+    color: black;
+  }
+  .k-row,
+  .k-check {
+    break-inside: avoid;
+  }
+  .k-free .j-guide {
+    padding: 0;
+  }
+  .k-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

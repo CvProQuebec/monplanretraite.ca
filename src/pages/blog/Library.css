@@ -1,0 +1,36 @@
+.lib12{max-width:1160px;margin:auto;padding:0 clamp(12px,3vw,38px) 50px;color:#12354b;font:18px/1.5 system-ui;text-align:left;outline:none;overflow-wrap:anywhere}
+.lib12 *{box-sizing:border-box}
+.lib12 :focus-visible{outline:4px solid #cd7400;outline-offset:3px}
+.libtop,.libprogress,.librow,.libfoot,.libnav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:20px 0}
+.libtop strong{font:bold 24px Georgia}.libtop strong span,.lib12 a{color:#00675d}
+.lib12 .libbtn,.librow select,.libnav button,.libhero button,.libhero input,.libcard{font:600 17px/1.4 system-ui;cursor:pointer;padding:11px 16px;min-height:48px;color:#125851;background:white;border:1px solid #8aaea7;border-radius:10px;max-width:100%;white-space:normal}
+.lib12 .libbtn{display:inline-block;text-decoration:none}
+.lib12 .libbtn:hover,.libnav button:hover,.libcard:hover{background:#e7f4ef;border-color:#00675d}
+.lib12 .libbtn.main,.libnav button[aria-pressed=true]{background:#00675d;color:white}
+.libhero{padding:clamp(22px,4vw,52px);border-radius:22px;background-size:cover;background-position:center;color:white;border-bottom:6px solid #dda547}
+.libeyebrow{font-weight:650;letter-spacing:.065em;font-size:16px;color:#ffdda3}
+.libhero h1{font:normal clamp(35px,5vw,59px)/1.08 Georgia;margin:16px 0 26px;color:white;text-wrap:balance}
+.libhero form{display:flex;gap:6px;max-width:660px;padding:6px;border-radius:14px;background:white}
+.libhero input{background:white;color:#12354b;cursor:text;flex:1;min-width:0;font-weight:400;border:none}
+.libhero form button{background:#ffce80;color:#18354a;border:none}
+.libexamples{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
+.libexamples button{color:white;background:none;padding:4px 0;min-height:40px;border:none;text-decoration:underline;text-underline-offset:5px}
+.libprogress{background:#e0f0eb;border-radius:14px;padding:18px 24px}
+.libprogress progress{display:block;width:100%;accent-color:#00675d;margin-top:6px}
+.libnav{justify-content:flex-start;gap:6px;padding-bottom:16px;border-bottom:1px solid #c6d7d3}
+.libnav button{background:transparent;border-color:transparent}
+.librow label{display:flex;align-items:center;gap:9px;cursor:pointer}
+.librow input{height:24px;width:24px;accent-color:#00675d}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.libcard{display:flex;align-items:flex-start;flex-direction:column;gap:14px;min-height:198px;padding:22px;background:white;text-align:left;color:#12354b;border:1px solid #c9dcd8;box-shadow:0 3px 9px #13374a08;border-radius:16px}
+.libcard small{color:#00675d;font-size:16px}
+.libcard strong,.lib12 #libresults h2{font:bold 25px/1.2 Georgia;text-wrap:balance}
+.libcard span{margin-top:auto;color:#00675d}
+.libfoot{border-top:1px solid #c6d7d3;padding:22px 0}
+@media(max-width:650px){.libhero{background-position:30% center;background-color:#143850;background-blend-mode:normal,multiply;padding:18px}.libhero form{flex-direction:column}.libhero input{width:100%;padding:7px}.libnav{display:grid;grid-template-columns:1fr 1fr}.libnav button{padding:8px}.libtop strong{font-size:20px}.libtop .libbtn{padding:8px}.libprogress{padding:16px}.libcard{min-height:160px}.librow select{width:100%}}
+@media print{.libtop,.libfoot,.libprogress,.libnav,.librow{display:none!important}}
+.libcustom{background:#e0f0eb;padding:18px 22px;margin:16px 0;border-radius:14px}
+.libcustom summary{font-weight:bold;cursor:pointer}
+.libcustom label{display:flex;gap:10px;align-items:center;padding:9px 0}
+.libcustom input{width:22px;height:22px;accent-color:#00675d;flex:none}
+.libcustom button:disabled{opacity:.6}

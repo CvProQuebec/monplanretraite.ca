@@ -72,6 +72,7 @@ export const useSubscriptionLimits = () => {
 
   return {
     limits,
+    toolPlan: user?.toolPlan ?? currentPlan,
     currentPlan,
     checkAccess,
     checkLimit,

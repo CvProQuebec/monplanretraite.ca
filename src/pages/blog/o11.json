@@ -1,0 +1,57 @@
+[
+  [
+    [
+      "chaine-appels-absence",
+      "contact-chain-absence"
+    ],
+    "https://www.quebec.ca/securite-situations-urgence/urgences-sinistres-risques-naturels/comment-se-preparer-a-la-maison",
+    "Qui prévenir en premier?|Et si je ne rentrais pas ce soir?|Réjean doit rester à l’hôpital pour la nuit. Il peut faire un seul appel avant que son téléphone se décharge. Il aimerait que sa sœur soit informée, sans que toute la famille reçoive les détails.|Un appel suffit pour démarrer|Premier contact~Il appelle sa fille.|Message convenu~« Je ne rentrerai pas ce soir. Je vous rappelle demain. »|Relais~Sa fille confirme qu’elle préviendra sa tante.|Préparez votre chaîne d’appels|La fille de Réjean ne répond pas. Quel renseignement serait le plus utile?|Le numéro d’une deuxième personne déjà prévenue du plan|Le nombre de contacts dans son téléphone|Le nom de son ancien employeur|Une personne de relève qui connaît déjà son rôle peut prendre le relais.",
+    "Who should I call first?|What if I can’t get home tonight?|Réjean has to stay in hospital overnight. His phone has enough power for one call. He wants his sister to know without sharing details with the whole family.|One call starts the plan|First contact~He calls his daughter.|Agreed message~“I won’t be home tonight. I’ll call tomorrow.”|Next call~His daughter confirms she will tell her aunt.|Plan your contact chain|His daughter does not answer. What would help most?|The number of a backup who knows the plan|The number of contacts in his phone|The name of his former employer|A backup who already knows the plan can step in.",
+    "Convenez avec chaque personne de son rôle et du message que vous acceptez de transmettre. Notez deux numéros sur papier. Vérifiez que vos deux contacts ne sont pas toujours absents en même temps.",
+    "Agree on each person’s role and what you are comfortable sharing. Write two phone numbers on paper. Check that your contacts are not always away at the same time."
+  ],
+  [
+    [
+      "retrouver-consignes-maison",
+      "finding-household-notes"
+    ],
+    "https://www.quebec.ca/securite-situations-urgence/urgences-sinistres-risques-naturels/comment-se-preparer-a-la-maison",
+    "Où ai-je rangé les consignes?|Un proche saurait-il les trouver?|Lise dit à son frère que tout est dans le classeur. Il ouvre le meuble et découvre quatre tiroirs pleins. Ensemble, ils essaient une consigne plus précise.|Trois repères plutôt qu’un seul|Le meuble~Classeur du bureau|Le tiroir~Deuxième à partir du haut|La chemise~« Maison », avec la date de mise à jour|Créez un repère facile à suivre|Comment vérifier que la consigne fonctionne?|La relire soi-même|Ajouter un mot de passe sur la fiche|Demander au proche de retrouver la chemise sans indice supplémentaire|Le test révèle les mots qui manquent dans la consigne.",
+    "Where are my instructions?|Could someone else find them?|Lise tells her brother everything is in the filing cabinet. He opens it and finds four full drawers. They try a more precise description together.|Three clues instead of one|Furniture~Office filing cabinet|Drawer~Second from the top|Folder~“Home”, marked with the date of the last update|Make a clear location note|How can Lise check that the directions work?|Read them again herself|Add a password to the sheet|Ask her brother to find the folder without another hint|The test reveals which details are missing.",
+    "Indiquez uniquement où se trouvent les consignes que vous souhaitez partager. Gardez la fiche en lieu sûr. Évitez les mots de passe, les NIP, les codes d’alarme et les numéros de compte.",
+    "Describe only where to find the instructions you want to share. Keep the sheet in a safe place. Leave out passwords, PINs, alarm codes and account numbers."
+  ],
+  [
+    [
+      "factures-absence-imprevue",
+      "bills-during-absence"
+    ],
+    "https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/droits-responsabilites/droits-activites-bancaires/droits-procurations.html?wbdisable=true",
+    "Une facture arrive demain|Qui doit vérifier quoi?|Pendant une absence imprévue, Jacques reçoit un rappel pour l’électricité. Il se souvient avoir demandé un prélèvement automatique. Sa fille veut éviter que la même facture soit payée deux fois.|Trois choses à distinguer|Échéance~Le 14 du mois|Mode prévu~Prélèvement à confirmer|Geste convenu~Prévenir Jacques et attendre sa confirmation|Préparez un rappel de facture|La fiche indique « prélèvement prévu ». Qu’est-ce que cela confirme?|La facture est payée|Un mode de paiement est prévu, mais il faut vérifier le résultat|Un proche peut utiliser le compte|Un paiement prévu et un paiement effectué sont deux choses différentes.",
+    "A bill is due tomorrow|Who checks what?|While unexpectedly away, Jacques gets a reminder about his electricity bill. He remembers requesting automatic payments. His daughter wants to avoid paying twice.|Three details to separate|Due date~The 14th|Expected method~Automatic payment to confirm|Agreed action~Notify Jacques and wait for confirmation|Prepare a bill reminder|The note says “automatic payment planned”. What does that confirm?|The bill is paid|A payment method is planned but the result needs checking|A relative can use the account|A planned payment and a completed payment are different.",
+    "Cette fiche sert à signaler une échéance. Elle ne donne aucun droit sur un compte. Si vous souhaitez qu’une personne agisse en votre nom, demandez à votre institution quelles autorisations sont nécessaires. Ne partagez pas vos codes.",
+    "This sheet flags a due date. It grants no access to an account. If you want someone to act for you, ask your financial institution what authorization is needed. Keep your codes private."
+  ],
+  [
+    [
+      "relais-responsabilites-maison",
+      "covering-home-routines"
+    ],
+    "https://www.quebec.ca/securite-situations-urgence/urgences-sinistres-risques-naturels/comment-se-preparer-a-la-maison",
+    "Et qui va nourrir le chat?|Qu’est-ce qui ne peut pas attendre?|Monique est retenue à l’extérieur. Son chat attend son repas. Une voisine lui a déjà offert son aide, mais ignore si quelqu’un est passé ce matin.|Un relais sans double visite|La tâche~Donner le repas du soir selon les consignes|La personne~La voisine confirme sa disponibilité.|Le retour attendu~« Je suis passée à 18 h. C’est fait. »|Préparez le relais à la maison|La voisine dit « je vais passer ». Que manque-t-il ensuite?|La confirmation que la tâche est faite|Le prix des croquettes|Un deuxième repas automatique|Une confirmation après la visite évite les oublis et les doublons.",
+    "Who will feed the cat?|What cannot wait?|Monique is delayed away from home. Her cat is waiting for dinner. A neighbour has offered to help but is unsure whether someone already came by this morning.|One task, one visit|Task~Give the evening meal following the instructions|Helper~The neighbour confirms she is available.|Expected reply~“I came by at 6 p.m. It’s done.”|Plan a handover at home|The neighbour says “I’ll stop by”. What is still needed afterwards?|Confirmation that the task is done|The price of cat food|An automatic second meal|A follow-up after the visit helps avoid missed or duplicate tasks.",
+    "Choisissez une tâche, une personne qui a accepté et un moment pour confirmer. Vérifiez à l’avance que la personne pourra entrer avec votre permission. Ne notez pas de code ni de cachette de clé sur la fiche.",
+    "Choose a task, a willing helper and a time to check back. Confirm in advance that the helper can enter with your permission. Do not record access codes or key hiding places on this sheet."
+  ],
+  [
+    [
+      "tester-plan-releve-famille",
+      "family-backup-rehearsal"
+    ],
+    "https://www.quebec.ca/securite-situations-urgence/urgences-sinistres-risques-naturels/comment-se-preparer-a-la-maison",
+    "Notre plan fonctionne-t-il vraiment?|Essayons cinq minutes sans mon téléphone|Denise a préparé ses fiches avec son conjoint. Ils font semblant qu’elle est absente et que son téléphone est éteint. Surprise, le seul numéro de relève se trouve dans ce téléphone.|Leur essai en trois temps|Minute 1~Retrouver les consignes|Minutes 2 et 3~Trouver un contact et la tâche du jour|Minutes 4 et 5~Corriger ce qui manque et fixer un nouvel essai|Faites le bilan de votre essai|Un numéro est introuvable. Comment savoir si la correction fonctionne?|Ranger la feuille sans la relire|Attendre une vraie urgence|Refaire le test sans le téléphone|Un deuxième essai montre si le renseignement est maintenant accessible.",
+    "Does our plan really work?|Try five minutes without my phone|Denise and her partner have prepared their sheets. They pretend she is away and her phone is off. The only backup number turns out to be on that phone.|Their five-minute rehearsal|Minute 1~Find the instructions|Minutes 2 and 3~Find a contact and today’s task|Minutes 4 and 5~Note the gaps and schedule another try|Review your rehearsal|A number is missing. How can they check their fix?|File the sheet without reading it|Wait for a real emergency|Try again without the phone|A second test shows whether the information is now accessible.",
+    "Faites cet essai avec un proche qui a accepté. Simulez les appels sans envoyer de message ni effectuer de paiement. Corrigez un point à la fois. Remplacez les copies périmées et datez la nouvelle fiche.",
+    "Practise with someone who has agreed. Simulate calls without sending messages or making payments. Fix one issue at a time. Replace outdated copies and date the new sheet."
+  ]
+]

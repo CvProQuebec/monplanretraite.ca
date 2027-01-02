@@ -14,6 +14,7 @@ import {
 export type BlogFrontMatter = {
   title: string;
   slug?: string;
+  lastUpdated?: string;
   date?: string; // ISO YYYY-MM-DD
   excerpt?: string;
   tags?: string[];
@@ -38,6 +39,7 @@ export type BlogPost = {
   slug: string;
   title: string;
   seoTitle: string;
+  lastUpdated?: string;
   date: string; // ISO
   excerpt: string;
   tags: string[];
@@ -183,14 +185,14 @@ export function buildArticleSeoTitle(title: string): string {
 }
 
 function ensureISODate(input?: string): string {
-  if (!input) return new Date().toISOString().slice(0, 10);
-  // accept "Publié le 18 septembre 2025" etc. Fallback to today.
+  if (!input) return '';
+  // accept "Publié le 18 septembre 2025" etc. Leave unknown dates blank.
   if (/^\d{4}-\d{2}-\d{2}$/.test(input)) return input;
   const parsed = Date.parse(input);
   if (!Number.isNaN(parsed)) {
     return new Date(parsed).toISOString().slice(0, 10);
   }
-  return new Date().toISOString().slice(0, 10);
+  return '';
 }
 
 function normalizeSlug(raw: string): string {
@@ -296,6 +298,7 @@ function buildCache(): BlogPost[] {
       title,
       seoTitle: buildArticleSeoTitle(title),
       date,
+      lastUpdated: fm.lastUpdated ? ensureISODate(fm.lastUpdated) : undefined,
       excerpt,
       tags,
       category,

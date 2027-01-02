@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && vite build && node scripts/seo-quebec.mjs",
     "build:analyze": "npm run build && npx vite-bundle-analyzer dist/assets",
     "build:report": "npm run build -- --reportCompressedSize",
     "preview": "vite preview",

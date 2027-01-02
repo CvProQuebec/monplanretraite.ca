@@ -14,7 +14,7 @@ const MultiSourceTax = React.lazy(() => import('../components/ui/MultiSourceTaxO
 const PlanificationSuccessorale = React.lazy(() => import('../pages/PlanificationSuccessorale'));
 const EstatePlanning = React.lazy(() => import('../pages/EstatePlanning'));
 const PlanificationDepenses = React.lazy(() => import('../pages/PlanificationDepenses'));
-const SpendingPlanningEn = React.lazy(() => import('../pages/SpendingPlanning'));
+const LiveBudget = React.lazy(() => import('../pages/LiveBudget'));
 const AssistantFinancier = React.lazy(() => import('../pages/AssistantFinancier'));
 const FinancialAssistantEn = React.lazy(() => import('../pages/FinancialAssistant'));
 const SeniorsGuidedExperience = React.lazy(() => import('../components/SeniorsGuidedExperience'));
@@ -138,8 +138,9 @@ export function RetirementRoutes() {
       <Route path="/succession-planning" element={<EstatePlanning />} />
 
       {/* Dépenses planification (FR/EN) — composants distincts */}
-      <Route path="/planification-depenses" element={<PlanificationDepenses />} />
-      <Route path="/expense-planning" element={<SpendingPlanningEn />} />
+      <Route path="/planification-depenses" element={<LiveBudget en={false} />} />
+      <Route path="/expense-planning" element={<LiveBudget en />} />
+      <Route path="/planification-depenses/scenarios" element={<PlanificationDepenses />} />
 
       {/* Assistants (FR/EN) — composants distincts */}
       <Route path="/assistant-financier" element={<AssistantFinancier />} />
@@ -174,6 +175,8 @@ export function RetirementRoutes() {
 
       {/* Simulations */}
       {LocalizedRoute({ fr: "/simulateur-monte-carlo", en: "/monte-carlo-simulator", component: MonteCarloSimulator })}
+      <Route path="/en/qpp-comparison" element={<RRQQuickCompare />} />
+      <Route path="/en/qpp-delay" element={<RRQDelaySimulator />} />
       <Route path="/rrq-quick-compare" element={<RRQQuickCompare />} />
       <Route path="/rrq-delay-simulator" element={<RRQDelaySimulator />} />
       {LocalizedRoute({ fr: "/analyse-sensibilite", en: "/sensitivity-analysis", component: SensitivityAnalysis })}

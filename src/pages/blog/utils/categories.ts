@@ -45,7 +45,7 @@ export const BLOG_TAXONOMY: BlogCategoryDef[] = [
   },
   {
     key: 'taxation',
-    fr: 'Fiscalite',
+    fr: 'Fiscalité',
     en: 'Taxation',
     descriptionFr:
       "Les strategies simples pour mieux comprendre l'impot a la retraite, proteger la SV et reduire la facture fiscale.",
@@ -90,7 +90,7 @@ export const BLOG_TAXONOMY: BlogCategoryDef[] = [
   },
   {
     key: 'health-wellness',
-    fr: 'Sante et bien-etre',
+    fr: 'Santé et bien-être',
     en: 'Health & Wellness',
     descriptionFr:
       "Les articles sur la sante, la qualite de vie, l'autonomie et le bien-etre a la retraite.",
@@ -125,7 +125,7 @@ export const BLOG_TAXONOMY: BlogCategoryDef[] = [
   },
   {
     key: 'budget-expenses',
-    fr: 'Budget et depenses',
+    fr: 'Budget et dépenses',
     en: 'Budget & Expenses',
     descriptionFr:
       'Les guides pour prevoir vos depenses, organiser votre budget et proteger votre marge de manoeuvre.',

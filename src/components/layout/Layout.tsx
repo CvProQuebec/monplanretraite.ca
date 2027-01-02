@@ -1,4 +1,6 @@
 import { LakeNav, LakeHero, horizonPaths } from '../../pages/LakePages';
+import { useRouteMetadata } from './RouteMetadata';
+import { TOOLS_CATALOG } from '@/config/tools-catalog';
 import { toolRoute } from '@/config/planAccess';
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -19,11 +21,12 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const { language } = useLanguage();
   
   const path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
-  const isEnglish = toolRoute(path)?.english ?? (
+  useRouteMetadata(path);
+  const isEnglish = path === "/free" || (path !== "/gratuit" && (toolRoute(path)?.english ?? (
     ['/kit', '/expenses', '/my-income', '/my-retirement', '/start-here', '/tools', '/my-dossier', '/my-budget', '/home', '/en'].includes(path) || path.startsWith('/en/') ||
-    (!['/', '/accueil', '/fr', '/tarifs', '/trousse', '/depenses', '/mes-revenus', '/ma-retraite', '/commencer', '/accueil', '/blog', '/fr', '/outils', '/mon-dossier', '/budget', '/mon-budget'].includes(path) &&
+    (!['/', '/accueil', '/fr', '/confiance','/mission','/bibliotheque','/tarifs', '/trousse', '/depenses', '/mes-revenus', '/ma-retraite', '/commencer', '/accueil', '/blog', '/fr', '/outils', '/mon-dossier', '/budget', '/mon-budget'].includes(path) &&
       !path.startsWith('/fr/') && language === 'en')
-  );
+  )));
 
   // Préchargement séquentiel des modules critiques pour seniors
   useEffect(() => {
@@ -31,7 +34,13 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   }, []);
   
 
-  const v7 = horizonPaths.indexOf(path);
+  const resource = TOOLS_CATALOG.find(t=>t.routeFr===path||t.routeEn===path);
+  const v7 = path.startsWith('/gratuit/') ? 12 : path.startsWith('/free/') ? 13 : path.startsWith('/blog/') ? 8 : path.startsWith('/en/blog/') ? 9 : horizonPaths.indexOf(path);
+  useEffect(() => {
+    if (v7 < 8) return;
+    document.documentElement.lang = v7 % 2 ? 'en' : 'fr';
+    if (!location.hash) window.scrollTo(0, 0);
+  }, [v7, path]);
   const lakeHome = ['/', '/en', '/fr', '/accueil', '/home'].includes(path);
   const compactForm = ['/expenses','/depenses','/mes-revenus','/my-income','/my-retirement','/ma-retraite'].includes(path);
   useEffect(() => {
@@ -74,8 +83,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Header adaptatif - ancienne navigation + 4 blocs seniors uniquement sur accueil */}
       {!lakeHome && v7 < 0 && <AdaptiveHeader isEnglish={isEnglish} />}
       
-      {v7 >= 0 && <LakeNav key={path} index={v7} />}
-      <main className={v7 >= 0 ? "horizon-pages" : compactForm ? "mpr-form-page" : undefined}>{v7 >= 0 && <LakeHero index={v7} />}{children}</main>
+      {v7 >= 0 && <LakeNav key={path} index={v7} otherPath={v7>=12 && resource ? (v7===12 ? resource.routeEn : resource.routeFr) : undefined} />}
+      <main className={v7 >= 0 ? "horizon-pages" : compactForm ? "mpr-form-page" : undefined}>{v7 >= 0 && v7 < 8 && <LakeHero index={v7} />}{children}</main>
       <Footer isEnglish={isEnglish} />
     </div>
   );

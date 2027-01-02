@@ -118,3 +118,12 @@ it('clears privilege on auth failure and unsubscribes at unmount', async () => {
   view.unmount();
   expect(state.stop).toHaveBeenCalled();
 });
+
+it.each([['free',12],['essential',19],['professional',27],['expert',33],['invalid',12]] as const)('signed claim %s has the expected tool count',async (plan,count)=>{
+  mount('/celiapp');
+  await account('L',plan);
+  const tier=session.user?.toolPlan ?? 'free';
+  expect(TOOLS_CATALOG.filter(t=>permits(tier,t.plan))).toHaveLength(count);
+  expect(!!screen.queryByText('protected-content')).toBe(count>=19);
+  expect(!!document.querySelector('a[href="/optimisation-ferr"]')).toBe(count>=27);
+});

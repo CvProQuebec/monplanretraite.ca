@@ -1,0 +1,22 @@
+import {test,expect} from '@playwright/test';
+for(const en of [true,false])test('M library filters, print and privacy '+en,async({page})=>{
+  await page.setViewportSize({width:375,height:850});
+  await page.goto(en?'/en/library':'/bibliotheque');
+  const checks=page.locator('.offer9 input');
+  await expect(checks).toHaveCount(18);
+  await checks.first().check();
+  const topics=page.locator('.topics9 button');
+  await topics.nth(2).click();
+  await expect(checks).toHaveCount(6);
+  await page.emulateMedia({media:'print'});
+  await expect(page.locator('.topics9')).toBeHidden();
+  await expect(page.locator('.shelf9 article:visible')).toHaveCount(2);
+  await page.emulateMedia({media:'screen'});
+  await topics.first().click();
+  await expect(checks.first()).toBeChecked();
+  await page.reload();
+  await expect(checks.first()).not.toBeChecked();
+  await page.locator('.offer9 .hidePrint a').first().click();
+  await expect(page.locator('.offer9 h1')).toContainText(en?'confidence':'confiance');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
+});

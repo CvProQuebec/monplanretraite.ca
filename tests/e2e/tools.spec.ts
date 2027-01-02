@@ -12,5 +12,5 @@ test("tools catalogue displays gated cards and links to pricing", async ({ page 
   await expect(plans).toBeVisible();
   await expect(plans).toHaveAttribute("href", "/tarifs");
   await plans.click();
-  await expect(page.getByRole("heading", { name: /Les forfaits MonPlanRetraite/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Un forfait à votre rythme/i })).toBeVisible();
 });

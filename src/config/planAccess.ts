@@ -1,11 +1,11 @@
 import { TOOLS_CATALOG, type PlanTier } from './tools-catalog';
 
-export function verifiedPlan(value: unknown): PlanTier {
+export function verifiedPlan(value: unknown): Exclude<PlanTier, 'essential'> {
   return value === 'professional' || value === 'expert' ? value : 'free';
 }
 
 export function permits(plan: PlanTier, required: PlanTier): boolean {
-  return required === 'free' || plan === 'expert' ||
+  return (required === 'essential' && ['essential','professional'].includes(plan)) || required === 'free' || plan === 'expert' ||
     (plan === 'professional' && required === 'professional');
 }
 

@@ -26,7 +26,7 @@ function estimateAtAgeFromKnown(currentAge: number, knownMonthlyAtCurrent: numbe
 export default function RRQDelaySimulator() {
   const { userData } = useRetirementData();
   const { language } = useLanguage();
-  const isFrench = language === 'fr';
+  const isFrench = window.location.pathname.startsWith('/en/qpp-') ? false : window.location.pathname.startsWith('/rrq-') || language === 'fr';
 
   const age1 = useMemo(() => calcAge(userData?.personal?.naissance1), [userData?.personal?.naissance1]);
   const age2 = useMemo(() => calcAge(userData?.personal?.naissance2), [userData?.personal?.naissance2]);

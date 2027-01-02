@@ -56,10 +56,10 @@ export default function Home() {
     </nav>
     <section className="hero">
       <img src="/hero-couple.png" alt="" />
-      <div className="intro"><div className="label">{t('Planifier sa retraite au Québec','Retirement planning in Québec')}</div>
-        <h1>{en?<>How much will you have left <i>each month</i> in retirement?</>:<>À la retraite, <br/>combien vous <span style={{whiteSpace:'nowrap'}}>restera-t-il</span> <i style={{whiteSpace:'nowrap'}}>chaque mois?</i></>}</h1>
-        <p>{t('Comparez vos revenus et vos dépenses pour voir ce que vous pourrez consacrer à vos projets.','Compare income and expenses to see what you can set aside for your plans.')}</p>
-        <div className="actions"><a className="go" href="#budget">{t('Essayer le simulateur','Try the simulator')}<ArrowRight aria-hidden/></a>{start}</div>
+      <div className="intro"><div className="label">{t('Conçu au Québec · MonPlanRetraite.ca','Made in Québec · MonPlanRetraite.ca')}</div>
+        <h1>{en?<>Plan for retirement. <i>Protect your family.</i></>:<>Préparer ma retraite. <i>Protéger mes proches.</i></>}</h1>
+        <p>{t('Découvrez ce qui vous reste chaque mois. Commencez avec les outils gratuits, même si vous épargnez un petit montant.','See what is left each month. Start with free tools, even if you can only save a little.')}</p>
+        <div className="actions"><a className="go" href={en?"/free":"/gratuit"}>{t('12 ressources gratuites','12 free resources')}<ArrowRight aria-hidden/></a><a href="#budget">{t('Essayer le simulateur','Try the simulator')}</a></div>
       </div>
     </section>
     <div className="paths">{cards.map(({Icon,url,title,text})=><Link className="path" key={url} to={url}>

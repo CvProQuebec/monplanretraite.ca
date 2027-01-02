@@ -33,8 +33,6 @@ interface UpgradeResult {
 // Configuration Stripe (à remplacer par vos vraies clés)
 const STRIPE_CONFIG = {
   publishableKey: (import.meta as any).env?.VITE_STRIPE_PUBLISHABLE_KEY,
-  secretKey: (import.meta as any).env?.VITE_STRIPE_SECRET_KEY, // Utilisé côté serveur uniquement
-  webhookSecret: (import.meta as any).env?.VITE_STRIPE_WEBHOOK_SECRET
 };
 
 // Plan IDs Stripe (à remplacer par vos vrais IDs)
@@ -84,7 +82,13 @@ export class StripeUpgradeService {
   /**
    * Vérifier si l'upgrade est possible
    */
+  private checkoutEnabled(): boolean {
+    // Keep legacy checkout disabled until the server has verified annual prices.
+    return false;
+  }
+
   canUpgrade(fromPlan: SubscriptionPlan, toPlan: SubscriptionPlan): boolean {
+    if (!this.checkoutEnabled()) return false;
     if (fromPlan === 'free' && toPlan === 'professional') return true;
     if (fromPlan === 'free' && toPlan === 'expert') return true;
     if (fromPlan === 'professional' && toPlan === 'expert') return true;
@@ -116,6 +120,7 @@ export class StripeUpgradeService {
     currentSubscriptionId?: string
   ): Promise<{ sessionId: string; url: string }> {
     try {
+      if (!this.canUpgrade(fromPlan, toPlan)) throw new Error('Checkout disabled');
       // 1. Calculer le prix d'upgrade
       const upgradePrice = this.calculateUpgradePrice(fromPlan, toPlan, subscriptionStartDate);
       

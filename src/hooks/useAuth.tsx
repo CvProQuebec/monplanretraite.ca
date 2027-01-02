@@ -72,6 +72,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           id: account.uid,
           email: account.email ?? '',
           displayName: account.displayName ?? '',
+          toolPlan: token.claims.plan === 'essential' ? 'essential' : verifiedPlan(token.claims.plan),
           plan: verifiedPlan(token.claims.plan),
           createdAt: new Date(account.metadata.creationTime ?? token.issuedAtTime),
           updatedAt: new Date(token.issuedAtTime),

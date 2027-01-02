@@ -7,15 +7,15 @@ import { permits } from '@/config/planAccess';
 export function ToolCard({ tool, english }: { tool: ToolItem; english?: boolean }) {
   const language = useLanguage();
   const isEnglish = english ?? language.isEnglish;
-  const { currentPlan } = useSubscriptionLimits();
-  const locked = !permits(currentPlan, tool.plan);
+  const { toolPlan } = useSubscriptionLimits();
+  const locked = !permits(toolPlan, tool.plan);
 
   const title = isEnglish ? tool.titleEn : tool.titleFr;
   const desc = isEnglish ? tool.descEn : tool.descFr;
   const href = isEnglish ? tool.routeEn : tool.routeFr;
 
   const planClass =
-    tool.plan === 'free' ? 'plan-free' : tool.plan === 'professional' ? 'plan-pro' : 'plan-expert';
+    tool.plan === 'free' ? 'plan-free' : tool.plan !== 'expert' ? 'plan-pro' : 'plan-expert';
 
   const planLabel =
     tool.plan === 'free'
@@ -23,15 +23,17 @@ export function ToolCard({ tool, english }: { tool: ToolItem; english?: boolean 
         ? 'Free'
         : 'Gratuit'
       : tool.plan === 'professional'
-        ? isEnglish
-          ? 'Professional'
-          : 'Pro'
+        ? 'Plus'
+        : tool.plan === 'essential' ? (isEnglish ? 'Essential' : 'Essentiel')
         : 'Expert';
 
   const cardLabel = `${title} - ${planLabel}`;
+  const budget = tool.id === 'expense-planning';
+  const buttonText = budget ? (isEnglish ? 'Calculate my budget' : 'Calculer mon budget')
+    : (isEnglish ? 'Open this tool' : 'Ouvrir cet outil');
   const actionLabel = locked
     ? `${isEnglish ? 'View required plan for' : 'Voir le forfait requis pour'} ${title}`
-    : `${isEnglish ? 'Open this tool' : 'Ouvrir cet outil'} ${title}`;
+    : `${buttonText} — ${title}`;
 
   return (
     <article
@@ -47,13 +49,6 @@ export function ToolCard({ tool, english }: { tool: ToolItem; english?: boolean 
 
       <p className="text-left text-[16px] leading-7 text-[color:var(--mpr-text)]">{desc}</p>
 
-      <p className="mt-2 text-left text-[16px] leading-6 text-[color:var(--mpr-text-muted)]">
-        <strong>{isEnglish ? 'Useful for:' : 'Utile pour :'}</strong>{' '}
-        {isEnglish
-          ? 'understanding your situation and preparing a clearer discussion with your planner.'
-          : 'mieux comprendre votre situation et préparer une discussion plus claire avec votre planificateur.'}
-      </p>
-
       <div className="mt-4">
         {locked ? (
           <a
@@ -66,25 +61,11 @@ export function ToolCard({ tool, english }: { tool: ToolItem; english?: boolean 
         ) : (
           <div className="flex items-start gap-2">
             <a className="senior-btn senior-btn-secondary" href={href} aria-label={actionLabel}>
-              {isEnglish ? 'Open this tool' : 'Ouvrir cet outil'}
-            </a>
-            <a className="senior-btn senior-btn-primary" href={isEnglish ? '/my-dossier' : '/mon-dossier'}>
-              {isEnglish ? 'Prepare my retirement file' : 'Préparer mon dossier'}
+              {buttonText}
             </a>
           </div>
         )}
       </div>
-
-      {!locked && (
-        <div className="mt-3">
-          <a
-            className="text-[16px] font-semibold text-[color:var(--mpr-primary)] underline underline-offset-2"
-            href={isEnglish ? '/start-here' : '/commencer'}
-          >
-            {isEnglish ? 'Not sure where to start?' : 'Par où commencer ?'}
-          </a>
-        </div>
-      )}
     </article>
   );
 }

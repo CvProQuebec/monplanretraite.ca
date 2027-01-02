@@ -1,0 +1,57 @@
+[
+  [
+    [
+      "demander-coup-de-main",
+      "asking-for-a-hand"
+    ],
+    "https://www.quebec.ca/famille-et-soutien-aux-personnes/personne-proche-aidante/reconnaitre-personnes-proches-aidantes",
+    "Un coup de main, à ma façon|Comment demander juste ce qu’il faut?|Louise aime choisir ses fruits, mais les sacs sont lourds à rapporter. Son fils propose de faire toute l’épicerie. Elle aimerait garder le plaisir de choisir.|La demande de Louise|Je garde~Le choix des aliments|Je demande~De transporter les sacs|Je précise~Samedi à 11 h, au magasin|Formulez votre demande|Quelle offre respecte le souhait de Louise?|Choisir les fruits à sa place|La rejoindre à la sortie pour porter les sacs|Annuler sa sortie|Elle garde le plaisir de choisir et obtient de l’aide pour le trajet du retour.",
+    "A hand on my terms|How can I ask for just enough help?|Louise enjoys picking out fruit but finds the bags heavy on the way home. Her son offers to shop for her. She would like to keep choosing her own food.|Louise’s request|I keep~Choosing my food|I ask for~Help carrying bags|I specify~Saturday at 11 a.m. at the store|Make your request|Which offer respects Louise’s wishes?|Choose her fruit for her|Meet her at the exit to carry the bags|Cancel her outing|She keeps choosing her food and gets help on the way home.",
+    "Commencez par la partie que vous souhaitez garder. Nommez ensuite une seule tâche à confier. Vérifiez si la personne est disponible et laissez-lui le temps de répondre.",
+    "Start with what you want to keep doing. Name one task you would like help with. Check availability and give the other person time to answer."
+  ],
+  [
+    [
+      "rendez-vous-accompagne",
+      "appointment-companion"
+    ],
+    "https://www.quebec.ca/famille-et-soutien-aux-personnes/personne-proche-aidante/reconnaitre-personnes-proches-aidantes",
+    "Deux à mon rendez-vous|Qui prendra la parole?|Gilles veut expliquer sa situation lui-même. Il aimerait que sa sœur prenne des notes, car il oublie parfois la prochaine étape en sortant.|Avant de partir|Gilles~Prépare ses questions|Sa sœur~Note les réponses avec son accord|En sortant~Ils relisent ensemble la prochaine étape|Choisissez le rôle de votre proche|Gilles veut parler lui-même. Que peut faire sa sœur?|Attendre son signal et noter la suite|Répondre à toutes les questions|Décider du prochain rendez-vous seule|Le rôle convenu laisse Gilles mener la conversation.",
+    "Two at my appointment|Who will speak?|Gilles wants to explain his situation himself. He would like his sister to take notes because he sometimes forgets the next step on the way out.|Before leaving|Gilles~Prepares questions|His sister~Takes notes with his permission|Afterwards~They review the next step together|Choose a role for your companion|Gilles wants to speak for himself. How can his sister help?|Wait for his cue and note the next step|Answer every question|Decide on the next appointment alone|Their agreement lets Gilles lead the conversation.",
+    "Avant le rendez-vous, convenez du rôle de votre proche. Si vous souhaitez aborder un sujet en privé, dites-le. Avant de partir, reformulez la prochaine étape avec vos mots.",
+    "Agree on your companion’s role before the appointment. Say if you want to discuss something in private. Before leaving, put the next step in your own words."
+  ],
+  [
+    [
+      "repartir-aide-famille",
+      "sharing-family-tasks"
+    ],
+    "https://www.quebec.ca/famille-et-soutien-aux-personnes/personne-proche-aidante/reconnaitre-personnes-proches-aidantes",
+    "Qui fait quoi cette semaine?|Comment éviter deux voyages pour rien?|Les deux filles de Marcel ont acheté du pain le même jour. Personne n’avait confirmé le transport du jeudi. Marcel propose une courte liste commune.|La semaine de Marcel|Lundi~Anne confirme les courses|Jeudi~Le transport reste à confirmer|Dimanche~Marcelle propose un appel|Répartissez trois tâches|Deux personnes ont offert le transport sans confirmer. Que manque-t-il?|Une autre liste de courses|Une deuxième voiture|Une personne qui confirme le trajet et l’heure|Une offre devient un arrangement quand la personne confirme ce qu’elle fera et quand.",
+    "Who does what this week?|How can we avoid duplicate errands?|Both of Marcel’s daughters bought bread on the same day. Nobody confirmed Thursday’s ride. Marcel suggests a short shared list.|Marcel’s week|Monday~Anne confirms shopping|Thursday~The ride still needs confirmation|Sunday~Marcelle offers to call|Share three tasks|Two people offered a ride but neither confirmed. What is missing?|Another shopping list|A second car|Someone confirming the trip and time|An offer becomes a plan when someone confirms what they will do and when.",
+    "Choisissez une personne par tâche avec son accord. Marquez ce qui reste à confirmer. Sur la fiche imprimée, ajoutez les heures puis revoyez la liste avec la personne qui reçoit l’aide.",
+    "With everyone’s agreement, choose one person per task. Flag what still needs confirmation. Add times on the printed sheet and review it with the person receiving help."
+  ],
+  [
+    [
+      "transport-solution-rechange",
+      "backup-ride"
+    ],
+    "https://www.quebec.ca/famille-et-soutien-aux-personnes/personne-proche-aidante/reconnaitre-personnes-proches-aidantes",
+    "Mon transport tombe à l’eau|Qui peut prendre le relais?|La veille de son rendez-vous, Claire apprend que son voisin ne pourra pas la conduire. Son frère peut la déposer, mais il travaille tout l’après-midi.|Deux trajets à prévoir|Aller~Son frère confirme 9 h|Retour~Personne pour le moment|Solution à vérifier~Appeler le service de transport et demander le coût|Préparez votre aller-retour|Le frère de Claire confirme seulement l’aller. Que reste-t-il à faire?|Confirmer le retour et le lieu de rencontre|Supposer qu’il restera sur place|Rayer le retour de la liste|Chaque trajet mérite sa propre confirmation.",
+    "My ride fell through|Who can step in?|The day before her appointment, Claire learns her neighbour cannot drive her. Her brother can drop her off but works all afternoon.|Two trips to plan|There~Her brother confirms 9 a.m.|Back~Nobody yet|Option to check~Call a transport service and ask the price|Plan both trips|Claire’s brother only confirms the ride there. What still needs doing?|Confirm the ride back and meeting point|Assume he will stay|Delete the return trip|Each trip needs its own confirmation.",
+    "Notez séparément le départ, le retour et une solution de rechange. Avant de compter sur un service, vérifiez son horaire, son coût et ses conditions de réservation.",
+    "Write down the outward trip, the return trip and a backup separately. Check hours, prices and booking requirements before relying on a service."
+  ],
+  [
+    [
+      "proche-aidant-repit",
+      "caregiver-break"
+    ],
+    "https://www.quebec.ca/famille-et-soutien-aux-personnes/personne-proche-aidante/ressources-services-soutien-personnes-proches-aidantes",
+    "J’ai besoin de souffler|Comment demander un peu de répit?|Depuis plusieurs mois, Pauline passe ses samedis chez son père. Elle aimerait retourner à la chorale. Son père est d’accord pour recevoir son neveu pendant la répétition.|Un premier essai|Besoin~Deux heures le samedi|Relais~Demander au neveu s’il est disponible|Après l’essai~Vérifier avec chacun comment ça s’est passé|Préparez une demande de relais|Le neveu ne peut pas venir. Quelle démarche laisse une place aux besoins de chacun?|Faire comme s’il avait accepté|Revoir les possibilités avec le père de Pauline|Abandonner toute idée de répit|Ils peuvent chercher ensemble un autre moment, une autre personne ou une ressource de soutien.",
+    "I need a breather|How can I ask for a break?|Pauline has spent Saturdays with her father for months. She misses choir practice. Her father would welcome a visit from his nephew during rehearsal.|A first try|Need~Two hours on Saturday|Relief~Ask whether the nephew is available|Afterwards~Ask everyone how it went|Plan a request for relief|The nephew cannot come. Which step respects everyone’s needs?|Act as though he agreed|Review the options with Pauline’s father|Give up on taking breaks|They can explore another time, another person or a support service together.",
+    "Décrivez la durée et l’aide souhaitées. Avant de partir, confirmez que la personne aidée est d’accord et que le relais peut répondre à ses besoins. Si vos proches ne sont pas disponibles, consultez les ressources de soutien du Québec.",
+    "Describe how much time and what help you need. Before leaving, confirm the person receiving help agrees and the replacement can meet their needs. If family is unavailable, explore Quebec support resources."
+  ]
+]

@@ -3,7 +3,7 @@ import {Link} from 'react-router-dom';
 import './Horizon.css';
 import './LakePages.css';
 
-export const horizonPaths = ['/commencer','/start-here','/outils','/tools','/trousse','/kit','/tarifs','/en/pricing'];
+export const horizonPaths = ['/commencer','/start-here','/outils','/tools','/trousse','/kit','/tarifs','/en/pricing','/blog','/en/blog','/planification-depenses','/expense-planning','/gratuit','/free','/mission','/en/mission','/bibliotheque','/en/library','/confiance','/en/trust'];
 const labels = ['Par où commencer','Start here','Calculateurs','Calculators','Trousse familiale','Family kit','Tarifs','Pricing'];
 const copy = [
  ['Un premier pas','vers la retraite.','Revenus, dépenses, dossier. Avancez à votre rythme, une décision à la fois.'],
@@ -12,18 +12,18 @@ const copy = [
  ['Which calculation','would help?','Choose a topic to find the calculator that answers your question.'],
  ['Si quelque chose','vous arrivait demain…','Aidez vos proches à retrouver vos documents importants quand ils en auront besoin.'],
  ['If something happened','tomorrow…','Help your family find important documents when they need them.'],
- ['Choisissez votre','horizon.','Comparez les profils, les simulations et les rapports inclus dans chaque forfait.'],
- ['Choose your','horizon.','Compare the profiles, simulations and reports included in each plan.']
+ ['Choisissez votre','horizon.','Commencez gratuitement. Comparez les outils inclus dans chaque forfait.'],
+ ['Choose your','horizon.','Start for free. Compare the tools included in each plan.']
 ];
-export function LakeNav({index}:{index:number}){
+export function LakeNav({index,otherPath}:{index:number;otherPath?:string}){
  const [open,setOpen]=React.useState(false);
  const en=index%2;
  return <div className="lac lake-nav"><nav className={open?'open':''} aria-label={en?'Main navigation':'Navigation principale'}>
  <Link to={en?'/en':'/'}><img src="/logo-planretraite.png" alt="MonPlanRetraite.ca"/></Link>
  <button className="menu" aria-expanded={open} aria-controls="lake-links" onClick={()=>setOpen(!open)}>Menu ☰</button>
- <div id="lake-links">{[0,2,8,6,4].map(i=>i===8?<Link key={i} to={en?'/en/blog':'/blog'}>{en?'Blog':'Blogue'}</Link>:
+ <div id="lake-links">{[0,2,8,6,4].map(i=>i===8?<Link key={i} aria-current={index===8+en?'page':undefined} to={en?'/en/blog':'/blog'}>{en?'Blog':'Blogue'}</Link>:
  <Link key={i} className={i===4?'pill':''} aria-current={index===i+en?'page':undefined} to={horizonPaths[i+en]}>{labels[i+en]}</Link>)}</div>
- <a href={horizonPaths[index^1]} hrefLang={en?'fr':'en'}><strong>{en?'FR':'EN'}</strong></a>
+ <a href={otherPath || horizonPaths[index^1]} hrefLang={en?'fr':'en'}><strong>{en?'FR':'EN'}</strong></a>
  </nav></div>
 }
 export function LakeHero({index}:{index:number}){

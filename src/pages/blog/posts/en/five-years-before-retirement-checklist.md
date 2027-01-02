@@ -1,4 +1,4 @@
-﻿---
+---
 title: 'The 5 Years Before Retirement: Your Ultimate Checklist'
 slug: five-years-before-retirement-checklist
 date: '2026-03-07'
@@ -18,7 +18,7 @@ relatedSlugEn: five-years-before-retirement-checklist
 
 # The 5 Years Before Retirement: Your Ultimate Checklist
 
-*Published March 1, 2026*
+
 
 The 5 years before retirement are the most important of your entire working life. What you do, or fail to do, during this period will determine the quality of your retirement for the next 30 years.
 

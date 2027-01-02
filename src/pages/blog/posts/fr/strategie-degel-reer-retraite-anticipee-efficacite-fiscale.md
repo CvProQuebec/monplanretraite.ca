@@ -3,7 +3,7 @@ title: 'Stratégie Dégel REER: Retraite anticipée entre 60 et 71 avec efficaci
 slug: strategie-degel-reer-retraite-anticipee-efficacite-fiscale
 date: '2026-05-13'
 lastUpdated: '2026-05-13'
-excerpt: 'La plupart des Canadiens attendent 71 ans pour toucher à leur REER. Mais cette stratégie pourrait vous coûter cher. Le Dégel REER vous permet de prendre votre retraite à 60 ans, de faire des retraits planifiés, et de conserver plus d'argent grâce à l'efficacité fiscale. Guide complet avec études de cas.'
+excerpt: 'Cet article explore des scénarios de retraits du REER entre 60 et 71 ans selon différentes hypothèses fiscales.'
 category: Planification de retraite avancée
 language: fr
 tags:

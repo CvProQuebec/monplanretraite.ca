@@ -1,0 +1,67 @@
+[
+  [
+    [
+      "faux-appel-banque",
+      "fake-bank-call"
+    ],
+    "https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/fraude-credit.html",
+    "Ma banque au bout du fil?|Pourquoi me demande-t-on mon NIP?|Pendant le souper, le téléphone de Nicole affiche le nom de sa banque. Un homme lui parle d’un achat suspect. Il lui demande son numéro d’identification personnel, ou NIP. Nicole a peur de perdre son argent.|Nicole reprend la main|Ce qu’elle entend~« Il faut agir maintenant. »|Ce qu’elle répond~« Je vais vérifier moi-même. »|Son geste~Elle raccroche et compose le numéro au dos de sa carte.|Choisissez la suite de l’appel|L’homme rappelle et connaît le nom de Nicole. Quel numéro utiliser pour vérifier?|Celui qu’il lui dicte|Celui au dos de sa carte|Celui de l’appel manqué|Le numéro sur sa carte a été obtenu indépendamment de l’appel.",
+    "Is that really my bank?|Why are they asking for my PIN?|During dinner, Nicole sees her bank’s name on her phone. A caller mentions a suspicious purchase and asks for her personal identification number, or PIN. Nicole is afraid of losing money.|Nicole takes control|What she hears~“You must act now.”|What she says~“I will check for myself.”|What she does~She hangs up and calls the number on the back of her card.|Choose what happens next|The caller knows Nicole’s name. Which number should she use to check?|The number he gives her|The one on her card|The missed call number|The number on her card comes from a source independent of the call.",
+    "Je raccroche. Je ne donne jamais mon NIP. Je contacte ma banque au numéro inscrit sur ma carte. Si j’ai révélé mon NIP, je le change immédiatement et je préviens ma banque.",
+    "I hang up. I never share my PIN. I call my bank using the number on my card. If I shared my PIN, I change it immediately and notify my bank.",
+    "« Restez en ligne pendant que je vérifie. »|Attendre ses instructions|Raccrocher sans donner de code|En restant en ligne, Nicole laisse l’appelant diriger la vérification.|Nicole peut maintenant joindre sa banque par ses propres moyens.",
+    "“Stay on the line while I check.”|Wait for instructions|Hang up without sharing a code|Staying on the line lets the caller control the verification.|Nicole can now contact the bank independently."
+  ],
+  [
+    [
+      "urgence-faux-petit-enfant",
+      "grandchild-emergency-call"
+    ],
+    "https://antifraudcentre-centreantifraude.ca/features-vedette/2023/02/grandparent-scam-arnaque-grands-parents-fra.htm?wbdisable=true",
+    "Grand-papa, ne le dis à personne|Comment aider sans se précipiter?|André entend une voix qui ressemble à celle de son petit-fils. On lui réclame de l’argent pour une urgence. La personne insiste pour qu’il garde le secret.|André fait une pause|Pression~Un paiement immédiat et le silence|Sa réponse~« Je tiens à toi. Je vais te rappeler. »|Vérification~Il utilise le numéro déjà inscrit dans son carnet.|Et si le téléphone ne répond pas?|Une personne propose de venir chercher l’argent. Que fait André?|Il attend une vérification indépendante avant tout paiement|Il prépare une enveloppe|Il demande au messager de confirmer l’histoire|Un messager envoyé par la même personne ne confirme pas son identité.",
+    "Grandpa, please don’t tell anyone|How can I help without rushing?|André hears a voice that sounds like his grandson. The caller asks for money for an emergency and insists on secrecy.|André pauses|Pressure~Immediate payment and secrecy|His reply~“I care about you. I’ll call you back.”|Verification~He uses the number already in his address book.|What if nobody answers?|Someone offers to pick up the money. What does André do?|Wait for independent verification before paying|Prepare an envelope|Ask the courier to confirm the story|A courier sent by the same caller cannot independently verify the story.",
+    "Je n’envoie rien sous pression. Je rappelle mon proche à son numéro habituel. Sans réponse, je vérifie auprès d’une autre personne de confiance. En cas de danger immédiat, je compose le 911.",
+    "I send nothing under pressure. I call my relative at their usual number. If there is no answer, I check with another trusted person. In immediate danger, I call 911.",
+    "Le petit-fils ne répond pas. Le messager serait déjà en route.|Appeler un autre proche avec un numéro connu|Remettre une petite somme en attendant|Même une petite somme peut être perdue. Le silence du petit-fils ne confirme pas l’histoire.|André cherche une confirmation en dehors de cet appel.",
+    "The grandson does not answer. A courier is supposedly on the way.|Call another relative at a known number|Give a small amount in the meantime|Even a small amount could be lost. No answer does not confirm the story.|André checks with someone outside the call."
+  ],
+  [
+    [
+      "texto-fausse-amende",
+      "fake-fine-text"
+    ],
+    "https://www.quebec.ca/justice-et-etat-civil/infractions-et-amendes/paiement-amende",
+    "Une amende par texto?|Le message semble officiel. Que faire?|Rita reçoit un texto qui prétend venir du ministère de la Justice du Québec. On lui réclame 48 $ avant minuit. Elle se demande si elle a oublié une contravention.|Rita sépare deux questions|Le texto~Le Ministère ne réclame pas le paiement des amendes par texto.|Le lien~Elle ne l’ouvre pas et supprime le message frauduleux.|Le doute~Elle consulte Québec.ca par ses propres moyens.|Choisissez comment vérifier|Rita retrouve un constat papier. Comment vérifie-t-elle les modes de paiement?|En répondant au texto|Avec le lien du texto|Sur Québec.ca, ouvert séparément|Le constat peut être réel même si le texto est faux. La vérification se fait séparément.",
+    "A fine by text message?|It looks official. What now?|Rita gets a text claiming to come from Quebec’s justice ministry. It demands $48 by midnight. She wonders whether she forgot a ticket.|Rita separates two questions|The text~The ministry does not request payment of fines by text.|The link~She leaves it unopened and deletes the fraudulent message.|The doubt~She visits Québec.ca independently.|Choose how to check|Rita finds a paper ticket. How can she check payment methods?|Reply to the text|Use the text link|Open Québec.ca separately|The ticket could be real even if the text is fake. Check separately.",
+    "Je ne clique pas sur le lien du faux texto. Je supprime le message. Pour vérifier une amende du ministère de la Justice du Québec, je consulte directement Québec.ca. Si j’ai fourni mes renseignements bancaires, je contacte ma banque immédiatement.",
+    "I do not click the fake text link. I delete the message. For a Quebec justice ministry fine, I visit Québec.ca directly. If I shared banking details, I contact my bank immediately.",
+    "Le message contient le mot « Québec ». Quel chemin choisir?|Ouvrir le lien pour examiner le logo|Ouvrir le site officiel moi-même|Un logo peut être copié. Inutile d’ouvrir le lien pour le vérifier.|Rita évite le lien fourni et garde la possibilité de vérifier son dossier.",
+    "The message contains the word “Quebec”. Which route should Rita take?|Open the link to inspect the logo|Open the official site independently|A logo can be copied. There is no need to open the link to inspect it.|Rita avoids the supplied link while still checking her situation."
+  ],
+  [
+    [
+      "pression-financiere-proche",
+      "financial-pressure-family"
+    ],
+    "https://www.quebec.ca/famille-et-soutien-aux-personnes/violences/maltraitance-aines-personnes-vulnerables/services-aide-ressources",
+    "Je veux garder mon mot à dire|Et si la pression vient d’un proche?|Depuis son déménagement, Thérèse accepte de l’aide pour ses factures. Une personne de sa famille insiste maintenant pour qu’elle signe un document sans le lire. Thérèse aimerait parler à quelqu’un en privé.|Thérèse choisit son rythme|Sa limite~« Je veux avoir le temps de lire. »|Son choix~Demander un avis indépendant|Sa sécurité~Si parler sur place est risqué, chercher un moment sûr pour obtenir de l’aide.|Préparez une phrase à votre rythme|Thérèse craint une réaction agressive. Quelle option respecte sa sécurité?|Affronter la personne seule|Chercher de l’aide dans un endroit sûr|Signer pour éviter de poser des questions|Elle peut demander du soutien sans confronter la personne. En cas de danger immédiat, appeler le 911.",
+    "I want a say in my own finances|What if the pressure comes from family?|Since moving, Thérèse has accepted help with bills. A relative now insists she sign a document without reading it. She would like to speak with someone privately.|Thérèse sets the pace|Her boundary~“I want time to read this.”|Her choice~Ask for independent advice|Her safety~If speaking up feels risky, look for a safe moment to get help.|Practise a phrase at your own pace|Thérèse fears an aggressive reaction. Which option puts safety first?|Confront the person alone|Seek help from a safe place|Sign to avoid questions|She can seek help without confronting the person. In immediate danger, call 911.",
+    "Si je peux le faire sans danger, je prends le temps de réfléchir avant de signer. Au Québec, la Ligne Aide Maltraitance Adultes Aînés offre de l’écoute et de l’accompagnement en français et en anglais au 1 888 489-2287. Danger immédiat : 911.",
+    "If it is safe, I take time to think before signing. In Quebec, the Ligne Aide Maltraitance Adultes Aînés offers support in English and French at 1 888 489-2287. Immediate danger: 911.",
+    "Thérèse est seule avec une personne de confiance. Comment exprimer ce qu’elle veut?|« Aide-moi à comprendre. Je prendrai ma décision ensuite. »|« Décide à ma place même si je ne suis pas d’accord. »|Thérèse souhaite comprendre et garder son choix. Elle peut le dire sans se justifier.|Elle demande une aide précise tout en gardant la décision.",
+    "Thérèse is speaking privately with someone she trusts. What can she say?|“Help me understand. I will decide afterwards.”|“Decide for me even if I disagree.”|Thérèse wants to understand and keep her choice. She can say that without justifying herself.|She asks for specific help and keeps the decision."
+  ],
+  [
+    [
+      "fraude-apres-virement",
+      "fraud-after-transfer"
+    ],
+    "https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-fra.htm?wbdisable=true",
+    "J’ai déjà envoyé l’argent|Que faire maintenant?|Paul vient de faire un virement. Il découvre que le destinataire se faisait passer pour son fils. Il a honte et hésite à en parler. Il peut demander de l’aide dès maintenant.|Les démarches de Paul|Sans attendre~Il prévient l’institution qui a transféré l’argent.|Preuves~Il garde les reçus et les messages.|Signalement~Il communique avec la police locale et le Centre antifraude du Canada.|Préparez le premier appel|Un inconnu promet de récupérer la somme contre des frais. Que faire?|Ne rien verser et vérifier avec sa banque|Payer pour aller plus vite|Fournir ses codes d’accès|Une nouvelle fraude peut viser les personnes qui ont déjà perdu de l’argent. Aucune récupération n’est garantie.",
+    "I already sent the money|What can I do now?|Paul has just sent money to someone pretending to be his son. He feels embarrassed and hesitates to speak up. He can ask for help right away.|Paul’s next steps|Without delay~Notify the institution that sent the money.|Evidence~Keep receipts and messages.|Report~Contact local police and the Canadian Anti-Fraud Centre.|Prepare the first call|A stranger promises to recover the money for a fee. What should Paul do?|Pay nothing and check with his bank|Pay to speed things up|Share login codes|People who lost money may be targeted again. Recovery is not guaranteed.",
+    "Si vous avez envoyé de l’argent, contactez immédiatement l’institution qui a fait le transfert. Conservez les preuves. Signalez la fraude à la police locale et au Centre antifraude du Canada au 1 888 495-8501. Danger immédiat : 911.",
+    "If you sent money, contact the institution that made the transfer immediately. Keep the evidence. Report to local police and the Canadian Anti-Fraud Centre at 1 888 495-8501. Immediate danger: 911.",
+    "Paul n’a pas encore réuni tous les reçus. Que peut-il faire?|Attendre que son dossier soit complet|Appeler maintenant et compléter le dossier ensuite|Paul peut déjà expliquer le transfert. Les reçus pourront suivre.|« Je crois avoir été victime de fraude. Un virement vient de partir. Pouvez-vous vérifier ce qui est encore possible? »",
+    "Paul has not gathered every receipt. What can he do?|Wait until his file is complete|Call now and add evidence later|Paul can already explain the transfer. He can gather the receipts afterwards.|“I think I was scammed. I just sent a transfer. Can you check what can still be done?”"
+  ]
+]

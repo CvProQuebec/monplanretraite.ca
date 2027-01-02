@@ -1,0 +1,57 @@
+[
+  [
+    [
+      "debit-credit-epicerie",
+      "debit-credit-groceries"
+    ],
+    "https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/activites-bancaires/utiliser-debit.html",
+    "Débit ou crédit à l’épicerie?|Où sont passés les 85 $?|Madeleine vérifie son compte après l’épicerie. Les 85 $ sont toujours là. Elle retrouve son reçu et voit qu’elle a payé à crédit. Elle veut garder cet argent pour payer sa carte.|Un achat, deux chemins|Avant l’achat~300 $ au compte et aucun solde sur la carte|Avec le débit~215 $ au compte|Avec le crédit~300 $ au compte, dont 85 $ à réserver|Essayez les deux cartes|Après un achat de 60 $ à crédit, combien des 300 $ reste-t-il pour les autres dépenses si on réserve le paiement?|300 $|240 $|360 $|Réserver 60 $ sur les 300 $ laisse 240 $, même si le compte affiche encore 300 $.",
+    "Debit or credit for groceries?|Where did the $85 go?|Madeleine checks her bank account after shopping. The $85 is still there. Her receipt shows she paid by credit card. She wants to set that money aside for the bill.|One purchase, two paths|Before shopping~$300 in the account and no card balance|Debit~$215 in the account|Credit~$300 in the account, with $85 to set aside|Try both cards|After a $60 credit purchase, how much of the $300 remains for other expenses if you set the payment aside?|$300|$240|$360|Setting aside $60 from $300 leaves $240, even if the account still shows $300.",
+    "Le débit retire le montant du compte. Dans cet exemple, un achat à crédit crée plutôt un solde sur la carte. Pour éviter de compter deux fois la même somme, notez le montant réservé au paiement de la carte. Le calcul exclut les autres transactions, les intérêts, les frais et le découvert.",
+    "Debit takes the money from the account. In this example, a credit purchase creates a card balance instead. Record what you set aside for the bill so you do not count that money twice. This example excludes other transactions, interest, fees and overdrafts."
+  ],
+  [
+    [
+      "releve-carte-paiement-minimum",
+      "card-statement-minimum-payment"
+    ],
+    "https://www.opc.gouv.qc.ca/consommateur/bien-service/credit-recouvrement-finance/carte-marge-credit/paiement/",
+    "Deux montants sur mon relevé|Ai-je fini de payer ma carte?|Le relevé de Jean indique un solde de 800 $ et un minimum de 40 $. Il verse 40 $. En ouvrant son agenda, il se demande ce qui restera à payer.|Le relevé fictif de Jean|Solde du relevé~800 $|Paiement effectué~40 $|Reste avant intérêts~760 $|Comparez trois paiements|Avec un solde de 800 $ et un versement de 200 $, combien reste-t-il avant les intérêts?|40 $|200 $|600 $|On soustrait le paiement de 200 $ au solde de 800 $. Le minimum est déjà compris dans les 200 $.",
+    "Two amounts on my statement|Is my card paid off?|Jean’s statement shows an $800 balance and a $40 minimum. He pays $40. As he opens his planner, he wonders how much he still owes.|Jean’s sample statement|Statement balance~$800|Payment made~$40|Left before interest~$760|Compare three payments|With an $800 balance and a $200 payment, how much remains before interest?|$40|$200|$600|Subtract $200 from $800. The $200 already includes the minimum.",
+    "Repérez sur votre relevé le solde, le paiement minimum et la date d’échéance. Le minimum est le montant à payer au moins pour cette échéance. Un solde impayé peut entraîner des intérêts. Les 40 $ sont propres à cet exemple. Vérifiez votre relevé et votre contrat.",
+    "Find the balance, minimum payment and due date on your statement. The minimum is the least you must pay by that date. An unpaid balance may cost you interest. The $40 applies only to this example. Check your statement and agreement."
+  ],
+  [
+    [
+      "dettes-taux-ou-solde",
+      "debts-rate-or-balance"
+    ],
+    "https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/dettes/rembourser-dettes.html",
+    "Quelle dette rembourser en premier?|Que faire de 100 $ de plus?|Lucie a prévu les paiements minimums de ses deux dettes. Ses comptes sont à jour. Il lui reste 100 $ à verser. Elle hésite entre réduire les intérêts et fermer un petit solde.|Deux objectifs différents|Carte A~1 200 $ à 20 % par an|Prêt B~300 $ à 8 % par an|Choix~Le taux le plus élevé est sur A. Le plus petit solde est sur B.|Choisissez le but de Lucie|Si Lucie veut d’abord réduire la dette au taux le plus élevé, laquelle choisit-elle?|La carte A|Le prêt B|Les taux sont identiques|20 % est supérieur à 8 %. Le montant de la dette et son taux sont deux renseignements distincts.",
+    "Which debt comes first?|Where could an extra $100 go?|Lucie has budgeted for both minimum payments and her accounts are current. She has another $100 to put toward a debt. She wants to compare reducing interest with clearing a smaller balance.|Two different goals|Card A~$1,200 at 20% a year|Loan B~$300 at 8% a year|Choice~A has the higher rate. B has the smaller balance.|Choose Lucie’s goal|Which debt has the higher interest rate?|Card A|Loan B|The rates are equal|20% is higher than 8%. A balance and an interest rate are different pieces of information.",
+    "Avant de répartir un surplus, vérifiez les retards et prévoyez les paiements minimums de toutes les dettes. Cibler le taux le plus élevé aide à réduire les intérêts. Commencer par le petit solde peut encourager à poursuivre. Cet exemple suppose que les versements supplémentaires sont permis sans frais.",
+    "Check overdue bills and budget for minimum payments on every debt before allocating extra money. Targeting the highest rate helps reduce interest. Paying a small balance first may help you stay motivated. This example assumes extra payments are allowed without fees."
+  ],
+  [
+    [
+      "erreur-dossier-credit",
+      "credit-report-mistake"
+    ],
+    "https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/dossier-pointage-credit/verifier-erreurs.html",
+    "Une erreur dans mon dossier de crédit?|Pourquoi ce prêt apparaît-il encore?|Hélène retrouve la confirmation que son prêt est remboursé. Elle remarque un solde différent dans son dossier. Elle compare les dates et les montants avant de demander une vérification.|Deux documents à comparer|Confirmation du prêteur~3 mars, solde de 0 $|Dossier de crédit~Mise à jour du 20 mars, solde de 450 $|Point à vérifier~Le solde déclaré après le paiement|Préparez une demande de vérification|Quel document appuie le mieux la demande d’Hélène?|Une publicité du prêteur|La confirmation de remboursement|Son budget de vacances|La confirmation indique le solde et la date. Elle permet de décrire précisément l’écart.",
+    "A mistake on my credit report?|Why is this loan still showing?|Hélène finds confirmation that her loan is paid off. She notices a different balance in her report. She compares dates and amounts before requesting a review.|Compare two documents|Lender confirmation~March 3, balance $0|Credit report~Updated March 20, balance $450|What to check~Balance reported after payment|Prepare a review request|Which document best supports Hélène’s request?|An ad from the lender|The payoff confirmation|Her vacation budget|The confirmation shows the balance and date. It helps explain exactly what differs.",
+    "Un écart ne prouve pas à lui seul une fraude. Vérifiez la date de mise à jour et conservez vos preuves. Vous pouvez communiquer avec le prêteur et contester une information inexacte auprès du bureau de crédit concerné. La correction des erreurs est gratuite. Cette fiche ne transmet aucune demande.",
+    "A difference alone does not prove fraud. Check the update date and keep your evidence. You can contact the lender and dispute inaccurate information with the credit bureau concerned. Errors must be corrected free of charge. This worksheet does not submit a dispute."
+  ],
+  [
+    [
+      "credit-utilise-deux-cartes",
+      "credit-used-two-cards"
+    ],
+    "https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/dossier-pointage-credit/ameliorer-cote-credit.html",
+    "Quelle part de mon crédit est utilisée?|Pourquoi deux cartes donnent-elles deux pourcentages?|Sur ses deux cartes, Gérard doit exactement 300 $ chacune. Une carte a une limite de 1 000 $, l’autre de 3 000 $. Il compare la place que le même montant occupe sur chaque carte.|Le même montant, deux limites|Carte A~300 $ sur 1 000 $ donnent 30 %|Carte B~300 $ sur 3 000 $ donnent 10 %|Les deux ensemble~600 $ sur 4 000 $ donnent 15 %|Comparez vos deux cartes fictives|Quel est le pourcentage global pour ces deux cartes?|20 %|40 %|15 %|Additionnez les soldes et les limites séparément. Divisez 600 par 4 000, puis multipliez par 100. Une simple moyenne des deux pourcentages donnerait ici un résultat erroné.",
+    "How much credit am I using?|Why do two cards show different percentages?|Gérard owes exactly $300 on each card. One has a $1,000 limit and the other a $3,000 limit. He compares how much of each limit he is using.|Same amount, different limits|Card A~$300 out of $1,000 is 30%|Card B~$300 out of $3,000 is 10%|Together~$600 out of $4,000 is 15%|Compare two fictional cards|What percentage is used across the two cards?|20%|40%|15%|Add the balances and limits separately. Divide 600 by 4,000 and multiply by 100. A simple average of the two percentages would be wrong here.",
+    "Ce rapport décrit deux cartes à un moment donné. Il ne calcule pas votre cote de crédit. Les habitudes de paiement comptent aussi. Modifier une limite dans cet exercice ne change ni la dette ni le revenu.",
+    "This ratio describes two cards at one point in time. It does not calculate your credit score. Payment history also matters. Changing a limit in this exercise changes neither debt nor income."
+  ]
+]

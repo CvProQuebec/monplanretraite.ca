@@ -75,6 +75,10 @@ const Footer: React.FC<{ isEnglish: boolean }> = ({ isEnglish }) => {
           {isFr ? 'Tarifs' : 'Pricing'}
         </a>
       </div>
+      <div className="flex flex-wrap justify-center gap-5 text-white underline mt-4">
+      <a style={{color:'#f6c66a', textDecoration:'underline'}} href={isFr?'/confiance':'/en/trust'}>{isFr?'Confiance et confidentialité':'Trust and privacy'}</a>
+      <a style={{color:'#f6c66a', textDecoration:'underline'}} href={isFr?'/mission':'/en/mission'}>{isFr?'Notre mission':'Our mission'}</a>
+      <a style={{color:'#f6c66a', textDecoration:'underline'}} href={isFr?'/bibliotheque':'/en/library'}>{isFr?'Bibliothèque du lac':'Lakeside library'}</a></div>
     </footer>
   );
 };

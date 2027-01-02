@@ -156,6 +156,7 @@ export interface PromoCodeValidation {
 }
 
 export interface User {
+  toolPlan?: import('../config/tools-catalog').PlanTier;
   id: string;
   email: string;
   displayName: string;
